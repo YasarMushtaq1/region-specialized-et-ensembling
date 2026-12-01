@@ -4,7 +4,7 @@ Computer Vision final project (Fall 2026), Team 12.
 3D brain tumor segmentation on **BraTS 2023 adult glioma**, focused on the
 **enhancing tumor (ET)**, the smallest and hardest tumor sub-region.
 
-📄 **Report:** [`report/Team11_FinalReport_Region_Specialized_Probability_Ensembling.pdf`](report/Team11_FinalReport_Region_Specialized_Probability_Ensembling.pdf)
+📄 **Report:** [`report/Team11_FinalReport_Region_Specialized_Probability_Ensembling.pdf`](report/Team11_FinalReport_Region_Specialized_Probability_Ensembling.pdf)  
 📓 **Pipeline notebook** (data loading, preprocessing, training, validation; our work vs. borrowed code marked): [`notebooks/Team11_Pipeline_Notebook.ipynb`](notebooks/Team11_Pipeline_Notebook.ipynb)  
 🖥️ **Slides:** [`presentation/Team11_FinalPresentation_Region_Specialized_Probability_Ensembling.pdf`](presentation/Team11_FinalPresentation_Region_Specialized_Probability_Ensembling.pdf)
 
