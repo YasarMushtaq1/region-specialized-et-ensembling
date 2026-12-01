@@ -5,6 +5,7 @@ Computer Vision final project (Fall 2026), Team 12.
 **enhancing tumor (ET)**, the smallest and hardest tumor sub-region.
 
 📄 **Report:** [`report/Team11_FinalReport_Region_Specialized_Probability_Ensembling.pdf`](report/Team11_FinalReport_Region_Specialized_Probability_Ensembling.pdf)
+📓 **Pipeline notebook** (data loading, preprocessing, training, validation; our work vs. borrowed code marked): [`notebooks/Team11_Pipeline_Notebook.ipynb`](notebooks/Team11_Pipeline_Notebook.ipynb)  
 🖥️ **Slides:** [`presentation/Team11_FinalPresentation_Region_Specialized_Probability_Ensembling.pdf`](presentation/Team11_FinalPresentation_Region_Specialized_Probability_Ensembling.pdf)
 
 ## Results (204-scan patient-grouped development set, Dice)
@@ -75,6 +76,7 @@ flowchart LR
 | `src/proposed/` | **Our code**: modules for every experiment. The final method uses `letr_seg.py`, `et_refinement.py`, `b7_finetune.py`, `b9_regional_et.py`, `b9_hpo.py`, `b14_et_specialist.py` and `b16_probability_ensemble.py`. |
 | `src/data/` | BraTS loading, label conversion, validation and visualisation helpers. |
 | `experiments/` | One script per experiment: data preparation, training, HPO, evaluation, figures. |
+| `notebooks/` | Executed pipeline notebook with sources and our-work markings. |
 | `tests/` | Unit tests for the fusion. |
 | `data/splits/` | Patient-grouped train/dev split CSVs and metadata. The MRI data is not included. |
 | `results/proposed_method/` | Logs, configs, training histories, per-case metrics and summaries of the final runs. |
