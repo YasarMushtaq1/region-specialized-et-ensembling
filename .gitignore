@@ -12,9 +12,10 @@ data/BraTS2023-GLI/
 *.pt
 checkpoints/
 
-# LaTeX build files
+# LaTeX build files (experiment logs under results/ are kept)
 *.aux
 *.log
+!results/**/*.log
 *.fls
 *.fdb_latexmk
 *.out

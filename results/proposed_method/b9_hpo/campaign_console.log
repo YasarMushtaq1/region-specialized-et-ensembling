@@ -1,0 +1,1318 @@
+start run=ANCHOR_A_CURRENT seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87123412 TC=0.90792072 WT=0.93125051 mean=0.90346845 small=0.79358435 best_epoch=0 seconds=687.6
+epoch=2 ET=0.87094617 TC=0.90807027 WT=0.93131280 mean=0.90344308 small=0.79168047 best_epoch=0 seconds=691.4
+epoch=3 ET=0.87104517 TC=0.90790558 WT=0.93126720 mean=0.90340598 small=0.79167617 best_epoch=0 seconds=689.4
+epoch=4 ET=0.87105340 TC=0.90797639 WT=0.93130600 mean=0.90344526 small=0.79276795 best_epoch=0 seconds=690.6
+epoch=5 ET=0.87089902 TC=0.90781718 WT=0.93130612 mean=0.90334078 small=0.79134793 best_epoch=0 seconds=687.5
+epoch=6 ET=0.87056953 TC=0.90770000 WT=0.93120396 mean=0.90315783 small=0.79043672 best_epoch=0 seconds=688.7
+epoch=7 ET=0.87108028 TC=0.90786701 WT=0.93129134 mean=0.90341288 small=0.79301696 best_epoch=0 seconds=685.8
+epoch=8 ET=0.87110418 TC=0.90753758 WT=0.93125468 mean=0.90329882 small=0.79226047 best_epoch=0 seconds=687.9
+epoch=9 ET=0.87113339 TC=0.90774125 WT=0.93124634 mean=0.90337366 small=0.79284502 best_epoch=0 seconds=687.9
+epoch=10 ET=0.87076396 TC=0.90753084 WT=0.93125010 mean=0.90318163 small=0.79256306 best_epoch=0 seconds=686.6
+epoch=11 ET=0.87080735 TC=0.90748703 WT=0.93122059 mean=0.90317166 small=0.79213442 best_epoch=0 seconds=684.7
+epoch=12 ET=0.87076467 TC=0.90750104 WT=0.93128031 mean=0.90318201 small=0.79233642 best_epoch=0 seconds=687.1
+epoch=13 ET=0.87110901 TC=0.90756673 WT=0.93131506 mean=0.90333027 small=0.79235607 best_epoch=0 seconds=677.8
+epoch=14 ET=0.87106496 TC=0.90748799 WT=0.93132138 mean=0.90329144 small=0.79212491 best_epoch=0 seconds=661.5
+epoch=15 ET=0.87117845 TC=0.90755188 WT=0.93129706 mean=0.90334247 small=0.79399332 best_epoch=0 seconds=662.7
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+start run=ANCHOR_B_ADAM_POLY seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87019998 TC=0.90809047 WT=0.93127578 mean=0.90318875 small=0.78877459 best_epoch=0 seconds=659.2
+epoch=2 ET=0.87074661 TC=0.90805465 WT=0.93127441 mean=0.90335856 small=0.79104487 best_epoch=0 seconds=668.0
+epoch=3 ET=0.87084341 TC=0.90803009 WT=0.93127811 mean=0.90338387 small=0.79106668 best_epoch=0 seconds=686.7
+epoch=4 ET=0.87104017 TC=0.90798384 WT=0.93131590 mean=0.90344663 small=0.79179961 best_epoch=0 seconds=687.5
+epoch=5 ET=0.87115937 TC=0.90779692 WT=0.93126643 mean=0.90340757 small=0.79305731 best_epoch=0 seconds=688.5
+epoch=6 ET=0.87072212 TC=0.90767026 WT=0.93127561 mean=0.90322266 small=0.79233278 best_epoch=0 seconds=689.5
+epoch=7 ET=0.87088186 TC=0.90760481 WT=0.93125927 mean=0.90324865 small=0.79205320 best_epoch=0 seconds=689.4
+epoch=8 ET=0.87089616 TC=0.90767199 WT=0.93126237 mean=0.90327684 small=0.79264755 best_epoch=0 seconds=686.9
+epoch=9 ET=0.87104464 TC=0.90771306 WT=0.93131036 mean=0.90335602 small=0.79213841 best_epoch=0 seconds=686.5
+epoch=10 ET=0.87114835 TC=0.90765917 WT=0.93127209 mean=0.90335987 small=0.79320206 best_epoch=0 seconds=688.6
+epoch=11 ET=0.87126881 TC=0.90765947 WT=0.93133563 mean=0.90342130 small=0.79349286 best_epoch=0 seconds=685.4
+epoch=12 ET=0.87106687 TC=0.90747029 WT=0.93130803 mean=0.90328173 small=0.79288137 best_epoch=0 seconds=688.1
+epoch=13 ET=0.87116128 TC=0.90749753 WT=0.93129045 mean=0.90331642 small=0.79319116 best_epoch=0 seconds=687.0
+epoch=14 ET=0.87123257 TC=0.90743649 WT=0.93127638 mean=0.90331515 small=0.79375905 best_epoch=0 seconds=685.9
+epoch=15 ET=0.87116098 TC=0.90731418 WT=0.93130428 mean=0.90325981 small=0.79165453 best_epoch=0 seconds=686.1
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+start run=ANCHOR_C_ADAMW_WARMUP_COSINE seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87084150 TC=0.90821391 WT=0.93130320 mean=0.90345287 small=0.79097821 best_epoch=0 seconds=685.0
+epoch=2 ET=0.87158597 TC=0.90809709 WT=0.93116009 mean=0.90361438 small=0.79386900 best_epoch=2 seconds=685.9
+epoch=3 ET=0.87093353 TC=0.90799177 WT=0.93107945 mean=0.90333492 small=0.79135433 best_epoch=2 seconds=684.5
+epoch=4 ET=0.87145537 TC=0.90791214 WT=0.93117434 mean=0.90351395 small=0.79333594 best_epoch=2 seconds=689.2
+epoch=5 ET=0.87145919 TC=0.90781009 WT=0.93100578 mean=0.90342502 small=0.79438544 best_epoch=2 seconds=688.3
+epoch=6 ET=0.87147474 TC=0.90811950 WT=0.93119150 mean=0.90359525 small=0.79544166 best_epoch=2 seconds=687.4
+epoch=7 ET=0.87126589 TC=0.90784240 WT=0.93110460 mean=0.90340430 small=0.79348474 best_epoch=2 seconds=686.3
+epoch=8 ET=0.87118894 TC=0.90784788 WT=0.93106353 mean=0.90336678 small=0.79511495 best_epoch=2 seconds=684.9
+epoch=9 ET=0.87131220 TC=0.90797383 WT=0.93125218 mean=0.90351274 small=0.79295578 best_epoch=2 seconds=683.7
+epoch=10 ET=0.87161374 TC=0.90786296 WT=0.93109620 mean=0.90352430 small=0.79471406 best_epoch=2 seconds=692.1
+epoch=11 ET=0.87149668 TC=0.90800464 WT=0.93124145 mean=0.90358092 small=0.79405944 best_epoch=2 seconds=689.5
+epoch=12 ET=0.87158787 TC=0.90788335 WT=0.93120402 mean=0.90355841 small=0.79366637 best_epoch=2 seconds=692.1
+epoch=13 ET=0.87170368 TC=0.90789121 WT=0.93129015 mean=0.90362835 small=0.79380022 best_epoch=13 seconds=681.2
+epoch=14 ET=0.87155491 TC=0.90785551 WT=0.93113196 mean=0.90351413 small=0.79389623 best_epoch=13 seconds=661.4
+epoch=15 ET=0.87159145 TC=0.90787917 WT=0.93122166 mean=0.90356410 small=0.79258737 best_epoch=13 seconds=666.2
+epoch=16 ET=0.87215042 TC=0.90800053 WT=0.93115896 mean=0.90376997 small=0.79463497 best_epoch=16 seconds=668.7
+epoch=17 ET=0.87195063 TC=0.90796405 WT=0.93129385 mean=0.90373617 small=0.79322911 best_epoch=16 seconds=683.8
+epoch=18 ET=0.87261069 TC=0.90811527 WT=0.93124217 mean=0.90398937 small=0.79549342 best_epoch=18 seconds=686.9
+epoch=19 ET=0.87277842 TC=0.90803969 WT=0.93131930 mean=0.90404580 small=0.79548008 best_epoch=19 seconds=684.5
+epoch=20 ET=0.87318712 TC=0.90800768 WT=0.93131638 mean=0.90417039 small=0.79679882 best_epoch=20 seconds=689.3
+epoch=21 ET=0.87292463 TC=0.90803027 WT=0.93133420 mean=0.90409636 small=0.79628969 best_epoch=20 seconds=691.5
+epoch=22 ET=0.87309939 TC=0.90805203 WT=0.93131977 mean=0.90415706 small=0.79639501 best_epoch=20 seconds=688.7
+epoch=23 ET=0.87333828 TC=0.90812147 WT=0.93139505 mean=0.90428493 small=0.79573004 best_epoch=23 seconds=684.9
+epoch=24 ET=0.87320548 TC=0.90809047 WT=0.93136334 mean=0.90421977 small=0.79625442 best_epoch=23 seconds=687.5
+epoch=25 ET=0.87342393 TC=0.90803361 WT=0.93137646 mean=0.90427800 small=0.79601916 best_epoch=23 seconds=684.5
+epoch=26 ET=0.87391645 TC=0.90800798 WT=0.93137556 mean=0.90443333 small=0.79719882 best_epoch=26 seconds=686.2
+epoch=27 ET=0.87319213 TC=0.90803391 WT=0.93144196 mean=0.90422267 small=0.79473944 best_epoch=26 seconds=685.0
+epoch=28 ET=0.87332112 TC=0.90804535 WT=0.93144000 mean=0.90426882 small=0.79488805 best_epoch=26 seconds=686.1
+epoch=29 ET=0.87353647 TC=0.90800327 WT=0.93143535 mean=0.90432503 small=0.79542198 best_epoch=26 seconds=685.2
+epoch=30 ET=0.87350923 TC=0.90808475 WT=0.93143004 mean=0.90434134 small=0.79513895 best_epoch=26 seconds=684.1
+epoch=31 ET=0.87334234 TC=0.90804446 WT=0.93143129 mean=0.90427270 small=0.79456783 best_epoch=26 seconds=683.9
+epoch=32 ET=0.87385571 TC=0.90801954 WT=0.93145132 mean=0.90444219 small=0.79617336 best_epoch=32 seconds=687.0
+epoch=33 ET=0.87363946 TC=0.90808803 WT=0.93144631 mean=0.90439127 small=0.79531770 best_epoch=32 seconds=685.9
+epoch=34 ET=0.87324554 TC=0.90806383 WT=0.93144351 mean=0.90425096 small=0.79430800 best_epoch=32 seconds=686.5
+epoch=35 ET=0.87352413 TC=0.90806365 WT=0.93144399 mean=0.90434392 small=0.79496816 best_epoch=32 seconds=684.0
+epoch=36 ET=0.87359446 TC=0.90800947 WT=0.93144238 mean=0.90434877 small=0.79511928 best_epoch=32 seconds=686.4
+epoch=37 ET=0.87370533 TC=0.90802079 WT=0.93143946 mean=0.90438853 small=0.79528574 best_epoch=32 seconds=685.5
+epoch=38 ET=0.87368214 TC=0.90798503 WT=0.93144459 mean=0.90437059 small=0.79549144 best_epoch=32 seconds=687.6
+epoch=39 ET=0.87352896 TC=0.90799087 WT=0.93144411 mean=0.90432131 small=0.79529103 best_epoch=32 seconds=686.0
+epoch=40 ET=0.87364817 TC=0.90800291 WT=0.93144363 mean=0.90436490 small=0.79549047 best_epoch=32 seconds=686.3
+finished stopped_by=early_stopping best_epoch=32 ET=0.87385571 mean=0.90444219
+{
+  "status": "completed",
+  "HPO_BASELINE": {
+    "run_name": "ANCHOR_A_CURRENT",
+    "seed": 3,
+    "optimizer": "Adam",
+    "scheduler": "cosine",
+    "regional_lr": 0.0001,
+    "B7_lr": 1e-05,
+    "lr_ratio": 10,
+    "weight_decay": 1e-05,
+    "warmup_epochs": 0,
+    "poly_power": null,
+    "gradient_clip": null,
+    "best_epoch": 0,
+    "ET": 0.8711782693862915,
+    "TC": 0.9082375764846802,
+    "WT": 0.9313513040542603,
+    "Mean": 0.9035890499750773,
+    "Small_ET": 0.7923581084859461,
+    "Medium_ET": 0.9042944198512111,
+    "Large_ET": 0.9153368839862812,
+    "precision": 0.913799376439799,
+    "recall": 0.9023185762064561,
+    "pruned": false,
+    "stopped_by": "early_stopping",
+    "epochs_completed": 15,
+    "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+    "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+    "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+    "amp_overflow_steps": 5,
+    "optimizer_steps_skipped": 5,
+    "training_time_seconds": 10257.049018658232,
+    "epoch0_metrics": {
+      "validation_loss": 0.09195841225398005,
+      "ET_Dice": 0.8711782693862915,
+      "TC_Dice": 0.9082375764846802,
+      "WT_Dice": 0.9313513040542603,
+      "Arithmetic_Mean_Dice": 0.9035890499750773,
+      "ET_precision": 0.913799376439799,
+      "ET_recall": 0.9023185762064561,
+      "small_ET_Dice": 0.7923581084859461,
+      "medium_ET_Dice": 0.9042944198512111,
+      "large_ET_Dice": 0.9153368839862812,
+      "empty_ET_Dice": 0.0,
+      "validation_scans": 157,
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0
+    },
+    "official_validation_scans_accessed": 0,
+    "test_samples_accessed": 0
+  },
+  "anchors": [
+    {
+      "run_name": "ANCHOR_A_CURRENT",
+      "seed": 3,
+      "optimizer": "Adam",
+      "scheduler": "cosine",
+      "regional_lr": 0.0001,
+      "B7_lr": 1e-05,
+      "lr_ratio": 10,
+      "weight_decay": 1e-05,
+      "warmup_epochs": 0,
+      "poly_power": null,
+      "gradient_clip": null,
+      "best_epoch": 0,
+      "ET": 0.8711782693862915,
+      "TC": 0.9082375764846802,
+      "WT": 0.9313513040542603,
+      "Mean": 0.9035890499750773,
+      "Small_ET": 0.7923581084859461,
+      "Medium_ET": 0.9042944198512111,
+      "Large_ET": 0.9153368839862812,
+      "precision": 0.913799376439799,
+      "recall": 0.9023185762064561,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 15,
+      "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 5,
+      "optimizer_steps_skipped": 5,
+      "training_time_seconds": 10257.049018658232,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0
+    },
+    {
+      "run_name": "ANCHOR_B_ADAM_POLY",
+      "seed": 3,
+      "optimizer": "Adam",
+      "scheduler": "polynomial",
+      "regional_lr": 0.0001,
+      "B7_lr": 1e-05,
+      "lr_ratio": 10,
+      "weight_decay": 1e-05,
+      "warmup_epochs": 0,
+      "poly_power": 0.9,
+      "gradient_clip": null,
+      "best_epoch": 0,
+      "ET": 0.8711782693862915,
+      "TC": 0.9082375764846802,
+      "WT": 0.9313513040542603,
+      "Mean": 0.9035890499750773,
+      "Small_ET": 0.7923581084859461,
+      "Medium_ET": 0.9042944198512111,
+      "Large_ET": 0.9153368839862812,
+      "precision": 0.913799376439799,
+      "recall": 0.9023185762064561,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 15,
+      "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 5,
+      "optimizer_steps_skipped": 5,
+      "training_time_seconds": 10263.135310560698,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0
+    },
+    {
+      "run_name": "ANCHOR_C_ADAMW_WARMUP_COSINE",
+      "seed": 3,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.0002,
+      "B7_lr": 2e-05,
+      "lr_ratio": 10,
+      "weight_decay": 0.01,
+      "warmup_epochs": 2,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 32,
+      "ET": 0.873855710029602,
+      "TC": 0.9080195426940918,
+      "WT": 0.9314513206481934,
+      "Mean": 0.9044421911239624,
+      "Small_ET": 0.7961733648687318,
+      "Medium_ET": 0.9076416484558355,
+      "Large_ET": 0.916228741852742,
+      "precision": 0.9114825070716094,
+      "recall": 0.9074084229241408,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 40,
+      "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 11,
+      "optimizer_steps_skipped": 11,
+      "training_time_seconds": 27393.408044389682,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0
+    }
+  ],
+  "eligibility_mean_threshold": 0.9025890499750773,
+  "winning_anchor": "ANCHOR_C_ADAMW_WARMUP_COSINE",
+  "winning_family": "adamw_warmup_cosine",
+  "reason": "highest ET among anchors satisfying the predefined mean constraint and tie rules",
+  "official_validation_scans_accessed": 0,
+  "test_samples_accessed": 0
+}
+[I 2026-10-06 03:30:19,462] A new study created in RDB with name: b9_hpo_rezk_training_only_v1
+start run=trial_000 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87049955 TC=0.90796781 WT=0.93107092 mean=0.90317943 small=0.79039110 best_epoch=0 seconds=686.8
+epoch=2 ET=0.87144220 TC=0.90636492 WT=0.93067271 mean=0.90282661 small=0.79669043 best_epoch=0 seconds=689.9
+epoch=3 ET=0.86998397 TC=0.90639943 WT=0.93027318 mean=0.90221886 small=0.79047083 best_epoch=0 seconds=684.3
+epoch=4 ET=0.87118971 TC=0.90660542 WT=0.93087125 mean=0.90288879 small=0.79520837 best_epoch=0 seconds=689.8
+epoch=5 ET=0.86949629 TC=0.90582931 WT=0.93014371 mean=0.90182310 small=0.79512440 best_epoch=0 seconds=685.2
+epoch=6 ET=0.86980349 TC=0.90715855 WT=0.93077564 mean=0.90257923 small=0.79377378 best_epoch=0 seconds=686.5
+epoch=7 ET=0.87015796 TC=0.90631366 WT=0.93053371 mean=0.90233511 small=0.79284177 best_epoch=0 seconds=685.8
+epoch=8 ET=0.86745381 TC=0.90608704 WT=0.93051243 mean=0.90135109 small=0.79522247 best_epoch=0 seconds=683.1
+epoch=9 ET=0.86998159 TC=0.90681165 WT=0.93095368 mean=0.90258231 small=0.79376151 best_epoch=0 seconds=684.1
+epoch=10 ET=0.86977798 TC=0.90664017 WT=0.93058980 mean=0.90233598 small=0.79369417 best_epoch=0 seconds=688.5
+epoch=11 ET=0.87061614 TC=0.90663666 WT=0.93075389 mean=0.90266889 small=0.79383498 best_epoch=0 seconds=685.9
+epoch=12 ET=0.87136728 TC=0.90710002 WT=0.93092835 mean=0.90313188 small=0.79394882 best_epoch=0 seconds=688.7
+epoch=13 ET=0.87175328 TC=0.90707886 WT=0.93118590 mean=0.90333935 small=0.79535825 best_epoch=0 seconds=687.4
+epoch=14 ET=0.87047017 TC=0.90695208 WT=0.93056762 mean=0.90266329 small=0.79223518 best_epoch=0 seconds=686.1
+epoch=15 ET=0.87231344 TC=0.90727192 WT=0.93099856 mean=0.90352798 small=0.79408622 best_epoch=0 seconds=661.7
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+[I 2026-10-06 06:21:34,131] Trial 0 finished with value: 0.8711782693862915 and parameters: {'regional_lr': 0.00021649010405284857, 'lr_ratio': 5, 'gradient_clip': '1.0', 'warmup_epochs': 2, 'weight_decay': 0.001477534472199025}. Best is trial 0 with value: 0.8711782693862915.
+start run=trial_001 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87073916 TC=0.90811419 WT=0.93133408 mean=0.90339581 small=0.79046832 best_epoch=0 seconds=660.8
+epoch=2 ET=0.87078947 TC=0.90809464 WT=0.93127578 mean=0.90338663 small=0.79130803 best_epoch=0 seconds=657.9
+epoch=3 ET=0.87076056 TC=0.90800792 WT=0.93116748 mean=0.90331199 small=0.79071395 best_epoch=0 seconds=661.9
+epoch=4 ET=0.87134093 TC=0.90792966 WT=0.93114001 mean=0.90347020 small=0.79323071 best_epoch=0 seconds=663.1
+epoch=5 ET=0.87099344 TC=0.90762585 WT=0.93075931 mean=0.90312620 small=0.79457331 best_epoch=0 seconds=660.6
+epoch=6 ET=0.87042016 TC=0.90771258 WT=0.93095118 mean=0.90302797 small=0.79219654 best_epoch=0 seconds=659.3
+epoch=7 ET=0.86990976 TC=0.90742511 WT=0.93082649 mean=0.90272045 small=0.79282520 best_epoch=0 seconds=659.6
+epoch=8 ET=0.87072676 TC=0.90731007 WT=0.93086779 mean=0.90296821 small=0.79395755 best_epoch=0 seconds=660.2
+epoch=9 ET=0.87063742 TC=0.90764785 WT=0.93106788 mean=0.90311772 small=0.79293429 best_epoch=0 seconds=661.9
+epoch=10 ET=0.87090021 TC=0.90747315 WT=0.93079108 mean=0.90305481 small=0.79358500 best_epoch=0 seconds=658.6
+epoch=11 ET=0.87089539 TC=0.90769619 WT=0.93106383 mean=0.90321847 small=0.79456926 best_epoch=0 seconds=659.4
+epoch=12 ET=0.87102079 TC=0.90746462 WT=0.93106467 mean=0.90318336 small=0.79418157 best_epoch=0 seconds=658.9
+epoch=13 ET=0.87143588 TC=0.90756792 WT=0.93105537 mean=0.90335306 small=0.79399200 best_epoch=0 seconds=657.8
+epoch=14 ET=0.87093282 TC=0.90747070 WT=0.93084776 mean=0.90308376 small=0.79363927 best_epoch=0 seconds=661.5
+epoch=15 ET=0.87179303 TC=0.90747911 WT=0.93105817 mean=0.90344344 small=0.79297598 best_epoch=0 seconds=658.2
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+[I 2026-10-06 09:06:34,625] Trial 1 finished with value: 0.8711782693862915 and parameters: {'regional_lr': 0.00012096693706353325, 'lr_ratio': 5, 'gradient_clip': 'none', 'warmup_epochs': 5, 'weight_decay': 0.0019267097372255842}. Best is trial 0 with value: 0.8711782693862915.
+start run=trial_002 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87105781 TC=0.90816677 WT=0.93133640 mean=0.90352033 small=0.79140581 best_epoch=0 seconds=659.7
+epoch=2 ET=0.87123340 TC=0.90818495 WT=0.93131477 mean=0.90357771 small=0.79205618 best_epoch=0 seconds=658.1
+epoch=3 ET=0.87108028 TC=0.90814054 WT=0.93119997 mean=0.90347360 small=0.79156527 best_epoch=0 seconds=661.8
+epoch=4 ET=0.87150484 TC=0.90802854 WT=0.93119854 mean=0.90357731 small=0.79331323 best_epoch=0 seconds=659.3
+epoch=5 ET=0.87166101 TC=0.90768754 WT=0.93089992 mean=0.90341616 small=0.79554152 best_epoch=0 seconds=658.0
+epoch=6 ET=0.87143505 TC=0.90804869 WT=0.93112564 mean=0.90353646 small=0.79567840 best_epoch=0 seconds=662.4
+epoch=7 ET=0.87122625 TC=0.90769070 WT=0.93101591 mean=0.90331095 small=0.79374600 best_epoch=0 seconds=658.0
+epoch=8 ET=0.87119263 TC=0.90766740 WT=0.93097049 mean=0.90327684 small=0.79600784 best_epoch=0 seconds=661.1
+epoch=9 ET=0.87127113 TC=0.90785098 WT=0.93121034 mean=0.90344415 small=0.79382084 best_epoch=0 seconds=660.8
+epoch=10 ET=0.87132883 TC=0.90771699 WT=0.93098354 mean=0.90334312 small=0.79454023 best_epoch=0 seconds=658.6
+epoch=11 ET=0.87169027 TC=0.90786159 WT=0.93116051 mean=0.90357079 small=0.79478270 best_epoch=0 seconds=658.2
+epoch=12 ET=0.87148678 TC=0.90773541 WT=0.93112385 mean=0.90344868 small=0.79426573 best_epoch=0 seconds=661.4
+epoch=13 ET=0.87142962 TC=0.90774888 WT=0.93125379 mean=0.90347743 small=0.79490838 best_epoch=0 seconds=661.3
+epoch=14 ET=0.87132907 TC=0.90775943 WT=0.93098956 mean=0.90335935 small=0.79319143 best_epoch=0 seconds=658.6
+epoch=15 ET=0.87198651 TC=0.90786040 WT=0.93113989 mean=0.90366226 small=0.79266215 best_epoch=15 seconds=660.6
+epoch=16 ET=0.87202132 TC=0.90788120 WT=0.93103242 mean=0.90364498 small=0.79219495 best_epoch=15 seconds=656.8
+epoch=17 ET=0.87228507 TC=0.90793228 WT=0.93123668 mean=0.90381801 small=0.79303582 best_epoch=17 seconds=670.2
+epoch=18 ET=0.87309003 TC=0.90795046 WT=0.93112844 mean=0.90405631 small=0.79574189 best_epoch=18 seconds=689.9
+epoch=19 ET=0.87241626 TC=0.90796542 WT=0.93124437 mean=0.90387535 small=0.79296759 best_epoch=18 seconds=685.2
+epoch=20 ET=0.87386525 TC=0.90794218 WT=0.93124002 mean=0.90434915 small=0.79706913 best_epoch=20 seconds=662.2
+epoch=21 ET=0.87310731 TC=0.90805769 WT=0.93122852 mean=0.90413117 small=0.79479824 best_epoch=20 seconds=661.8
+epoch=22 ET=0.87350315 TC=0.90806931 WT=0.93121850 mean=0.90426366 small=0.79463989 best_epoch=20 seconds=660.5
+epoch=23 ET=0.87359256 TC=0.90820676 WT=0.93133593 mean=0.90437841 small=0.79417106 best_epoch=23 seconds=662.8
+epoch=24 ET=0.87376744 TC=0.90810257 WT=0.93125159 mean=0.90437386 small=0.79494713 best_epoch=23 seconds=662.0
+epoch=25 ET=0.87439299 TC=0.90812975 WT=0.93129402 mean=0.90460559 small=0.79673156 best_epoch=25 seconds=661.9
+epoch=26 ET=0.87429124 TC=0.90807849 WT=0.93130803 mean=0.90455925 small=0.79556408 best_epoch=25 seconds=661.1
+epoch=27 ET=0.87232924 TC=0.90810990 WT=0.93143225 mean=0.90395713 small=0.79222204 best_epoch=25 seconds=659.4
+epoch=28 ET=0.87348497 TC=0.90810794 WT=0.93141592 mean=0.90433627 small=0.79310578 best_epoch=25 seconds=659.5
+epoch=29 ET=0.87319857 TC=0.90807968 WT=0.93140894 mean=0.90422906 small=0.79233485 best_epoch=25 seconds=660.2
+epoch=30 ET=0.87352711 TC=0.90817440 WT=0.93138427 mean=0.90436192 small=0.79292207 best_epoch=25 seconds=661.1
+epoch=31 ET=0.87276417 TC=0.90818805 WT=0.93138921 mean=0.90411381 small=0.79125601 best_epoch=25 seconds=659.4
+epoch=32 ET=0.87378329 TC=0.90818089 WT=0.93144858 mean=0.90447092 small=0.79331538 best_epoch=25 seconds=661.5
+epoch=33 ET=0.87326288 TC=0.90823793 WT=0.93143845 mean=0.90431309 small=0.79160022 best_epoch=25 seconds=662.2
+finished stopped_by=early_stopping best_epoch=25 ET=0.87439299 mean=0.90460559
+[I 2026-10-06 15:10:51,132] Trial 2 finished with value: 0.8743929862976074 and parameters: {'regional_lr': 0.0002304607502979325, 'lr_ratio': 10, 'gradient_clip': '1.0', 'warmup_epochs': 5, 'weight_decay': 0.002313079740397431}. Best is trial 2 with value: 0.8743929862976074.
+start run=trial_003 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87101954 TC=0.90816587 WT=0.93133730 mean=0.90350757 small=0.79137231 best_epoch=0 seconds=661.4
+epoch=2 ET=0.87127990 TC=0.90818584 WT=0.93128812 mean=0.90358462 small=0.79226039 best_epoch=0 seconds=661.2
+epoch=3 ET=0.87095892 TC=0.90810865 WT=0.93114114 mean=0.90340290 small=0.79126889 best_epoch=0 seconds=658.4
+epoch=4 ET=0.87153322 TC=0.90793324 WT=0.93113089 mean=0.90353245 small=0.79375293 best_epoch=0 seconds=659.7
+epoch=5 ET=0.87121505 TC=0.90733600 WT=0.93074161 mean=0.90309755 small=0.79550908 best_epoch=0 seconds=659.5
+epoch=6 ET=0.87101686 TC=0.90790713 WT=0.93105203 mean=0.90332534 small=0.79544012 best_epoch=0 seconds=661.0
+epoch=7 ET=0.87096137 TC=0.90741611 WT=0.93091112 mean=0.90309620 small=0.79428061 best_epoch=0 seconds=658.8
+epoch=8 ET=0.87036657 TC=0.90732867 WT=0.93084699 mean=0.90284741 small=0.79569008 best_epoch=0 seconds=660.0
+epoch=9 ET=0.87102938 TC=0.90760922 WT=0.93111920 mean=0.90325260 small=0.79365820 best_epoch=0 seconds=659.5
+epoch=10 ET=0.87111592 TC=0.90752167 WT=0.93087786 mean=0.90317182 small=0.79488890 best_epoch=0 seconds=660.8
+epoch=11 ET=0.87102246 TC=0.90764022 WT=0.93104893 mean=0.90323720 small=0.79402789 best_epoch=0 seconds=660.6
+epoch=12 ET=0.87103534 TC=0.90762085 WT=0.93103856 mean=0.90323158 small=0.79378374 best_epoch=0 seconds=682.6
+epoch=13 ET=0.87145776 TC=0.90764403 WT=0.93123406 mean=0.90344528 small=0.79441890 best_epoch=0 seconds=683.3
+epoch=14 ET=0.87094879 TC=0.90758073 WT=0.93088984 mean=0.90313979 small=0.79296401 best_epoch=0 seconds=684.9
+epoch=15 ET=0.87172049 TC=0.90770555 WT=0.93108159 mean=0.90350254 small=0.79352356 best_epoch=0 seconds=687.0
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+[I 2026-10-06 17:57:30,880] Trial 3 finished with value: 0.8711782693862915 and parameters: {'regional_lr': 0.0002812217979074573, 'lr_ratio': 10, 'gradient_clip': '1.0', 'warmup_epochs': 5, 'weight_decay': 0.00036386854265920944}. Best is trial 2 with value: 0.8743929862976074.
+start run=trial_004 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87049073 TC=0.90815657 WT=0.93118036 mean=0.90327589 small=0.79001087 best_epoch=0 seconds=683.6
+epoch=2 ET=0.87140733 TC=0.90816909 WT=0.93122816 mean=0.90360153 small=0.79301606 best_epoch=2 seconds=687.1
+epoch=3 ET=0.87104529 TC=0.90805584 WT=0.93115711 mean=0.90341942 small=0.79147122 best_epoch=2 seconds=667.4
+epoch=4 ET=0.87139982 TC=0.90801728 WT=0.93122852 mean=0.90354854 small=0.79298830 best_epoch=2 seconds=658.4
+epoch=5 ET=0.87162709 TC=0.90793347 WT=0.93111408 mean=0.90355821 small=0.79429260 best_epoch=2 seconds=657.8
+epoch=6 ET=0.87158316 TC=0.90814269 WT=0.93124127 mean=0.90365571 small=0.79519032 best_epoch=6 seconds=657.5
+epoch=7 ET=0.87135535 TC=0.90792251 WT=0.93118715 mean=0.90348834 small=0.79344009 best_epoch=6 seconds=655.3
+epoch=8 ET=0.87150353 TC=0.90789753 WT=0.93114012 mean=0.90351373 small=0.79509737 best_epoch=6 seconds=659.9
+epoch=9 ET=0.87140125 TC=0.90796524 WT=0.93127871 mean=0.90354840 small=0.79289517 best_epoch=6 seconds=656.3
+epoch=10 ET=0.87171847 TC=0.90788716 WT=0.93118536 mean=0.90359700 small=0.79463202 best_epoch=6 seconds=657.4
+epoch=11 ET=0.87177497 TC=0.90804654 WT=0.93130296 mean=0.90370816 small=0.79421304 best_epoch=11 seconds=659.3
+epoch=12 ET=0.87189382 TC=0.90783006 WT=0.93126237 mean=0.90366209 small=0.79410250 best_epoch=11 seconds=658.0
+epoch=13 ET=0.87210947 TC=0.90791672 WT=0.93132776 mean=0.90378465 small=0.79422320 best_epoch=13 seconds=661.1
+epoch=14 ET=0.87208921 TC=0.90784985 WT=0.93120307 mean=0.90371404 small=0.79420644 best_epoch=13 seconds=657.7
+epoch=15 ET=0.87229234 TC=0.90789229 WT=0.93126798 mean=0.90381753 small=0.79368030 best_epoch=15 seconds=658.9
+epoch=16 ET=0.87284601 TC=0.90799880 WT=0.93120539 mean=0.90401673 small=0.79566041 best_epoch=16 seconds=658.2
+epoch=17 ET=0.87255788 TC=0.90795857 WT=0.93130678 mean=0.90394108 small=0.79426936 best_epoch=16 seconds=657.2
+epoch=18 ET=0.87332022 TC=0.90807480 WT=0.93127024 mean=0.90422175 small=0.79654942 best_epoch=18 seconds=658.6
+epoch=19 ET=0.87417662 TC=0.90800261 WT=0.93134189 mean=0.90450704 small=0.79828158 best_epoch=19 seconds=657.3
+epoch=20 ET=0.87448502 TC=0.90795046 WT=0.93133718 mean=0.90459088 small=0.80025679 best_epoch=20 seconds=660.0
+epoch=21 ET=0.87422794 TC=0.90792495 WT=0.93134189 mean=0.90449826 small=0.79888113 best_epoch=20 seconds=657.7
+epoch=22 ET=0.87445050 TC=0.90799087 WT=0.93133467 mean=0.90459202 small=0.79954959 best_epoch=22 seconds=656.1
+epoch=23 ET=0.87470156 TC=0.90803272 WT=0.93139768 mean=0.90471065 small=0.79860103 best_epoch=23 seconds=658.3
+epoch=24 ET=0.87452334 TC=0.90805387 WT=0.93137372 mean=0.90465031 small=0.79917172 best_epoch=23 seconds=658.8
+epoch=25 ET=0.87499666 TC=0.90797710 WT=0.93138832 mean=0.90478736 small=0.80001363 best_epoch=25 seconds=656.1
+epoch=26 ET=0.87513274 TC=0.90795255 WT=0.93138081 mean=0.90482203 small=0.79899050 best_epoch=26 seconds=657.7
+epoch=27 ET=0.87424296 TC=0.90797532 WT=0.93144137 mean=0.90455321 small=0.79633913 best_epoch=26 seconds=659.6
+epoch=28 ET=0.87500393 TC=0.90797180 WT=0.93144393 mean=0.90480655 small=0.79846751 best_epoch=26 seconds=659.4
+epoch=29 ET=0.87485647 TC=0.90793186 WT=0.93143010 mean=0.90473948 small=0.79812116 best_epoch=26 seconds=659.8
+epoch=30 ET=0.87496126 TC=0.90801555 WT=0.93143612 mean=0.90480431 small=0.79889278 best_epoch=26 seconds=658.4
+epoch=31 ET=0.87449342 TC=0.90800923 WT=0.93143362 mean=0.90464542 small=0.79667399 best_epoch=26 seconds=677.0
+epoch=32 ET=0.87505180 TC=0.90798557 WT=0.93145210 mean=0.90482982 small=0.79892134 best_epoch=32 seconds=683.6
+epoch=33 ET=0.87448299 TC=0.90808225 WT=0.93145335 mean=0.90467286 small=0.79689735 best_epoch=32 seconds=683.8
+epoch=34 ET=0.87455827 TC=0.90801257 WT=0.93144304 mean=0.90467129 small=0.79737792 best_epoch=32 seconds=684.9
+epoch=35 ET=0.87430340 TC=0.90801454 WT=0.93145609 mean=0.90459134 small=0.79617577 best_epoch=32 seconds=687.5
+epoch=36 ET=0.87434691 TC=0.90795940 WT=0.93145353 mean=0.90458661 small=0.79535787 best_epoch=32 seconds=685.6
+epoch=37 ET=0.87446225 TC=0.90800381 WT=0.93144828 mean=0.90463811 small=0.79574688 best_epoch=32 seconds=685.2
+epoch=38 ET=0.87408084 TC=0.90793949 WT=0.93146265 mean=0.90449433 small=0.79496044 best_epoch=32 seconds=684.3
+epoch=39 ET=0.87424749 TC=0.90796757 WT=0.93146402 mean=0.90455969 small=0.79539269 best_epoch=32 seconds=684.3
+epoch=40 ET=0.87461078 TC=0.90800810 WT=0.93145674 mean=0.90469187 small=0.79617837 best_epoch=32 seconds=684.5
+finished stopped_by=early_stopping best_epoch=32 ET=0.87505180 mean=0.90482982
+[I 2026-10-07 01:21:42,162] Trial 4 finished with value: 0.8750517964363098 and parameters: {'regional_lr': 0.00016608642926442115, 'lr_ratio': 10, 'gradient_clip': '1.0', 'warmup_epochs': 0, 'weight_decay': 0.008403019628403166}. Best is trial 4 with value: 0.8750517964363098.
+start run=trial_005 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87077761 TC=0.90818894 WT=0.93127322 mean=0.90341326 small=0.79070133 best_epoch=0 seconds=684.2
+epoch=2 ET=0.87131101 TC=0.90818173 WT=0.93129510 mean=0.90359594 small=0.79237934 best_epoch=2 seconds=688.7
+epoch=3 ET=0.87106001 TC=0.90813905 WT=0.93125641 mean=0.90348516 small=0.79147410 best_epoch=2 seconds=688.6
+epoch=4 ET=0.87139732 TC=0.90809375 WT=0.93129170 mean=0.90359426 small=0.79263239 best_epoch=2 seconds=685.0
+epoch=5 ET=0.87165600 TC=0.90801936 WT=0.93124348 mean=0.90363961 small=0.79385253 best_epoch=5 seconds=685.2
+epoch=6 ET=0.87153673 TC=0.90812987 WT=0.93128318 mean=0.90364993 small=0.79456824 best_epoch=6 seconds=685.6
+epoch=7 ET=0.87133759 TC=0.90797424 WT=0.93125349 mean=0.90352178 small=0.79310187 best_epoch=6 seconds=672.3
+epoch=8 ET=0.87149411 TC=0.90798080 WT=0.93122697 mean=0.90356729 small=0.79421742 best_epoch=6 seconds=656.2
+epoch=9 ET=0.87139291 TC=0.90802068 WT=0.93131429 mean=0.90357596 small=0.79270823 best_epoch=6 seconds=659.4
+epoch=10 ET=0.87161243 TC=0.90795702 WT=0.93125451 mean=0.90360798 small=0.79375940 best_epoch=6 seconds=660.2
+epoch=11 ET=0.87151676 TC=0.90801394 WT=0.93134165 mean=0.90362412 small=0.79330740 best_epoch=6 seconds=660.1
+epoch=12 ET=0.87160844 TC=0.90782726 WT=0.93130416 mean=0.90357995 small=0.79353727 best_epoch=6 seconds=658.4
+epoch=13 ET=0.87150073 TC=0.90790623 WT=0.93133742 mean=0.90358146 small=0.79302725 best_epoch=6 seconds=658.4
+epoch=14 ET=0.87172717 TC=0.90786195 WT=0.93126196 mean=0.90361702 small=0.79329571 best_epoch=6 seconds=658.6
+epoch=15 ET=0.87153357 TC=0.90783554 WT=0.93129718 mean=0.90355543 small=0.79260019 best_epoch=6 seconds=660.9
+finished stopped_by=optuna_pruner best_epoch=6 ET=0.87153673 mean=0.90364993
+[I 2026-10-07 04:09:24,930] Trial 5 pruned. 
+start run=trial_006 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87111735 TC=0.90818787 WT=0.93134981 mean=0.90355168 small=0.79186552 best_epoch=0 seconds=652.4
+epoch=2 ET=0.87110662 TC=0.90813875 WT=0.93134111 mean=0.90352883 small=0.79181138 best_epoch=0 seconds=656.4
+epoch=3 ET=0.87112147 TC=0.90819842 WT=0.93132621 mean=0.90354870 small=0.79178143 best_epoch=0 seconds=654.4
+epoch=4 ET=0.87130880 TC=0.90816957 WT=0.93132651 mean=0.90360163 small=0.79233243 best_epoch=4 seconds=655.0
+epoch=5 ET=0.87154216 TC=0.90807939 WT=0.93127197 mean=0.90363117 small=0.79335203 best_epoch=5 seconds=655.6
+epoch=6 ET=0.87157589 TC=0.90814656 WT=0.93129629 mean=0.90367291 small=0.79405947 best_epoch=6 seconds=652.3
+epoch=7 ET=0.87134373 TC=0.90802628 WT=0.93127012 mean=0.90354671 small=0.79277187 best_epoch=6 seconds=657.2
+epoch=8 ET=0.87152141 TC=0.90802246 WT=0.93124902 mean=0.90359763 small=0.79401548 best_epoch=6 seconds=658.0
+epoch=9 ET=0.87152201 TC=0.90806502 WT=0.93131727 mean=0.90363477 small=0.79268295 best_epoch=6 seconds=657.3
+epoch=10 ET=0.87188709 TC=0.90802842 WT=0.93128258 mean=0.90373270 small=0.79459721 best_epoch=10 seconds=658.8
+epoch=11 ET=0.87209558 TC=0.90805691 WT=0.93135160 mean=0.90383470 small=0.79478685 best_epoch=11 seconds=656.5
+epoch=12 ET=0.87217593 TC=0.90787303 WT=0.93129522 mean=0.90378139 small=0.79442639 best_epoch=11 seconds=657.3
+epoch=13 ET=0.87219387 TC=0.90797043 WT=0.93133038 mean=0.90383156 small=0.79409418 best_epoch=11 seconds=654.9
+epoch=14 ET=0.87252605 TC=0.90788829 WT=0.93126547 mean=0.90389327 small=0.79502485 best_epoch=14 seconds=655.9
+epoch=15 ET=0.87252599 TC=0.90787327 WT=0.93129170 mean=0.90389699 small=0.79386860 best_epoch=15 seconds=654.7
+epoch=16 ET=0.87351507 TC=0.90796369 WT=0.93126637 mean=0.90424838 small=0.79632735 best_epoch=16 seconds=656.8
+epoch=17 ET=0.87313282 TC=0.90800846 WT=0.93130445 mean=0.90414858 small=0.79540040 best_epoch=16 seconds=656.5
+epoch=18 ET=0.87378281 TC=0.90799046 WT=0.93128949 mean=0.90435425 small=0.79715122 best_epoch=18 seconds=656.9
+epoch=19 ET=0.87396008 TC=0.90794492 WT=0.93132895 mean=0.90441132 small=0.79732108 best_epoch=19 seconds=657.1
+epoch=20 ET=0.87425596 TC=0.90790492 WT=0.93132436 mean=0.90449508 small=0.79778666 best_epoch=20 seconds=654.6
+epoch=21 ET=0.87435132 TC=0.90785939 WT=0.93132514 mean=0.90451195 small=0.79826057 best_epoch=21 seconds=658.8
+epoch=22 ET=0.87469000 TC=0.90786374 WT=0.93132204 mean=0.90462526 small=0.79847923 best_epoch=22 seconds=658.5
+epoch=23 ET=0.87435442 TC=0.90790439 WT=0.93137842 mean=0.90454574 small=0.79700707 best_epoch=22 seconds=658.7
+epoch=24 ET=0.87399745 TC=0.90791798 WT=0.93134981 mean=0.90442175 small=0.79619696 best_epoch=22 seconds=656.1
+epoch=25 ET=0.87460077 TC=0.90785861 WT=0.93135089 mean=0.90460342 small=0.79723834 best_epoch=22 seconds=657.9
+finished stopped_by=optuna_pruner best_epoch=22 ET=0.87469000 mean=0.90462526
+[I 2026-10-07 08:42:54,559] Trial 6 pruned. 
+start run=trial_007 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.86996651 TC=0.90784818 WT=0.93090498 mean=0.90290656 small=0.78935742 best_epoch=0 seconds=656.8
+epoch=2 ET=0.87068719 TC=0.90778059 WT=0.93094659 mean=0.90313812 small=0.79317330 best_epoch=0 seconds=659.6
+epoch=3 ET=0.87057918 TC=0.90776050 WT=0.93088168 mean=0.90307379 small=0.79039746 best_epoch=0 seconds=656.7
+epoch=4 ET=0.87117666 TC=0.90764296 WT=0.93106174 mean=0.90329379 small=0.79318961 best_epoch=0 seconds=654.6
+epoch=5 ET=0.87073117 TC=0.90752178 WT=0.93076360 mean=0.90300552 small=0.79427917 best_epoch=0 seconds=656.0
+epoch=6 ET=0.87041092 TC=0.90762562 WT=0.93095660 mean=0.90299771 small=0.79229980 best_epoch=0 seconds=655.6
+epoch=7 ET=0.86989444 TC=0.90742886 WT=0.93086457 mean=0.90272929 small=0.79215992 best_epoch=0 seconds=656.2
+epoch=8 ET=0.87031627 TC=0.90735370 WT=0.93090653 mean=0.90285883 small=0.79334679 best_epoch=0 seconds=655.4
+epoch=9 ET=0.87057614 TC=0.90765285 WT=0.93111211 mean=0.90311370 small=0.79276728 best_epoch=0 seconds=656.7
+epoch=10 ET=0.87061721 TC=0.90748090 WT=0.93090385 mean=0.90300065 small=0.79319058 best_epoch=0 seconds=656.9
+epoch=11 ET=0.86934000 TC=0.90761352 WT=0.93113047 mean=0.90269466 small=0.79246143 best_epoch=0 seconds=657.2
+epoch=12 ET=0.86957502 TC=0.90755737 WT=0.93112785 mean=0.90275341 small=0.79247949 best_epoch=0 seconds=656.9
+epoch=13 ET=0.87034839 TC=0.90756482 WT=0.93113863 mean=0.90301728 small=0.79304191 best_epoch=0 seconds=655.9
+epoch=14 ET=0.87027216 TC=0.90749282 WT=0.93094814 mean=0.90290437 small=0.79248176 best_epoch=0 seconds=655.4
+epoch=15 ET=0.87095642 TC=0.90748447 WT=0.93112934 mean=0.90319008 small=0.79152677 best_epoch=0 seconds=656.4
+finished stopped_by=optuna_pruner best_epoch=0 ET=0.87117827 mean=0.90358905
+[I 2026-10-07 11:27:01,608] Trial 7 pruned. 
+start run=trial_008 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87043780 TC=0.90807694 WT=0.93132114 mean=0.90327863 small=0.78941243 best_epoch=0 seconds=654.3
+epoch=2 ET=0.87083012 TC=0.90802723 WT=0.93131137 mean=0.90338957 small=0.79095653 best_epoch=0 seconds=655.6
+epoch=3 ET=0.87089819 TC=0.90798306 WT=0.93130589 mean=0.90339571 small=0.79109032 best_epoch=0 seconds=656.5
+epoch=4 ET=0.87104678 TC=0.90793532 WT=0.93132323 mean=0.90343511 small=0.79180252 best_epoch=0 seconds=655.0
+epoch=5 ET=0.87114543 TC=0.90781361 WT=0.93130988 mean=0.90342297 small=0.79255250 best_epoch=0 seconds=656.8
+epoch=6 ET=0.87076873 TC=0.90773159 WT=0.93130511 mean=0.90326848 small=0.79158721 best_epoch=0 seconds=657.2
+epoch=7 ET=0.87072271 TC=0.90768188 WT=0.93130463 mean=0.90323641 small=0.79059209 best_epoch=0 seconds=656.2
+epoch=8 ET=0.87101412 TC=0.90779525 WT=0.93128926 mean=0.90336621 small=0.79270255 best_epoch=0 seconds=657.0
+epoch=9 ET=0.87106526 TC=0.90778995 WT=0.93132532 mean=0.90339351 small=0.79210847 best_epoch=0 seconds=654.0
+epoch=10 ET=0.87094194 TC=0.90776122 WT=0.93129987 mean=0.90333434 small=0.79285963 best_epoch=0 seconds=658.2
+epoch=11 ET=0.87079489 TC=0.90774643 WT=0.93133897 mean=0.90329343 small=0.79228018 best_epoch=0 seconds=655.8
+epoch=12 ET=0.87085283 TC=0.90756500 WT=0.93131620 mean=0.90324467 small=0.79251698 best_epoch=0 seconds=653.7
+epoch=13 ET=0.87095261 TC=0.90758938 WT=0.93131292 mean=0.90328497 small=0.79237905 best_epoch=0 seconds=656.1
+epoch=14 ET=0.87110329 TC=0.90750927 WT=0.93129909 mean=0.90330388 small=0.79280054 best_epoch=0 seconds=653.8
+epoch=15 ET=0.87102860 TC=0.90738815 WT=0.93131262 mean=0.90324312 small=0.79166331 best_epoch=0 seconds=655.9
+finished stopped_by=optuna_pruner best_epoch=0 ET=0.87117827 mean=0.90358905
+[I 2026-10-07 14:10:58,592] Trial 8 pruned. 
+start run=trial_009 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87082022 TC=0.90822828 WT=0.93129891 mean=0.90344914 small=0.79083457 best_epoch=0 seconds=655.8
+epoch=2 ET=0.87117958 TC=0.90822154 WT=0.93130445 mean=0.90356853 small=0.79203638 best_epoch=0 seconds=657.5
+epoch=3 ET=0.87107068 TC=0.90813416 WT=0.93128043 mean=0.90349509 small=0.79159183 best_epoch=0 seconds=656.3
+epoch=4 ET=0.87129611 TC=0.90810543 WT=0.93130803 mean=0.90356986 small=0.79229069 best_epoch=0 seconds=654.6
+epoch=5 ET=0.87145692 TC=0.90804124 WT=0.93126762 mean=0.90358859 small=0.79346345 best_epoch=0 seconds=659.4
+epoch=6 ET=0.87156457 TC=0.90811253 WT=0.93130201 mean=0.90365970 small=0.79436195 best_epoch=6 seconds=654.6
+epoch=7 ET=0.87139231 TC=0.90797788 WT=0.93126637 mean=0.90354552 small=0.79336475 best_epoch=6 seconds=655.3
+epoch=8 ET=0.87138867 TC=0.90799987 WT=0.93124342 mean=0.90354399 small=0.79400128 best_epoch=6 seconds=659.7
+epoch=9 ET=0.87131900 TC=0.90798771 WT=0.93132341 mean=0.90354337 small=0.79253384 best_epoch=6 seconds=661.3
+epoch=10 ET=0.87146670 TC=0.90795231 WT=0.93127644 mean=0.90356515 small=0.79302540 best_epoch=6 seconds=655.6
+epoch=11 ET=0.87159109 TC=0.90800434 WT=0.93134749 mean=0.90364764 small=0.79331063 best_epoch=6 seconds=657.8
+epoch=12 ET=0.87149888 TC=0.90784943 WT=0.93129092 mean=0.90354641 small=0.79342055 best_epoch=6 seconds=659.3
+epoch=13 ET=0.87160653 TC=0.90792966 WT=0.93133563 mean=0.90362394 small=0.79331118 best_epoch=6 seconds=655.3
+epoch=14 ET=0.87154430 TC=0.90786135 WT=0.93126440 mean=0.90355668 small=0.79357206 best_epoch=6 seconds=656.2
+epoch=15 ET=0.87199575 TC=0.90782899 WT=0.93130535 mean=0.90371003 small=0.79289905 best_epoch=15 seconds=653.6
+epoch=16 ET=0.87254131 TC=0.90793484 WT=0.93126243 mean=0.90391286 small=0.79449775 best_epoch=16 seconds=655.4
+epoch=17 ET=0.87228626 TC=0.90794575 WT=0.93131447 mean=0.90384883 small=0.79421637 best_epoch=16 seconds=654.8
+epoch=18 ET=0.87306285 TC=0.90795594 WT=0.93129599 mean=0.90410493 small=0.79514918 best_epoch=18 seconds=657.1
+finished stopped_by=optuna_pruner best_epoch=18 ET=0.87306285 mean=0.90410493
+[I 2026-10-07 17:27:59,088] Trial 9 pruned. 
+start run=config_1_trial_004_seed_3 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87062454 TC=0.90817779 WT=0.93118286 mean=0.90332840 small=0.79042286 best_epoch=0 seconds=655.0
+epoch=2 ET=0.87144309 TC=0.90817517 WT=0.93122572 mean=0.90361466 small=0.79307919 best_epoch=2 seconds=656.2
+epoch=3 ET=0.87099868 TC=0.90806288 WT=0.93116099 mean=0.90340751 small=0.79136153 best_epoch=2 seconds=654.6
+epoch=4 ET=0.87146169 TC=0.90804523 WT=0.93123591 mean=0.90358094 small=0.79288917 best_epoch=2 seconds=658.8
+epoch=5 ET=0.87164587 TC=0.90794957 WT=0.93110704 mean=0.90356749 small=0.79434633 best_epoch=2 seconds=657.5
+epoch=6 ET=0.87154627 TC=0.90815306 WT=0.93123537 mean=0.90364490 small=0.79512066 best_epoch=6 seconds=656.1
+epoch=7 ET=0.87145877 TC=0.90791565 WT=0.93118763 mean=0.90352068 small=0.79381111 best_epoch=6 seconds=673.2
+epoch=8 ET=0.87143117 TC=0.90790099 WT=0.93114030 mean=0.90349082 small=0.79529594 best_epoch=6 seconds=683.7
+epoch=9 ET=0.87150115 TC=0.90800840 WT=0.93128115 mean=0.90359690 small=0.79306294 best_epoch=6 seconds=686.2
+epoch=10 ET=0.87177128 TC=0.90791440 WT=0.93117326 mean=0.90361965 small=0.79471465 best_epoch=6 seconds=681.7
+epoch=11 ET=0.87203729 TC=0.90805721 WT=0.93127364 mean=0.90378938 small=0.79440233 best_epoch=11 seconds=679.3
+epoch=12 ET=0.87231654 TC=0.90786821 WT=0.93124098 mean=0.90380857 small=0.79560998 best_epoch=12 seconds=681.2
+epoch=13 ET=0.87267083 TC=0.90795070 WT=0.93132204 mean=0.90398119 small=0.79554652 best_epoch=13 seconds=680.8
+epoch=14 ET=0.87277633 TC=0.90788054 WT=0.93117720 mean=0.90394469 small=0.79505857 best_epoch=13 seconds=683.7
+epoch=15 ET=0.87295032 TC=0.90789014 WT=0.93125111 mean=0.90403052 small=0.79414085 best_epoch=15 seconds=682.6
+epoch=16 ET=0.87313282 TC=0.90797454 WT=0.93114865 mean=0.90408534 small=0.79451935 best_epoch=16 seconds=684.5
+epoch=17 ET=0.87311482 TC=0.90798616 WT=0.93129921 mean=0.90413340 small=0.79447015 best_epoch=17 seconds=684.4
+epoch=18 ET=0.87384456 TC=0.90805876 WT=0.93122482 mean=0.90437605 small=0.79713939 best_epoch=18 seconds=684.3
+epoch=19 ET=0.87383699 TC=0.90799928 WT=0.93131912 mean=0.90438513 small=0.79667409 best_epoch=19 seconds=685.6
+epoch=20 ET=0.87467527 TC=0.90798450 WT=0.93130803 mean=0.90465593 small=0.79865169 best_epoch=20 seconds=682.6
+epoch=21 ET=0.87388027 TC=0.90802568 WT=0.93129891 mean=0.90440162 small=0.79800016 best_epoch=20 seconds=684.0
+epoch=22 ET=0.87464744 TC=0.90805972 WT=0.93128949 mean=0.90466555 small=0.79720676 best_epoch=22 seconds=686.2
+epoch=23 ET=0.87473345 TC=0.90811795 WT=0.93136472 mean=0.90473870 small=0.79824103 best_epoch=23 seconds=685.9
+epoch=24 ET=0.87458217 TC=0.90807462 WT=0.93130863 mean=0.90465514 small=0.79875680 best_epoch=23 seconds=682.6
+epoch=25 ET=0.87456852 TC=0.90803164 WT=0.93132758 mean=0.90464258 small=0.79770591 best_epoch=23 seconds=684.7
+epoch=26 ET=0.87565792 TC=0.90804899 WT=0.93132406 mean=0.90501032 small=0.79949775 best_epoch=26 seconds=688.2
+epoch=27 ET=0.87491316 TC=0.90804172 WT=0.93144947 mean=0.90480145 small=0.79760503 best_epoch=26 seconds=685.1
+epoch=28 ET=0.87458843 TC=0.90808201 WT=0.93141901 mean=0.90469648 small=0.79806501 best_epoch=26 seconds=684.4
+epoch=29 ET=0.87455249 TC=0.90802765 WT=0.93141931 mean=0.90466648 small=0.79665986 best_epoch=26 seconds=660.7
+epoch=30 ET=0.87535930 TC=0.90811002 WT=0.93135875 mean=0.90494269 small=0.79944614 best_epoch=26 seconds=657.1
+epoch=31 ET=0.87357730 TC=0.90813476 WT=0.93136430 mean=0.90435878 small=0.79411139 best_epoch=26 seconds=657.3
+epoch=32 ET=0.87506056 TC=0.90813506 WT=0.93144363 mean=0.90487975 small=0.79850037 best_epoch=26 seconds=654.4
+epoch=33 ET=0.87450713 TC=0.90817213 WT=0.93142855 mean=0.90470260 small=0.79660142 best_epoch=26 seconds=658.1
+epoch=34 ET=0.87534332 TC=0.90811402 WT=0.93143159 mean=0.90496298 small=0.79837004 best_epoch=26 seconds=675.2
+epoch=35 ET=0.87432081 TC=0.90813690 WT=0.93141127 mean=0.90462299 small=0.79624683 best_epoch=26 seconds=654.8
+epoch=36 ET=0.87516886 TC=0.90800542 WT=0.93142390 mean=0.90486606 small=0.79737885 best_epoch=26 seconds=659.1
+finished stopped_by=early_stopping best_epoch=26 ET=0.87565792 mean=0.90501032
+start run=config_1_trial_004_seed_17 seed=17 initial_state=b1a0648bc56a9ed3d10c38b8b58f368a335403d3564737c270331604c9c77d2c epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87109935 TC=0.90813386 WT=0.93103456 mean=0.90342259 small=0.79268940 best_epoch=0 seconds=657.5
+epoch=2 ET=0.87148589 TC=0.90827650 WT=0.93115234 mean=0.90363824 small=0.79378390 best_epoch=2 seconds=655.1
+epoch=3 ET=0.87074679 TC=0.90801746 WT=0.93118179 mean=0.90331535 small=0.79081911 best_epoch=2 seconds=660.6
+epoch=4 ET=0.87116224 TC=0.90808713 WT=0.93120444 mean=0.90348460 small=0.79323558 best_epoch=2 seconds=659.6
+epoch=5 ET=0.87153608 TC=0.90815675 WT=0.93119413 mean=0.90362899 small=0.79438638 best_epoch=2 seconds=657.4
+epoch=6 ET=0.87127382 TC=0.90797055 WT=0.93124717 mean=0.90349718 small=0.79245412 best_epoch=2 seconds=656.8
+epoch=7 ET=0.87156147 TC=0.90803146 WT=0.93122476 mean=0.90360590 small=0.79337075 best_epoch=2 seconds=657.7
+epoch=8 ET=0.87170422 TC=0.90811753 WT=0.93111879 mean=0.90364685 small=0.79505142 best_epoch=8 seconds=657.3
+epoch=9 ET=0.87151748 TC=0.90793210 WT=0.93115801 mean=0.90353586 small=0.79359334 best_epoch=8 seconds=657.1
+epoch=10 ET=0.87075692 TC=0.90790468 WT=0.93120795 mean=0.90328985 small=0.79035839 best_epoch=8 seconds=656.6
+epoch=11 ET=0.87204140 TC=0.90780354 WT=0.93118143 mean=0.90367546 small=0.79424134 best_epoch=11 seconds=656.0
+epoch=12 ET=0.87240863 TC=0.90803242 WT=0.93126005 mean=0.90390037 small=0.79536776 best_epoch=12 seconds=656.1
+epoch=13 ET=0.87290937 TC=0.90791887 WT=0.93120736 mean=0.90401187 small=0.79666972 best_epoch=13 seconds=655.6
+epoch=14 ET=0.87271982 TC=0.90784955 WT=0.93118006 mean=0.90391648 small=0.79496008 best_epoch=13 seconds=657.3
+epoch=15 ET=0.87298888 TC=0.90794176 WT=0.93129170 mean=0.90407411 small=0.79585498 best_epoch=15 seconds=656.9
+epoch=16 ET=0.87294275 TC=0.90797031 WT=0.93126768 mean=0.90406024 small=0.79576388 best_epoch=15 seconds=656.5
+epoch=17 ET=0.87322634 TC=0.90806687 WT=0.93122166 mean=0.90417163 small=0.79612158 best_epoch=17 seconds=658.5
+epoch=18 ET=0.87263089 TC=0.90798229 WT=0.93127578 mean=0.90396299 small=0.79528285 best_epoch=17 seconds=656.7
+epoch=19 ET=0.87287754 TC=0.90794599 WT=0.93130773 mean=0.90404375 small=0.79458491 best_epoch=17 seconds=657.4
+epoch=20 ET=0.87277442 TC=0.90810198 WT=0.93133777 mean=0.90407139 small=0.79417971 best_epoch=17 seconds=659.5
+epoch=21 ET=0.87359780 TC=0.90817064 WT=0.93140399 mean=0.90439081 small=0.79752382 best_epoch=21 seconds=657.7
+epoch=22 ET=0.87318510 TC=0.90809631 WT=0.93132955 mean=0.90420365 small=0.79638479 best_epoch=21 seconds=659.1
+epoch=23 ET=0.87410152 TC=0.90812206 WT=0.93133003 mean=0.90451787 small=0.79720855 best_epoch=23 seconds=657.0
+epoch=24 ET=0.87380970 TC=0.90818560 WT=0.93142658 mean=0.90447396 small=0.79635991 best_epoch=23 seconds=657.3
+epoch=25 ET=0.87392795 TC=0.90808994 WT=0.93127638 mean=0.90443142 small=0.79728407 best_epoch=23 seconds=657.6
+epoch=26 ET=0.87411958 TC=0.90805662 WT=0.93129349 mean=0.90448989 small=0.79742927 best_epoch=23 seconds=656.0
+epoch=27 ET=0.87417650 TC=0.90798795 WT=0.93136400 mean=0.90450948 small=0.79658735 best_epoch=23 seconds=657.2
+epoch=28 ET=0.87409955 TC=0.90814579 WT=0.93137425 mean=0.90453986 small=0.79613339 best_epoch=28 seconds=656.5
+epoch=29 ET=0.87455368 TC=0.90822369 WT=0.93141478 mean=0.90473072 small=0.79723771 best_epoch=29 seconds=657.5
+epoch=30 ET=0.87450922 TC=0.90813583 WT=0.93137163 mean=0.90467223 small=0.79774044 best_epoch=29 seconds=659.8
+epoch=31 ET=0.87464213 TC=0.90809023 WT=0.93140465 mean=0.90471234 small=0.79747123 best_epoch=29 seconds=658.0
+epoch=32 ET=0.87473106 TC=0.90811938 WT=0.93141973 mean=0.90475672 small=0.79738266 best_epoch=32 seconds=655.7
+epoch=33 ET=0.87519825 TC=0.90808016 WT=0.93140894 mean=0.90489578 small=0.79807406 best_epoch=33 seconds=657.9
+epoch=34 ET=0.87486762 TC=0.90819764 WT=0.93145043 mean=0.90483856 small=0.79787320 best_epoch=33 seconds=655.8
+epoch=35 ET=0.87492573 TC=0.90802264 WT=0.93141818 mean=0.90478885 small=0.79683901 best_epoch=33 seconds=660.6
+epoch=36 ET=0.87469572 TC=0.90797150 WT=0.93139899 mean=0.90468874 small=0.79624224 best_epoch=33 seconds=656.8
+epoch=37 ET=0.87562561 TC=0.90799177 WT=0.93142390 mean=0.90501376 small=0.79846497 best_epoch=37 seconds=655.7
+epoch=38 ET=0.87529063 TC=0.90812147 WT=0.93143916 mean=0.90495042 small=0.79679437 best_epoch=37 seconds=658.4
+epoch=39 ET=0.87458622 TC=0.90812379 WT=0.93144429 mean=0.90471810 small=0.79542358 best_epoch=37 seconds=656.0
+epoch=40 ET=0.87516099 TC=0.90805495 WT=0.93140900 mean=0.90487498 small=0.79624572 best_epoch=37 seconds=655.7
+epoch=41 ET=0.87515420 TC=0.90802854 WT=0.93144071 mean=0.90487448 small=0.79632369 best_epoch=37 seconds=658.5
+epoch=42 ET=0.87517184 TC=0.90814590 WT=0.93144083 mean=0.90491952 small=0.79635310 best_epoch=37 seconds=656.6
+epoch=43 ET=0.87531966 TC=0.90815204 WT=0.93145275 mean=0.90497482 small=0.79686947 best_epoch=37 seconds=661.3
+epoch=44 ET=0.87536883 TC=0.90810531 WT=0.93145752 mean=0.90497722 small=0.79597838 best_epoch=37 seconds=656.1
+epoch=45 ET=0.87529415 TC=0.90815580 WT=0.93146002 mean=0.90496999 small=0.79600947 best_epoch=37 seconds=658.6
+epoch=46 ET=0.87561560 TC=0.90812099 WT=0.93146938 mean=0.90506866 small=0.79689535 best_epoch=46 seconds=656.1
+epoch=47 ET=0.87525600 TC=0.90810710 WT=0.93145442 mean=0.90493917 small=0.79590049 best_epoch=46 seconds=657.6
+epoch=48 ET=0.87515318 TC=0.90814894 WT=0.93147463 mean=0.90492558 small=0.79486064 best_epoch=46 seconds=657.9
+epoch=49 ET=0.87538880 TC=0.90808201 WT=0.93147236 mean=0.90498106 small=0.79565188 best_epoch=46 seconds=656.2
+epoch=50 ET=0.87530881 TC=0.90815473 WT=0.93145919 mean=0.90497424 small=0.79499174 best_epoch=46 seconds=657.5
+epoch=51 ET=0.87559462 TC=0.90809250 WT=0.93146861 mean=0.90505191 small=0.79591563 best_epoch=46 seconds=659.3
+epoch=52 ET=0.87599844 TC=0.90810484 WT=0.93147075 mean=0.90519134 small=0.79683484 best_epoch=52 seconds=656.6
+epoch=53 ET=0.87571126 TC=0.90815657 WT=0.93146402 mean=0.90511062 small=0.79679076 best_epoch=52 seconds=655.4
+epoch=54 ET=0.87596029 TC=0.90814257 WT=0.93146288 mean=0.90518858 small=0.79673826 best_epoch=52 seconds=658.8
+epoch=55 ET=0.87606227 TC=0.90819782 WT=0.93147111 mean=0.90524373 small=0.79728650 best_epoch=55 seconds=658.7
+epoch=56 ET=0.87630063 TC=0.90819013 WT=0.93146616 mean=0.90531898 small=0.79810464 best_epoch=56 seconds=657.8
+epoch=57 ET=0.87588108 TC=0.90823621 WT=0.93147343 mean=0.90519691 small=0.79626945 best_epoch=56 seconds=656.4
+epoch=58 ET=0.87613195 TC=0.90820235 WT=0.93147230 mean=0.90526887 small=0.79709866 best_epoch=56 seconds=655.9
+epoch=59 ET=0.87618494 TC=0.90820450 WT=0.93147326 mean=0.90528756 small=0.79753501 best_epoch=56 seconds=656.7
+epoch=60 ET=0.87623262 TC=0.90819991 WT=0.93147236 mean=0.90530163 small=0.79791118 best_epoch=56 seconds=656.8
+epoch=61 ET=0.87609482 TC=0.90819138 WT=0.93147504 mean=0.90525375 small=0.79778041 best_epoch=56 seconds=657.6
+epoch=62 ET=0.87617803 TC=0.90819645 WT=0.93147326 mean=0.90528258 small=0.79788395 best_epoch=56 seconds=657.3
+epoch=63 ET=0.87617153 TC=0.90817899 WT=0.93147397 mean=0.90527483 small=0.79787433 best_epoch=56 seconds=656.9
+epoch=64 ET=0.87611449 TC=0.90817457 WT=0.93147260 mean=0.90525389 small=0.79779521 best_epoch=56 seconds=655.8
+epoch=65 ET=0.87618989 TC=0.90817380 WT=0.93147618 mean=0.90527995 small=0.79786879 best_epoch=56 seconds=655.7
+epoch=66 ET=0.87625736 TC=0.90817779 WT=0.93147367 mean=0.90530294 small=0.79802096 best_epoch=56 seconds=655.8
+finished stopped_by=early_stopping best_epoch=56 ET=0.87630063 mean=0.90531898
+start run=config_2_trial_002_seed_3 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87096053 TC=0.90816647 WT=0.93133664 mean=0.90348788 small=0.79112336 best_epoch=0 seconds=659.2
+epoch=2 ET=0.87127125 TC=0.90818924 WT=0.93131697 mean=0.90359249 small=0.79227321 best_epoch=2 seconds=666.0
+epoch=3 ET=0.87106586 TC=0.90814394 WT=0.93120366 mean=0.90347115 small=0.79150979 best_epoch=2 seconds=687.1
+epoch=4 ET=0.87151927 TC=0.90803784 WT=0.93119377 mean=0.90358363 small=0.79324694 best_epoch=2 seconds=686.6
+epoch=5 ET=0.87157923 TC=0.90770799 WT=0.93089586 mean=0.90339436 small=0.79539679 best_epoch=2 seconds=679.5
+epoch=6 ET=0.87150997 TC=0.90807086 WT=0.93113458 mean=0.90357180 small=0.79568386 best_epoch=2 seconds=658.2
+epoch=7 ET=0.87121886 TC=0.90772158 WT=0.93103123 mean=0.90332389 small=0.79390358 best_epoch=2 seconds=659.9
+epoch=8 ET=0.87126803 TC=0.90767652 WT=0.93097460 mean=0.90330638 small=0.79564057 best_epoch=2 seconds=657.5
+epoch=9 ET=0.87147981 TC=0.90784091 WT=0.93120217 mean=0.90350763 small=0.79351720 best_epoch=2 seconds=660.6
+epoch=10 ET=0.87151557 TC=0.90777010 WT=0.93098807 mean=0.90342458 small=0.79507547 best_epoch=2 seconds=658.4
+epoch=11 ET=0.87157971 TC=0.90784192 WT=0.93115884 mean=0.90352682 small=0.79486949 best_epoch=2 seconds=659.3
+epoch=12 ET=0.87164950 TC=0.90772521 WT=0.93111718 mean=0.90349730 small=0.79413925 best_epoch=2 seconds=658.6
+epoch=13 ET=0.87180561 TC=0.90775317 WT=0.93125719 mean=0.90360532 small=0.79458287 best_epoch=13 seconds=658.6
+epoch=14 ET=0.87164205 TC=0.90773284 WT=0.93099201 mean=0.90345563 small=0.79408693 best_epoch=13 seconds=662.3
+epoch=15 ET=0.87193602 TC=0.90782714 WT=0.93113524 mean=0.90363280 small=0.79414633 best_epoch=15 seconds=658.3
+epoch=16 ET=0.87221408 TC=0.90790027 WT=0.93103307 mean=0.90371581 small=0.79313758 best_epoch=16 seconds=658.6
+epoch=17 ET=0.87282163 TC=0.90782869 WT=0.93122357 mean=0.90395796 small=0.79411511 best_epoch=17 seconds=659.6
+epoch=18 ET=0.87365663 TC=0.90790039 WT=0.93110645 mean=0.90422116 small=0.79646481 best_epoch=18 seconds=659.0
+epoch=19 ET=0.87348819 TC=0.90786803 WT=0.93122429 mean=0.90419350 small=0.79639697 best_epoch=18 seconds=661.6
+epoch=20 ET=0.87396061 TC=0.90786773 WT=0.93119490 mean=0.90434108 small=0.79764391 best_epoch=20 seconds=658.8
+epoch=21 ET=0.87375432 TC=0.90801638 WT=0.93117052 mean=0.90431374 small=0.79596013 best_epoch=20 seconds=662.3
+epoch=22 ET=0.87397283 TC=0.90801501 WT=0.93119705 mean=0.90439496 small=0.79679514 best_epoch=22 seconds=659.2
+epoch=23 ET=0.87443233 TC=0.90820956 WT=0.93130803 mean=0.90464997 small=0.79587275 best_epoch=23 seconds=660.0
+epoch=24 ET=0.87348545 TC=0.90801746 WT=0.93113250 mean=0.90421180 small=0.79653065 best_epoch=23 seconds=681.1
+epoch=25 ET=0.87385589 TC=0.90796703 WT=0.93123108 mean=0.90435133 small=0.79855908 best_epoch=23 seconds=686.5
+epoch=26 ET=0.87478358 TC=0.90797329 WT=0.93124127 mean=0.90466605 small=0.79716848 best_epoch=26 seconds=685.8
+epoch=27 ET=0.87332654 TC=0.90803754 WT=0.93143088 mean=0.90426499 small=0.79461555 best_epoch=26 seconds=683.3
+epoch=28 ET=0.87373179 TC=0.90812743 WT=0.93136978 mean=0.90440967 small=0.79627186 best_epoch=26 seconds=685.6
+epoch=29 ET=0.87350005 TC=0.90812290 WT=0.93139589 mean=0.90433961 small=0.79572718 best_epoch=26 seconds=677.2
+epoch=30 ET=0.87382108 TC=0.90815765 WT=0.93125147 mean=0.90441006 small=0.79621887 best_epoch=26 seconds=657.0
+epoch=31 ET=0.87434578 TC=0.90817946 WT=0.93130004 mean=0.90460843 small=0.79479513 best_epoch=26 seconds=656.7
+epoch=32 ET=0.87396288 TC=0.90829009 WT=0.93144178 mean=0.90456492 small=0.79606332 best_epoch=26 seconds=658.1
+epoch=33 ET=0.87390679 TC=0.90826237 WT=0.93140590 mean=0.90452502 small=0.79533381 best_epoch=26 seconds=657.4
+epoch=34 ET=0.87460154 TC=0.90828305 WT=0.93141371 mean=0.90476610 small=0.79604096 best_epoch=34 seconds=657.5
+epoch=35 ET=0.87425631 TC=0.90834141 WT=0.93140095 mean=0.90466623 small=0.79598366 best_epoch=34 seconds=657.4
+epoch=36 ET=0.87387836 TC=0.90826976 WT=0.93142051 mean=0.90452288 small=0.79458194 best_epoch=34 seconds=660.7
+epoch=37 ET=0.87402231 TC=0.90835124 WT=0.93144876 mean=0.90460744 small=0.79461856 best_epoch=34 seconds=653.7
+epoch=38 ET=0.87427914 TC=0.90839463 WT=0.93150103 mean=0.90472494 small=0.79701446 best_epoch=34 seconds=659.0
+epoch=39 ET=0.87355924 TC=0.90849674 WT=0.93149525 mean=0.90451707 small=0.79471694 best_epoch=34 seconds=656.7
+epoch=40 ET=0.87507910 TC=0.90845042 WT=0.93146151 mean=0.90499701 small=0.79767033 best_epoch=40 seconds=657.3
+epoch=41 ET=0.87447536 TC=0.90847737 WT=0.93149608 mean=0.90481627 small=0.79508524 best_epoch=40 seconds=658.5
+epoch=42 ET=0.87501425 TC=0.90851730 WT=0.93147665 mean=0.90500273 small=0.79488785 best_epoch=42 seconds=658.3
+epoch=43 ET=0.87502730 TC=0.90841186 WT=0.93145555 mean=0.90496490 small=0.79489756 best_epoch=42 seconds=656.3
+epoch=44 ET=0.87480003 TC=0.90833104 WT=0.93146473 mean=0.90486526 small=0.79448573 best_epoch=42 seconds=659.8
+epoch=45 ET=0.87456590 TC=0.90842819 WT=0.93146372 mean=0.90481927 small=0.79352426 best_epoch=42 seconds=658.8
+epoch=46 ET=0.87508190 TC=0.90833324 WT=0.93147784 mean=0.90496433 small=0.79569318 best_epoch=42 seconds=655.7
+epoch=47 ET=0.87504596 TC=0.90842712 WT=0.93150765 mean=0.90499357 small=0.79508504 best_epoch=42 seconds=656.6
+epoch=48 ET=0.87491477 TC=0.90835816 WT=0.93150342 mean=0.90492545 small=0.79444699 best_epoch=42 seconds=658.9
+epoch=49 ET=0.87504315 TC=0.90832812 WT=0.93151933 mean=0.90496353 small=0.79457176 best_epoch=42 seconds=656.8
+epoch=50 ET=0.87486720 TC=0.90841138 WT=0.93150103 mean=0.90492654 small=0.79490624 best_epoch=42 seconds=659.0
+epoch=51 ET=0.87511653 TC=0.90836978 WT=0.93151408 mean=0.90500013 small=0.79524022 best_epoch=42 seconds=658.2
+epoch=52 ET=0.87509137 TC=0.90837413 WT=0.93150747 mean=0.90499099 small=0.79463809 best_epoch=42 seconds=657.2
+finished stopped_by=early_stopping best_epoch=42 ET=0.87501425 mean=0.90500273
+start run=config_2_trial_002_seed_17 seed=17 initial_state=b1a0648bc56a9ed3d10c38b8b58f368a335403d3564737c270331604c9c77d2c epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87102771 TC=0.90817523 WT=0.93132836 mean=0.90351043 small=0.79136136 best_epoch=0 seconds=661.6
+epoch=2 ET=0.87133992 TC=0.90831959 WT=0.93129957 mean=0.90365303 small=0.79253155 best_epoch=2 seconds=680.7
+epoch=3 ET=0.87087047 TC=0.90816730 WT=0.93121719 mean=0.90341832 small=0.79097129 best_epoch=2 seconds=683.2
+epoch=4 ET=0.87118500 TC=0.90812039 WT=0.93115962 mean=0.90348834 small=0.79327008 best_epoch=2 seconds=668.1
+epoch=5 ET=0.87154722 TC=0.90815580 WT=0.93109268 mean=0.90359857 small=0.79570197 best_epoch=2 seconds=657.9
+epoch=6 ET=0.87132323 TC=0.90785658 WT=0.93114251 mean=0.90344077 small=0.79314055 best_epoch=2 seconds=656.9
+epoch=7 ET=0.87144148 TC=0.90782565 WT=0.93107587 mean=0.90344767 small=0.79423389 best_epoch=2 seconds=655.7
+epoch=8 ET=0.87126040 TC=0.90793133 WT=0.93091851 mean=0.90337008 small=0.79560624 best_epoch=2 seconds=657.3
+epoch=9 ET=0.87123311 TC=0.90783322 WT=0.93101919 mean=0.90336184 small=0.79426276 best_epoch=2 seconds=656.8
+epoch=10 ET=0.87031603 TC=0.90768158 WT=0.93108022 mean=0.90302595 small=0.78965536 best_epoch=2 seconds=656.7
+epoch=11 ET=0.87137002 TC=0.90758336 WT=0.93104148 mean=0.90333162 small=0.79499141 best_epoch=2 seconds=656.5
+epoch=12 ET=0.87175769 TC=0.90790462 WT=0.93113154 mean=0.90359795 small=0.79527712 best_epoch=2 seconds=657.6
+epoch=13 ET=0.87212813 TC=0.90777737 WT=0.93104875 mean=0.90365142 small=0.79626075 best_epoch=2 seconds=659.2
+epoch=14 ET=0.87197918 TC=0.90765303 WT=0.93096650 mean=0.90353290 small=0.79565013 best_epoch=2 seconds=658.9
+epoch=15 ET=0.87252194 TC=0.90780884 WT=0.93120587 mean=0.90384555 small=0.79596330 best_epoch=15 seconds=655.7
+epoch=16 ET=0.87254477 TC=0.90772521 WT=0.93107498 mean=0.90378165 small=0.79695800 best_epoch=15 seconds=659.0
+epoch=17 ET=0.87258077 TC=0.90793169 WT=0.93106169 mean=0.90385805 small=0.79611116 best_epoch=17 seconds=657.7
+epoch=18 ET=0.87265438 TC=0.90785140 WT=0.93111306 mean=0.90387295 small=0.79589604 best_epoch=18 seconds=658.3
+epoch=19 ET=0.87289548 TC=0.90791517 WT=0.93119061 mean=0.90400042 small=0.79405345 best_epoch=19 seconds=659.2
+epoch=20 ET=0.87295592 TC=0.90790677 WT=0.93117487 mean=0.90401252 small=0.79591064 best_epoch=20 seconds=656.0
+epoch=21 ET=0.87345916 TC=0.90808195 WT=0.93132848 mean=0.90428986 small=0.79755565 best_epoch=21 seconds=658.1
+epoch=22 ET=0.87425202 TC=0.90798384 WT=0.93117762 mean=0.90447116 small=0.79836073 best_epoch=22 seconds=659.4
+epoch=23 ET=0.87472039 TC=0.90812302 WT=0.93121213 mean=0.90468518 small=0.79793979 best_epoch=23 seconds=659.0
+epoch=24 ET=0.87415898 TC=0.90816528 WT=0.93132925 mean=0.90455117 small=0.79687283 best_epoch=23 seconds=658.5
+epoch=25 ET=0.87425345 TC=0.90804034 WT=0.93108487 mean=0.90445956 small=0.79655745 best_epoch=23 seconds=660.8
+epoch=26 ET=0.87491328 TC=0.90797698 WT=0.93113667 mean=0.90467564 small=0.79791084 best_epoch=23 seconds=657.6
+epoch=27 ET=0.87433606 TC=0.90809864 WT=0.93124712 mean=0.90456061 small=0.79580627 best_epoch=23 seconds=658.9
+epoch=28 ET=0.87432820 TC=0.90817487 WT=0.93123454 mean=0.90457920 small=0.79615314 best_epoch=23 seconds=655.2
+epoch=29 ET=0.87473941 TC=0.90819854 WT=0.93134010 mean=0.90475935 small=0.79840077 best_epoch=29 seconds=658.0
+epoch=30 ET=0.87505835 TC=0.90811723 WT=0.93126237 mean=0.90481265 small=0.79886517 best_epoch=30 seconds=655.4
+epoch=31 ET=0.87463099 TC=0.90808254 WT=0.93131298 mean=0.90467550 small=0.79701951 best_epoch=30 seconds=659.9
+epoch=32 ET=0.87536126 TC=0.90814680 WT=0.93136811 mean=0.90495872 small=0.79920845 best_epoch=32 seconds=661.4
+epoch=33 ET=0.87558889 TC=0.90813583 WT=0.93132895 mean=0.90501789 small=0.79946870 best_epoch=33 seconds=659.5
+epoch=34 ET=0.87579799 TC=0.90831268 WT=0.93139958 mean=0.90517008 small=0.80020448 best_epoch=34 seconds=658.7
+epoch=35 ET=0.87514555 TC=0.90813291 WT=0.93133742 mean=0.90487196 small=0.79802928 best_epoch=34 seconds=659.1
+epoch=36 ET=0.87497067 TC=0.90802288 WT=0.93131745 mean=0.90477033 small=0.79753284 best_epoch=34 seconds=658.0
+epoch=37 ET=0.87569165 TC=0.90802991 WT=0.93136638 mean=0.90502932 small=0.79885936 best_epoch=34 seconds=659.5
+epoch=38 ET=0.87547964 TC=0.90818065 WT=0.93137240 mean=0.90501090 small=0.79742594 best_epoch=34 seconds=658.3
+epoch=39 ET=0.87519526 TC=0.90826601 WT=0.93138909 mean=0.90495012 small=0.79658917 best_epoch=34 seconds=657.5
+epoch=40 ET=0.87524885 TC=0.90817124 WT=0.93133003 mean=0.90491670 small=0.79655830 best_epoch=34 seconds=658.0
+epoch=41 ET=0.87468809 TC=0.90818495 WT=0.93139821 mean=0.90475708 small=0.79509968 best_epoch=34 seconds=657.7
+epoch=42 ET=0.87546015 TC=0.90826374 WT=0.93139446 mean=0.90503945 small=0.79700019 best_epoch=34 seconds=659.7
+epoch=43 ET=0.87545323 TC=0.90833479 WT=0.93141478 mean=0.90506760 small=0.79668606 best_epoch=34 seconds=657.0
+epoch=44 ET=0.87507731 TC=0.90830570 WT=0.93141806 mean=0.90493369 small=0.79548833 best_epoch=34 seconds=658.5
+finished stopped_by=early_stopping best_epoch=34 ET=0.87579799 mean=0.90517008
+start run=config_3_trial_000_seed_3 seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87043905 TC=0.90797240 WT=0.93107039 mean=0.90316061 small=0.79024028 best_epoch=0 seconds=654.4
+epoch=2 ET=0.87143505 TC=0.90637529 WT=0.93067920 mean=0.90282985 small=0.79680093 best_epoch=0 seconds=657.9
+epoch=3 ET=0.86991692 TC=0.90642321 WT=0.93027192 mean=0.90220402 small=0.79037320 best_epoch=0 seconds=657.6
+epoch=4 ET=0.87104625 TC=0.90666318 WT=0.93087488 mean=0.90286144 small=0.79503787 best_epoch=0 seconds=657.4
+epoch=5 ET=0.86941427 TC=0.90589446 WT=0.93015897 mean=0.90182257 small=0.79527290 best_epoch=0 seconds=658.9
+epoch=6 ET=0.86973190 TC=0.90723342 WT=0.93078983 mean=0.90258505 small=0.79372852 best_epoch=0 seconds=660.9
+epoch=7 ET=0.87003821 TC=0.90637803 WT=0.93060076 mean=0.90233900 small=0.79428118 best_epoch=0 seconds=658.5
+epoch=8 ET=0.86738908 TC=0.90614092 WT=0.93047893 mean=0.90133631 small=0.79549114 best_epoch=0 seconds=657.9
+epoch=9 ET=0.87014228 TC=0.90678799 WT=0.93091452 mean=0.90261493 small=0.79403798 best_epoch=0 seconds=658.5
+epoch=10 ET=0.86968625 TC=0.90656310 WT=0.93051702 mean=0.90225546 small=0.79428122 best_epoch=0 seconds=660.4
+epoch=11 ET=0.86998570 TC=0.90658492 WT=0.93073034 mean=0.90243365 small=0.79417664 best_epoch=0 seconds=659.2
+epoch=12 ET=0.87076169 TC=0.90695816 WT=0.93087119 mean=0.90286368 small=0.79426922 best_epoch=0 seconds=657.7
+epoch=13 ET=0.87139279 TC=0.90693235 WT=0.93117440 mean=0.90316651 small=0.79590707 best_epoch=0 seconds=658.0
+epoch=14 ET=0.86935216 TC=0.90678775 WT=0.93054026 mean=0.90222673 small=0.79228989 best_epoch=0 seconds=661.5
+epoch=15 ET=0.87180448 TC=0.90706068 WT=0.93096614 mean=0.90327710 small=0.79527475 best_epoch=0 seconds=655.8
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+start run=config_3_trial_000_seed_17 seed=17 initial_state=b1a0648bc56a9ed3d10c38b8b58f368a335403d3564737c270331604c9c77d2c epoch0_ET=0.87117827 epoch0_mean=0.90358905
+epoch=1 ET=0.87105048 TC=0.90797013 WT=0.93087786 mean=0.90329949 small=0.79330014 best_epoch=0 seconds=655.4
+epoch=2 ET=0.87060177 TC=0.90655273 WT=0.93038428 mean=0.90251293 small=0.79667586 best_epoch=0 seconds=659.5
+epoch=3 ET=0.87051570 TC=0.90610462 WT=0.93064094 mean=0.90242042 small=0.79226040 best_epoch=0 seconds=659.2
+epoch=4 ET=0.86968815 TC=0.90669268 WT=0.93055737 mean=0.90231274 small=0.79248545 best_epoch=0 seconds=657.7
+epoch=5 ET=0.86984503 TC=0.90740114 WT=0.93086672 mean=0.90270430 small=0.79648521 best_epoch=0 seconds=660.4
+epoch=6 ET=0.86973280 TC=0.90653795 WT=0.93076050 mean=0.90234375 small=0.79308587 best_epoch=0 seconds=658.0
+epoch=7 ET=0.86984694 TC=0.90614337 WT=0.93056786 mean=0.90218606 small=0.79283614 best_epoch=0 seconds=657.4
+epoch=8 ET=0.86982405 TC=0.90664876 WT=0.93024534 mean=0.90223938 small=0.79598718 best_epoch=0 seconds=657.3
+epoch=9 ET=0.86948866 TC=0.90678424 WT=0.93070334 mean=0.90232541 small=0.79295023 best_epoch=0 seconds=657.6
+epoch=10 ET=0.86917162 TC=0.90648836 WT=0.93077284 mean=0.90214427 small=0.78745465 best_epoch=0 seconds=656.7
+epoch=11 ET=0.86973852 TC=0.90655291 WT=0.93076700 mean=0.90235281 small=0.79358996 best_epoch=0 seconds=659.1
+epoch=12 ET=0.87098551 TC=0.90718502 WT=0.93082774 mean=0.90299942 small=0.79471609 best_epoch=0 seconds=659.9
+epoch=13 ET=0.87009639 TC=0.90680301 WT=0.93063444 mean=0.90251128 small=0.79453085 best_epoch=0 seconds=658.4
+epoch=14 ET=0.87068325 TC=0.90633655 WT=0.93049282 mean=0.90250421 small=0.79318986 best_epoch=0 seconds=659.1
+epoch=15 ET=0.87055558 TC=0.90704989 WT=0.93096697 mean=0.90285748 small=0.79689535 best_epoch=0 seconds=662.5
+finished stopped_by=early_stopping best_epoch=0 ET=0.87117827 mean=0.90358905
+{
+  "status": "completed",
+  "replicates": [
+    {
+      "run_name": "config_1_trial_004_seed_3",
+      "seed": 3,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.00016608642926442115,
+      "B7_lr": 1.6608642926442114e-05,
+      "lr_ratio": 10,
+      "weight_decay": 0.008403019628403166,
+      "warmup_epochs": 0,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 26,
+      "ET": 0.8756579160690308,
+      "TC": 0.9080489873886108,
+      "WT": 0.9313240647315979,
+      "Mean": 0.9050103227297465,
+      "Small_ET": 0.799497748377412,
+      "Medium_ET": 0.9084882903509676,
+      "Large_ET": 0.9174944613122066,
+      "precision": 0.9160581841202241,
+      "recall": 0.9058996395222996,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 36,
+      "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 10,
+      "optimizer_steps_skipped": 10,
+      "training_time_seconds": 24249.92903914745,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0,
+      "source_trial": 4,
+      "config_rank": 1
+    },
+    {
+      "run_name": "config_1_trial_004_seed_17",
+      "seed": 17,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.00016608642926442115,
+      "B7_lr": 1.6608642926442114e-05,
+      "lr_ratio": 10,
+      "weight_decay": 0.008403019628403166,
+      "warmup_epochs": 0,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 56,
+      "ET": 0.8763006329536438,
+      "TC": 0.908190131187439,
+      "WT": 0.9314661622047424,
+      "Mean": 0.9053189754486084,
+      "Small_ET": 0.7981046387853055,
+      "Medium_ET": 0.9105173684834437,
+      "Large_ET": 0.9187466264988011,
+      "precision": 0.9145923665597041,
+      "recall": 0.9092361554301827,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 66,
+      "initial_state_sha256": "b1a0648bc56a9ed3d10c38b8b58f368a335403d3564737c270331604c9c77d2c",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 18,
+      "optimizer_steps_skipped": 18,
+      "training_time_seconds": 43380.34679205832,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0,
+      "source_trial": 4,
+      "config_rank": 1
+    },
+    {
+      "run_name": "config_2_trial_002_seed_3",
+      "seed": 3,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.0002304607502979325,
+      "B7_lr": 2.304607502979325e-05,
+      "lr_ratio": 10,
+      "weight_decay": 0.002313079740397431,
+      "warmup_epochs": 5,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 42,
+      "ET": 0.8750142455101013,
+      "TC": 0.9085173010826111,
+      "WT": 0.9314766526222229,
+      "Mean": 0.9050027330716451,
+      "Small_ET": 0.7948878529694962,
+      "Medium_ET": 0.910342944583304,
+      "Large_ET": 0.9182408772728662,
+      "precision": 0.9083636134271486,
+      "recall": 0.9135304079139691,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 52,
+      "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 14,
+      "optimizer_steps_skipped": 14,
+      "training_time_seconds": 34474.226660232525,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0,
+      "source_trial": 2,
+      "config_rank": 2
+    },
+    {
+      "run_name": "config_2_trial_002_seed_17",
+      "seed": 17,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.0002304607502979325,
+      "B7_lr": 2.304607502979325e-05,
+      "lr_ratio": 10,
+      "weight_decay": 0.002313079740397431,
+      "warmup_epochs": 5,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 34,
+      "ET": 0.8757979869842529,
+      "TC": 0.9083126783370972,
+      "WT": 0.9313995838165283,
+      "Mean": 0.9051700830459595,
+      "Small_ET": 0.8002044775291016,
+      "Medium_ET": 0.9087970762138761,
+      "Large_ET": 0.916909889526351,
+      "precision": 0.9126923335789279,
+      "recall": 0.9084337435109716,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 44,
+      "initial_state_sha256": "b1a0648bc56a9ed3d10c38b8b58f368a335403d3564737c270331604c9c77d2c",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 12,
+      "optimizer_steps_skipped": 12,
+      "training_time_seconds": 29016.876736313803,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0,
+      "source_trial": 2,
+      "config_rank": 2
+    },
+    {
+      "run_name": "config_3_trial_000_seed_3",
+      "seed": 3,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.00021649010405284857,
+      "B7_lr": 4.3298020810569716e-05,
+      "lr_ratio": 5,
+      "weight_decay": 0.001477534472199025,
+      "warmup_epochs": 2,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 0,
+      "ET": 0.8711782693862915,
+      "TC": 0.9082375764846802,
+      "WT": 0.9313513040542603,
+      "Mean": 0.9035890499750773,
+      "Small_ET": 0.7923581084859461,
+      "Medium_ET": 0.9042944198512111,
+      "Large_ET": 0.9153368839862812,
+      "precision": 0.913799376439799,
+      "recall": 0.9023185762064561,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 15,
+      "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 5,
+      "optimizer_steps_skipped": 5,
+      "training_time_seconds": 9874.67913843412,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0,
+      "source_trial": 0,
+      "config_rank": 3
+    },
+    {
+      "run_name": "config_3_trial_000_seed_17",
+      "seed": 17,
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.00021649010405284857,
+      "B7_lr": 4.3298020810569716e-05,
+      "lr_ratio": 5,
+      "weight_decay": 0.001477534472199025,
+      "warmup_epochs": 2,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "best_epoch": 0,
+      "ET": 0.8711782693862915,
+      "TC": 0.9082375764846802,
+      "WT": 0.9313513040542603,
+      "Mean": 0.9035890499750773,
+      "Small_ET": 0.7923581084859461,
+      "Medium_ET": 0.9042944198512111,
+      "Large_ET": 0.9153368839862812,
+      "precision": 0.913799376439799,
+      "recall": 0.9023185762064561,
+      "pruned": false,
+      "stopped_by": "early_stopping",
+      "epochs_completed": 15,
+      "initial_state_sha256": "b1a0648bc56a9ed3d10c38b8b58f368a335403d3564737c270331604c9c77d2c",
+      "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+      "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+      "amp_overflow_steps": 6,
+      "optimizer_steps_skipped": 6,
+      "training_time_seconds": 9878.193575149402,
+      "epoch0_metrics": {
+        "validation_loss": 0.09195841225398005,
+        "ET_Dice": 0.8711782693862915,
+        "TC_Dice": 0.9082375764846802,
+        "WT_Dice": 0.9313513040542603,
+        "Arithmetic_Mean_Dice": 0.9035890499750773,
+        "ET_precision": 0.913799376439799,
+        "ET_recall": 0.9023185762064561,
+        "small_ET_Dice": 0.7923581084859461,
+        "medium_ET_Dice": 0.9042944198512111,
+        "large_ET_Dice": 0.9153368839862812,
+        "empty_ET_Dice": 0.0,
+        "validation_scans": 157,
+        "official_validation_scans_accessed": 0,
+        "test_samples_accessed": 0
+      },
+      "official_validation_scans_accessed": 0,
+      "test_samples_accessed": 0,
+      "source_trial": 0,
+      "config_rank": 3
+    }
+  ],
+  "aggregates": [
+    {
+      "config_rank": 1,
+      "source_trial": 4,
+      "mean_ET": 0.8759792745113373,
+      "sd_ET": 0.00032135844230651855,
+      "mean_Mean": 0.9051646490891774,
+      "sd_Mean": 0.0001543263594309674,
+      "mean_Small_ET": 0.7988011935813588,
+      "eligible": true,
+      "config": {
+        "run_name": "B9_HPO_FINAL",
+        "optimizer": "AdamW",
+        "scheduler": "cosine",
+        "regional_lr": 0.00016608642926442115,
+        "lr_ratio": 10,
+        "weight_decay": 0.008403019628403166,
+        "warmup_epochs": 0,
+        "poly_power": null,
+        "gradient_clip": 1.0,
+        "max_epochs": 100,
+        "min_epochs": 15,
+        "patience": 10,
+        "seed": 3
+      }
+    },
+    {
+      "config_rank": 2,
+      "source_trial": 2,
+      "mean_ET": 0.8754061162471771,
+      "sd_ET": 0.00039187073707580566,
+      "mean_Mean": 0.9050864080588024,
+      "sd_Mean": 8.367498715716737e-05,
+      "mean_Small_ET": 0.7975461652492989,
+      "eligible": true,
+      "config": {
+        "run_name": "B9_HPO_FINAL",
+        "optimizer": "AdamW",
+        "scheduler": "cosine",
+        "regional_lr": 0.0002304607502979325,
+        "lr_ratio": 10,
+        "weight_decay": 0.002313079740397431,
+        "warmup_epochs": 5,
+        "poly_power": null,
+        "gradient_clip": 1.0,
+        "max_epochs": 100,
+        "min_epochs": 15,
+        "patience": 10,
+        "seed": 3
+      }
+    },
+    {
+      "config_rank": 3,
+      "source_trial": 0,
+      "mean_ET": 0.8711782693862915,
+      "sd_ET": 0.0,
+      "mean_Mean": 0.9035890499750773,
+      "sd_Mean": 0.0,
+      "mean_Small_ET": 0.7923581084859461,
+      "eligible": true,
+      "config": {
+        "run_name": "B9_HPO_FINAL",
+        "optimizer": "AdamW",
+        "scheduler": "cosine",
+        "regional_lr": 0.00021649010405284857,
+        "lr_ratio": 5,
+        "weight_decay": 0.001477534472199025,
+        "warmup_epochs": 2,
+        "poly_power": null,
+        "gradient_clip": 1.0,
+        "max_epochs": 100,
+        "min_epochs": 15,
+        "patience": 10,
+        "seed": 3
+      }
+    }
+  ],
+  "frozen_winner": {
+    "config_rank": 1,
+    "source_trial": 4,
+    "mean_ET": 0.8759792745113373,
+    "sd_ET": 0.00032135844230651855,
+    "mean_Mean": 0.9051646490891774,
+    "sd_Mean": 0.0001543263594309674,
+    "mean_Small_ET": 0.7988011935813588,
+    "eligible": true,
+    "config": {
+      "run_name": "B9_HPO_FINAL",
+      "optimizer": "AdamW",
+      "scheduler": "cosine",
+      "regional_lr": 0.00016608642926442115,
+      "lr_ratio": 10,
+      "weight_decay": 0.008403019628403166,
+      "warmup_epochs": 0,
+      "poly_power": null,
+      "gradient_clip": 1.0,
+      "max_epochs": 100,
+      "min_epochs": 15,
+      "patience": 10,
+      "seed": 3
+    }
+  },
+  "official_validation_scans_accessed": 0,
+  "test_samples_accessed": 0
+}
+start run=B9_HPO_FINAL seed=3 initial_state=9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837 epoch0_ET=0.88701916 epoch0_mean=0.90908951
+epoch=1 ET=0.88651323 TC=0.91770387 WT=0.92165589 mean=0.90862433 small=0.82372051 best_epoch=0 seconds=821.0
+epoch=2 ET=0.88635010 TC=0.91733867 WT=0.92166424 mean=0.90845100 small=0.82429928 best_epoch=0 seconds=820.5
+epoch=3 ET=0.88634425 TC=0.91828585 WT=0.92161238 mean=0.90874749 small=0.82249431 best_epoch=0 seconds=819.9
+epoch=4 ET=0.88668627 TC=0.91773516 WT=0.92164439 mean=0.90868860 small=0.82414405 best_epoch=0 seconds=818.6
+epoch=5 ET=0.88663274 TC=0.91721320 WT=0.92166787 mean=0.90850461 small=0.82259750 best_epoch=0 seconds=818.7
+epoch=6 ET=0.88696134 TC=0.91785777 WT=0.92167479 mean=0.90883130 small=0.82507283 best_epoch=0 seconds=819.9
+epoch=7 ET=0.88718712 TC=0.91810876 WT=0.92168546 mean=0.90899378 small=0.82638425 best_epoch=0 seconds=822.4
+epoch=8 ET=0.88766980 TC=0.91825902 WT=0.92168862 mean=0.90920581 small=0.82655034 best_epoch=8 seconds=819.8
+epoch=9 ET=0.88788784 TC=0.91790944 WT=0.92172623 mean=0.90917450 small=0.82679013 best_epoch=8 seconds=821.7
+epoch=10 ET=0.88842237 TC=0.91807753 WT=0.92169303 mean=0.90939764 small=0.82762287 best_epoch=10 seconds=816.6
+epoch=11 ET=0.88849229 TC=0.91806394 WT=0.92165899 mean=0.90940507 small=0.82774081 best_epoch=11 seconds=817.8
+epoch=12 ET=0.88910800 TC=0.91829169 WT=0.92171568 mean=0.90970512 small=0.82782172 best_epoch=12 seconds=819.7
+epoch=13 ET=0.88908368 TC=0.91857362 WT=0.92176676 mean=0.90980802 small=0.82799235 best_epoch=13 seconds=818.6
+epoch=14 ET=0.88817453 TC=0.91888338 WT=0.92168987 mean=0.90958260 small=0.82624147 best_epoch=13 seconds=820.9
+epoch=15 ET=0.88965654 TC=0.91857660 WT=0.92173123 mean=0.90998813 small=0.82955955 best_epoch=15 seconds=857.4
+epoch=16 ET=0.88968962 TC=0.91877443 WT=0.92173368 mean=0.91006591 small=0.82922224 best_epoch=16 seconds=854.9
+epoch=17 ET=0.88892770 TC=0.91874218 WT=0.92179632 mean=0.90982207 small=0.82975644 best_epoch=16 seconds=853.1
+epoch=18 ET=0.89119947 TC=0.91841072 WT=0.92175275 mean=0.91045431 small=0.83036797 best_epoch=18 seconds=849.0
+epoch=19 ET=0.88903302 TC=0.91898525 WT=0.92178893 mean=0.90993573 small=0.82773594 best_epoch=18 seconds=848.8
+epoch=20 ET=0.89022779 TC=0.91894227 WT=0.92176944 mean=0.91031317 small=0.83023338 best_epoch=18 seconds=849.5
+epoch=21 ET=0.89114302 TC=0.91880745 WT=0.92176896 mean=0.91057314 small=0.83131963 best_epoch=21 seconds=851.1
+epoch=22 ET=0.88958174 TC=0.91922224 WT=0.92170215 mean=0.91016871 small=0.83034377 best_epoch=21 seconds=851.0
+epoch=23 ET=0.89102042 TC=0.91926348 WT=0.92176604 mean=0.91068331 small=0.83119696 best_epoch=23 seconds=847.3
+epoch=24 ET=0.89150339 TC=0.91892034 WT=0.92178905 mean=0.91073759 small=0.83223082 best_epoch=24 seconds=854.3
+epoch=25 ET=0.89139944 TC=0.91928357 WT=0.92179251 mean=0.91082517 small=0.83088753 best_epoch=25 seconds=849.7
+epoch=26 ET=0.89063764 TC=0.91905135 WT=0.92178690 mean=0.91049196 small=0.83211741 best_epoch=25 seconds=847.9
+epoch=27 ET=0.89225900 TC=0.91965210 WT=0.92177254 mean=0.91122788 small=0.83505391 best_epoch=27 seconds=853.9
+epoch=28 ET=0.89292872 TC=0.91949290 WT=0.92173028 mean=0.91138397 small=0.83497283 best_epoch=28 seconds=847.4
+epoch=29 ET=0.89224732 TC=0.91981620 WT=0.92173409 mean=0.91126587 small=0.83466968 best_epoch=28 seconds=852.3
+epoch=30 ET=0.89203310 TC=0.91949052 WT=0.92186296 mean=0.91112886 small=0.83336386 best_epoch=28 seconds=823.2
+epoch=31 ET=0.89195120 TC=0.91991347 WT=0.92183387 mean=0.91123285 small=0.83461766 best_epoch=28 seconds=821.6
+epoch=32 ET=0.89325458 TC=0.91989893 WT=0.92185122 mean=0.91166824 small=0.83739053 best_epoch=32 seconds=825.1
+epoch=33 ET=0.89271230 TC=0.91993225 WT=0.92186767 mean=0.91150407 small=0.83520277 best_epoch=32 seconds=831.9
+epoch=34 ET=0.89285356 TC=0.92005247 WT=0.92183733 mean=0.91158112 small=0.83594889 best_epoch=32 seconds=834.4
+epoch=35 ET=0.89294600 TC=0.92029160 WT=0.92180526 mean=0.91168096 small=0.83637068 best_epoch=35 seconds=860.2
+epoch=36 ET=0.89391172 TC=0.92043871 WT=0.92178804 mean=0.91204615 small=0.83751744 best_epoch=36 seconds=853.5
+epoch=37 ET=0.89270127 TC=0.92006660 WT=0.92183715 mean=0.91153500 small=0.83490853 best_epoch=36 seconds=822.8
+epoch=38 ET=0.89133763 TC=0.92041206 WT=0.92183709 mean=0.91119560 small=0.83084720 best_epoch=36 seconds=850.2
+epoch=39 ET=0.89352798 TC=0.92022187 WT=0.92180234 mean=0.91185073 small=0.83667452 best_epoch=36 seconds=828.1
+epoch=40 ET=0.89165401 TC=0.92035228 WT=0.92182726 mean=0.91127785 small=0.82998299 best_epoch=36 seconds=845.7
+epoch=41 ET=0.89388722 TC=0.92052388 WT=0.92180938 mean=0.91207349 small=0.83837147 best_epoch=41 seconds=862.5
+epoch=42 ET=0.89195037 TC=0.92055726 WT=0.92174554 mean=0.91141772 small=0.83512047 best_epoch=41 seconds=866.1
+epoch=43 ET=0.89139301 TC=0.92079693 WT=0.92184693 mean=0.91134562 small=0.83006411 best_epoch=41 seconds=831.1
+epoch=44 ET=0.89327765 TC=0.92068738 WT=0.92177230 mean=0.91191244 small=0.83810656 best_epoch=41 seconds=830.8
+epoch=45 ET=0.89276767 TC=0.92057997 WT=0.92179865 mean=0.91171543 small=0.83554441 best_epoch=41 seconds=834.4
+epoch=46 ET=0.89500993 TC=0.92065078 WT=0.92180580 mean=0.91248884 small=0.84072954 best_epoch=46 seconds=833.0
+epoch=47 ET=0.89433080 TC=0.92079347 WT=0.92180771 mean=0.91231066 small=0.83943039 best_epoch=46 seconds=831.0
+epoch=48 ET=0.89484066 TC=0.92086267 WT=0.92181540 mean=0.91250624 small=0.83999796 best_epoch=48 seconds=834.7
+epoch=49 ET=0.89286077 TC=0.92086983 WT=0.92176819 mean=0.91183293 small=0.83675684 best_epoch=48 seconds=858.9
+epoch=50 ET=0.89408195 TC=0.92093319 WT=0.92181093 mean=0.91227535 small=0.83960442 best_epoch=48 seconds=864.1
+epoch=51 ET=0.89423066 TC=0.92105860 WT=0.92180586 mean=0.91236504 small=0.83945973 best_epoch=48 seconds=866.4
+epoch=52 ET=0.89496678 TC=0.92123616 WT=0.92176849 mean=0.91265714 small=0.84090316 best_epoch=52 seconds=864.7
+epoch=53 ET=0.89532626 TC=0.92118716 WT=0.92174315 mean=0.91275219 small=0.84150532 best_epoch=53 seconds=829.0
+epoch=54 ET=0.89525723 TC=0.92128885 WT=0.92178100 mean=0.91277570 small=0.84112565 best_epoch=54 seconds=841.6
+epoch=55 ET=0.89466023 TC=0.92134422 WT=0.92174929 mean=0.91258458 small=0.83843993 best_epoch=54 seconds=858.7
+epoch=56 ET=0.89514697 TC=0.92118919 WT=0.92185384 mean=0.91273000 small=0.84206113 best_epoch=54 seconds=862.2
+epoch=57 ET=0.89339966 TC=0.92136919 WT=0.92182618 mean=0.91219834 small=0.83597220 best_epoch=54 seconds=842.7
+epoch=58 ET=0.89452553 TC=0.92140251 WT=0.92176789 mean=0.91256531 small=0.83872045 best_epoch=54 seconds=827.7
+epoch=59 ET=0.89429408 TC=0.92141575 WT=0.92179662 mean=0.91250215 small=0.83740262 best_epoch=54 seconds=829.5
+epoch=60 ET=0.89527762 TC=0.92150545 WT=0.92173201 mean=0.91283836 small=0.84303737 best_epoch=60 seconds=846.7
+epoch=61 ET=0.89550012 TC=0.92156363 WT=0.92177546 mean=0.91294640 small=0.84264206 best_epoch=61 seconds=856.3
+epoch=62 ET=0.89432055 TC=0.92145300 WT=0.92172968 mean=0.91250108 small=0.83768986 best_epoch=61 seconds=863.6
+epoch=63 ET=0.89464378 TC=0.92143500 WT=0.92165285 mean=0.91257721 small=0.83941370 best_epoch=61 seconds=857.6
+epoch=64 ET=0.89489657 TC=0.92159224 WT=0.92173201 mean=0.91274027 small=0.83987337 best_epoch=61 seconds=856.6
+epoch=65 ET=0.89365900 TC=0.92153037 WT=0.92173070 mean=0.91230669 small=0.83632114 best_epoch=61 seconds=829.2
+epoch=66 ET=0.89435494 TC=0.92161608 WT=0.92161441 mean=0.91252848 small=0.83819696 best_epoch=61 seconds=818.1
+epoch=67 ET=0.89212912 TC=0.92164481 WT=0.92163432 mean=0.91180275 small=0.83316118 best_epoch=61 seconds=829.3
+epoch=68 ET=0.89406335 TC=0.92175931 WT=0.92170620 mean=0.91250962 small=0.83916487 best_epoch=61 seconds=838.7
+epoch=69 ET=0.89498073 TC=0.92172629 WT=0.92162704 mean=0.91277802 small=0.83984435 best_epoch=61 seconds=835.3
+epoch=70 ET=0.89508849 TC=0.92173958 WT=0.92166293 mean=0.91283033 small=0.84000343 best_epoch=61 seconds=834.4
+epoch=71 ET=0.89307624 TC=0.92179406 WT=0.92169815 mean=0.91218948 small=0.83257599 best_epoch=61 seconds=835.7
+finished stopped_by=early_stopping best_epoch=61 ET=0.89550012 mean=0.91294640
+{
+  "run_name": "B9_HPO_FINAL",
+  "seed": 3,
+  "optimizer": "AdamW",
+  "scheduler": "cosine",
+  "regional_lr": 0.00016608642926442115,
+  "B7_lr": 1.6608642926442114e-05,
+  "lr_ratio": 10,
+  "weight_decay": 0.008403019628403166,
+  "warmup_epochs": 0,
+  "poly_power": null,
+  "gradient_clip": 1.0,
+  "best_epoch": 61,
+  "ET": 0.895500123500824,
+  "TC": 0.9215636253356934,
+  "WT": 0.9217754602432251,
+  "Mean": 0.9129464030265808,
+  "Small_ET": 0.8426420621869674,
+  "Medium_ET": 0.9077352712871499,
+  "Large_ET": 0.9244699785885538,
+  "precision": 0.9154942173109509,
+  "recall": 0.918197890561901,
+  "pruned": false,
+  "stopped_by": "early_stopping",
+  "epochs_completed": 71,
+  "initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+  "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+  "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+  "amp_overflow_steps": 24,
+  "optimizer_steps_skipped": 24,
+  "training_time_seconds": 59610.84272520756,
+  "epoch0_metrics": {
+    "validation_loss": 0.08799769175147601,
+    "ET_Dice": 0.887019157409668,
+    "TC_Dice": 0.9189679622650146,
+    "WT_Dice": 0.9212813973426819,
+    "Arithmetic_Mean_Dice": 0.9090895056724548,
+    "ET_precision": 0.9092103298936091,
+    "ET_recall": 0.9113450316933752,
+    "small_ET_Dice": 0.8252055737406552,
+    "medium_ET_Dice": 0.9055031184039473,
+    "large_ET_Dice": 0.9181133447099695,
+    "empty_ET_Dice": 0.0,
+    "validation_scans": 204,
+    "official_validation_scans_accessed": 0,
+    "test_samples_accessed": 0
+  },
+  "official_validation_scans_accessed": 204,
+  "test_samples_accessed": 0,
+  "B9star_minus_B9_ET": 0.002778768539428711,
+  "B9star_minus_B9_TC": 0.0012448430061340332,
+  "B9star_minus_B9_WT": 0.0003510713577270508,
+  "B9star_minus_B9_Mean": 0.0014582276344299316,
+  "B9star_minus_B9_Small_ET": 0.009107514148952833,
+  "minimum_success": true,
+  "strong_success": true,
+  "ET_at_least_0.895": true,
+  "ET_at_least_0.900": false,
+  "next_study_started": false
+}

@@ -1,0 +1,119 @@
+preflight=PASS B9star=c9b6c3c63e878e730c3fd2df7776739120a85427e753f3bb25d293da9566b253 B14=8d336722215c9adba5acc2502f08178744d2477f53b9a7841a18f944754c00d0 weights=0.5/0.5 threshold=0.5 training=NO test_access=0
+reproduction=PASS B9star_ET=0.89550024 B14_ET=0.89671397 test_access=0
+B16 COMPLETE
+
+METHOD:
+fixed probability ensemble
+
+weights:
+B9* = 0.5
+B14 = 0.5
+
+threshold = 0.5
+
+B9*:
+ET = 0.89550012
+Precision = 0.91549422
+Recall = 0.91819789
+Small = 0.84264206
+
+B14:
+ET = 0.89671397
+Precision = 0.91202997
+Recall = 0.92514323
+Small = 0.84099160
+
+B16:
+ET = 0.89929485
+Precision = 0.91637396
+Recall = 0.92283068
+Small = 0.84871084
+
+DELTA B16-B14:
+ET = +0.00258088
+Precision = +0.00434399
+Recall = -0.00231254
+Small = +0.00771924
+
+Hardest quartile:
+B9* = 0.67942416
+B14 = 0.68393448
+B16 = 0.68772421
+
+ORACLE COMPLEMENTARITY — DIAGNOSTIC ONLY
+B9* wins = 86
+B14 wins = 113
+ties = 5
+ORACLE — NOT DEPLOYABLE:
+perfect_case_selector_ET = 0.87930506
+Gap between B16 and perfect selector = -0.01998980
+
+ET >= 0.8985 = YES
+ET >= 0.9000 = NO
+Meaningful improvement >=0.001 = YES
+
+Test scans accessed = 0
+
+B9* hash unchanged = YES
+B14 hash unchanged = YES
+
+CURRENT MEANINGFUL CHAMPION = B16
+B16 COMPLETE
+
+METHOD:
+fixed probability ensemble
+
+weights:
+B9* = 0.5
+B14 = 0.5
+
+threshold = 0.5
+
+B9*:
+ET = 0.89550012
+Precision = 0.91549422
+Recall = 0.91819789
+Small = 0.84264206
+
+B14:
+ET = 0.89671397
+Precision = 0.91202997
+Recall = 0.92514323
+Small = 0.84099160
+
+B16:
+ET = 0.89929485
+Precision = 0.91637396
+Recall = 0.92283068
+Small = 0.84871084
+
+DELTA B16-B14:
+ET = +0.00258088
+Precision = +0.00434399
+Recall = -0.00231254
+Small = +0.00771924
+
+Hardest quartile:
+B9* = 0.67942416
+B14 = 0.68393448
+B16 = 0.68772421
+
+ORACLE COMPLEMENTARITY — DIAGNOSTIC ONLY
+B9* wins = 86
+B14 wins = 113
+ties = 5
+ORACLE — NOT DEPLOYABLE:
+perfect_case_selector_ET = 0.90139815 (199 non-empty ET cases; primary-metric aligned)
+literal_all_204_case_mean_ET = 0.87930506
+Gap between B16 and perfect selector = 0.00210337
+
+ET >= 0.8985 = YES
+ET >= 0.9000 = NO
+Meaningful improvement >=0.001 = YES
+
+Test scans accessed = 0
+
+B9* hash unchanged = YES
+B14 hash unchanged = YES
+
+CURRENT MEANINGFUL CHAMPION = B16

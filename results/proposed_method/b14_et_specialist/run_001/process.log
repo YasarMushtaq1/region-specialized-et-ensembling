@@ -1,0 +1,72 @@
+B14 start epoch0 ET=0.88178551 precision=0.91034830 recall=0.90423551 small=0.81489175
+epoch=1 ET=0.88674957 precision=0.91965780 recall=0.90305408 small=0.82540402 medium=0.90343176 large=0.91871619 surface2mm=0.93355743 hd95=3.489001 best_epoch=1 no_improve=0 early_stop_allowed=False seconds=622.2
+lr_backbone=1.66086429264e-05 lr_head=0.000166086429264 grad_norm=1.69806 overflows=0 peak_vram=13325303808
+epoch=2 ET=0.88698494 precision=0.91152478 recall=0.91531080 small=0.82011407 medium=0.90597108 large=0.92129647 surface2mm=0.93170226 hd95=3.288257 best_epoch=2 no_improve=0 early_stop_allowed=False seconds=609.1
+lr_backbone=1.66044620525e-05 lr_head=0.000166044620525 grad_norm=1.3985 overflows=0 peak_vram=13325303808
+epoch=3 ET=0.89103830 precision=0.90587669 recall=0.92257851 small=0.82884925 medium=0.91014913 large=0.92197801 surface2mm=0.93639977 hd95=3.414380 best_epoch=3 no_improve=0 early_stop_allowed=False seconds=607.9
+lr_backbone=1.65919236407e-05 lr_head=0.000165919236407 grad_norm=1.37637 overflows=0 peak_vram=13325303808
+epoch=4 ET=0.88815433 precision=0.92153448 recall=0.90520009 small=0.82540812 medium=0.90559094 large=0.92060161 surface2mm=0.93540099 hd95=3.210612 best_epoch=3 no_improve=1 early_stop_allowed=False seconds=608.0
+lr_backbone=1.65710403159e-05 lr_head=0.000165710403159 grad_norm=1.33629 overflows=0 peak_vram=13325303808
+epoch=5 ET=0.89159465 precision=0.91436820 recall=0.91536860 small=0.83025526 medium=0.91020009 large=0.92227464 surface2mm=0.93696525 hd95=3.300167 best_epoch=5 no_improve=0 early_stop_allowed=False seconds=605.2
+lr_backbone=1.6541833106e-05 lr_head=0.00016541833106 grad_norm=1.38419 overflows=0 peak_vram=13325303808
+epoch=6 ET=0.89230454 precision=0.91265277 recall=0.91690708 small=0.83251211 medium=0.91013673 large=0.92241358 surface2mm=0.93841256 hd95=3.095739 best_epoch=6 no_improve=0 early_stop_allowed=False seconds=608.1
+lr_backbone=1.65043314201e-05 lr_head=0.000165043314201 grad_norm=1.36555 overflows=1 peak_vram=13325303808
+epoch=7 ET=0.88951808 precision=0.92269745 recall=0.90603194 small=0.82945393 medium=0.90455084 large=0.92168418 surface2mm=0.93750279 hd95=3.028802 best_epoch=6 no_improve=1 early_stop_allowed=False seconds=604.3
+lr_backbone=1.64585730193e-05 lr_head=0.000164585730193 grad_norm=1.40104 overflows=0 peak_vram=13325303808
+epoch=8 ET=0.89489740 precision=0.90739379 recall=0.92527466 small=0.83776609 medium=0.91168144 large=0.92383591 surface2mm=0.94034363 hd95=3.142141 best_epoch=8 no_improve=0 early_stop_allowed=False seconds=608.4
+lr_backbone=1.64046039783e-05 lr_head=0.000164046039783 grad_norm=1.36082 overflows=0 peak_vram=13325303808
+epoch=9 ET=0.89160776 precision=0.90379302 recall=0.92632593 small=0.82644823 medium=0.91255275 large=0.92341134 surface2mm=0.93514871 hd95=3.377777 best_epoch=8 no_improve=1 early_stop_allowed=False seconds=602.5
+lr_backbone=1.63424786395e-05 lr_head=0.000163424786395 grad_norm=1.27851 overflows=1 peak_vram=13325303808
+epoch=10 ET=0.89346147 precision=0.91291502 recall=0.91942320 small=0.83383673 medium=0.91081734 large=0.92377003 surface2mm=0.93836801 hd95=3.804194 best_epoch=8 no_improve=2 early_stop_allowed=False seconds=603.9
+lr_backbone=1.62722595578e-05 lr_head=0.000162722595578 grad_norm=1.30223 overflows=0 peak_vram=13325303808
+epoch=11 ET=0.89613158 precision=0.90545907 recall=0.92867101 small=0.83947592 medium=0.91347361 large=0.92436409 surface2mm=0.94005046 hd95=3.066241 best_epoch=11 no_improve=0 early_stop_allowed=False seconds=602.0
+lr_backbone=1.61940174379e-05 lr_head=0.000161940174379 grad_norm=1.28691 overflows=0 peak_vram=13325303808
+epoch=12 ET=0.89479566 precision=0.91102688 recall=0.92272001 small=0.83636760 medium=0.91233070 large=0.92414438 surface2mm=0.93821559 hd95=3.678100 best_epoch=11 no_improve=1 early_stop_allowed=False seconds=600.6
+lr_backbone=1.61078310628e-05 lr_head=0.000161078310628 grad_norm=1.30979 overflows=1 peak_vram=13325303808
+epoch=13 ET=0.89586937 precision=0.90808121 recall=0.92674657 small=0.83950276 medium=0.91187665 large=0.92478860 surface2mm=0.93786113 hd95=3.474263 best_epoch=11 no_improve=2 early_stop_allowed=False seconds=606.2
+lr_backbone=1.60137872151e-05 lr_head=0.000160137872151 grad_norm=1.3766 overflows=0 peak_vram=13325303808
+epoch=14 ET=0.89463788 precision=0.89972690 recall=0.93395307 small=0.83577051 medium=0.91193271 large=0.92445530 surface2mm=0.93680221 hd95=3.497085 best_epoch=11 no_improve=3 early_stop_allowed=False seconds=606.7
+lr_backbone=1.59119805889e-05 lr_head=0.000159119805889 grad_norm=1.27767 overflows=0 peak_vram=13325303808
+epoch=15 ET=0.89436233 precision=0.90912714 recall=0.92484246 small=0.83394416 medium=0.91250645 large=0.92470278 surface2mm=0.93778435 hd95=3.259780 best_epoch=11 no_improve=4 early_stop_allowed=True seconds=603.7
+lr_backbone=1.58025136948e-05 lr_head=0.000158025136948 grad_norm=1.33087 overflows=1 peak_vram=13325303808
+epoch=16 ET=0.89500409 precision=0.90697056 recall=0.92840750 small=0.83531955 medium=0.91225727 large=0.92542326 surface2mm=0.93836606 hd95=3.788810 best_epoch=11 no_improve=5 early_stop_allowed=True seconds=602.6
+lr_backbone=1.56854967568e-05 lr_head=0.000156854967568 grad_norm=1.28099 overflows=0 peak_vram=13325303808
+epoch=17 ET=0.89345187 precision=0.91209179 recall=0.92207418 small=0.83143010 medium=0.91210120 large=0.92458201 surface2mm=0.93529684 hd95=3.456243 best_epoch=11 no_improve=6 early_stop_allowed=True seconds=599.6
+lr_backbone=1.55610476008e-05 lr_head=0.000155610476008 grad_norm=1.31599 overflows=0 peak_vram=13325303808
+epoch=18 ET=0.89402258 precision=0.89618856 recall=0.93723575 small=0.83315558 medium=0.91230249 large=0.92458780 surface2mm=0.93436940 hd95=3.303220 best_epoch=11 no_improve=7 early_stop_allowed=True seconds=607.8
+lr_backbone=1.54292915368e-05 lr_head=0.000154292915368 grad_norm=1.35049 overflows=1 peak_vram=13325303808
+epoch=19 ET=0.89381248 precision=0.90667503 recall=0.92849548 small=0.83103557 medium=0.91243840 large=0.92548846 surface2mm=0.93350874 hd95=3.471158 best_epoch=11 no_improve=8 early_stop_allowed=True seconds=606.9
+lr_backbone=1.52903612319e-05 lr_head=0.000152903612319 grad_norm=1.39936 overflows=0 peak_vram=13325303808
+epoch=20 ET=0.89671397 precision=0.91202997 recall=0.92514323 small=0.84099160 medium=0.91171227 large=0.92585338 surface2mm=0.93794666 hd95=2.978968 best_epoch=20 no_improve=0 early_stop_allowed=True seconds=610.0
+lr_backbone=1.51443965771e-05 lr_head=0.000151443965771 grad_norm=1.37776 overflows=0 peak_vram=13325303808
+epoch=21 ET=0.89558041 precision=0.90370635 recall=0.93170560 small=0.83692624 medium=0.91301287 large=0.92515628 surface2mm=0.93587707 hd95=3.333459 best_epoch=20 no_improve=1 early_stop_allowed=True seconds=604.1
+lr_backbone=1.49915445465e-05 lr_head=0.000149915445465 grad_norm=1.30092 overflows=0 peak_vram=13325303808
+epoch=22 ET=0.89547729 precision=0.90669770 recall=0.93005494 small=0.83525679 medium=0.91306849 large=0.92604758 surface2mm=0.93526933 hd95=3.318654 best_epoch=20 no_improve=2 early_stop_allowed=True seconds=603.9
+lr_backbone=1.48319590491e-05 lr_head=0.000148319590491 grad_norm=1.31885 overflows=1 peak_vram=13325303808
+epoch=23 ET=0.89294517 precision=0.90710987 recall=0.92861942 small=0.82935373 medium=0.91104922 large=0.92554134 surface2mm=0.93278486 hd95=3.691510 best_epoch=20 no_improve=3 early_stop_allowed=True seconds=590.0
+lr_backbone=1.4665800774e-05 lr_head=0.00014665800774 grad_norm=1.26199 overflows=0 peak_vram=13325303808
+epoch=24 ET=0.89155209 precision=0.90172248 recall=0.93347699 small=0.82163004 medium=0.91439663 large=0.92543440 surface2mm=0.93095060 hd95=3.618396 best_epoch=20 no_improve=4 early_stop_allowed=True seconds=604.9
+lr_backbone=1.44932370284e-05 lr_head=0.000144932370284 grad_norm=1.30265 overflows=0 peak_vram=13325303808
+epoch=25 ET=0.89447802 precision=0.91639548 recall=0.92044086 small=0.83377901 medium=0.91164140 large=0.92566959 surface2mm=0.93469143 hd95=3.363954 best_epoch=20 no_improve=5 early_stop_allowed=True seconds=603.4
+lr_backbone=1.43144415695e-05 lr_head=0.000143144415695 grad_norm=1.33654 overflows=1 peak_vram=13325303808
+epoch=26 ET=0.89390528 precision=0.90070288 recall=0.93502767 small=0.83169594 medium=0.91252351 large=0.92518764 surface2mm=0.93391403 hd95=3.343574 best_epoch=20 no_improve=6 early_stop_allowed=True seconds=586.7
+lr_backbone=1.41295944291e-05 lr_head=0.000141295944291 grad_norm=1.37285 overflows=0 peak_vram=13325303808
+epoch=27 ET=0.89505213 precision=0.90788506 recall=0.92878875 small=0.83404004 medium=0.91300829 large=0.92593516 surface2mm=0.93499285 hd95=3.466480 best_epoch=20 no_improve=7 early_stop_allowed=True seconds=578.0
+lr_backbone=1.39388817326e-05 lr_head=0.000139388817326 grad_norm=1.29609 overflows=0 peak_vram=13325303808
+epoch=28 ET=0.89506102 precision=0.90680374 recall=0.92952663 small=0.83409604 medium=0.91327668 large=0.92573790 surface2mm=0.93516961 hd95=3.332231 best_epoch=20 no_improve=8 early_stop_allowed=True seconds=583.8
+lr_backbone=1.37424955115e-05 lr_head=0.000137424955115 grad_norm=1.28896 overflows=1 peak_vram=13325303808
+epoch=29 ET=0.89651507 precision=0.91150554 recall=0.92589652 small=0.83820249 medium=0.91380399 large=0.92594668 surface2mm=0.93591251 hd95=3.293525 best_epoch=20 no_improve=9 early_stop_allowed=True seconds=576.7
+lr_backbone=1.35406335102e-05 lr_head=0.000135406335102 grad_norm=1.28688 overflows=1 peak_vram=13325303808
+epoch=30 ET=0.89640051 precision=0.90646846 recall=0.92938728 small=0.83945695 medium=0.91325748 large=0.92515843 surface2mm=0.93601455 hd95=3.266090 best_epoch=20 no_improve=10 early_stop_allowed=True seconds=575.9
+lr_backbone=1.33334989865e-05 lr_head=0.000133334989865 grad_norm=1.41935 overflows=0 peak_vram=13325303808
+B14 COMPLETE
+SOURCE: Maani et al. standalone ET-specialist strategy; arXiv=2403.09262
+SPECIALIST: architecture=SegResNet(4->1) parameters=4702193 B9star_initialized_percent=100.000000 threshold=0.5
+B9*: ET=0.89550012 Precision=0.91549422 Recall=0.91819789 Small=0.84264206
+B14: ET=0.89671397 Precision=0.91202997 Recall=0.92514323 Small=0.84099160
+DELTA: ET=+0.00121385 Precision=-0.00346425 Recall=+0.00694533 Small=-0.00165046
+Hardest B9* quartile: B9* ET=0.67942416 B14 ET=0.68393448 Delta=+0.00451032
+Best epoch=20 Stop epoch=30 Test scans accessed=0
+ET >= 0.8975=NO ET >= 0.9000=NO Meaningful improvement >=0.001=YES
+B9* SHA before=c9b6c3c63e878e730c3fd2df7776739120a85427e753f3bb25d293da9566b253 after=c9b6c3c63e878e730c3fd2df7776739120a85427e753f3bb25d293da9566b253 unchanged=YES
+CURRENT MEANINGFUL CHAMPION=B14
