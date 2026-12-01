@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "hpo_train_scans": 635,
+  "hpo_val_scans": 157,
+  "hpo_val_categories": {
+    "empty": 5,
+    "large": 51,
+    "medium": 51,
+    "small": 50
+  },
+  "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+  "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+  "seed3_initial_state_sha256": "9f2c47541b775b7026405b712e515fda9230c32c52e683a595c14bfbd234d837",
+  "scheduler_checks": {
+    "cosine_start": 1.0,
+    "cosine_end": 0.0,
+    "poly_start": 1.0,
+    "poly_end": 0.0,
+    "warmup_epoch1": 0.5,
+    "warmup_epoch2": 1.0
+  },
+  "official_validation_scans_accessed": 0,
+  "test_samples_accessed": 0
+}

@@ -1,0 +1,15 @@
+{
+  "study_name": "b9_hpo_rezk_training_only_v1",
+  "winning_family": "adamw_warmup_cosine",
+  "total_trials": 10,
+  "states": {
+    "RUNNING": 0,
+    "COMPLETE": 5,
+    "PRUNED": 5,
+    "FAIL": 0,
+    "WAITING": 0
+  },
+  "feasible_completed": 5,
+  "official_validation_scans_accessed": 0,
+  "test_samples_accessed": 0
+}

@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-10-11T13:01:29.658628+00:00",
+  "host": "pc",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "source": {
+    "Maani_arXiv": "2403.09262",
+    "interpretation": "standalone ET specialist motivation only; B14 preserves local B9* data/training contract"
+  },
+  "B9star": {
+    "B9star_checkpoint_sha256": "c9b6c3c63e878e730c3fd2df7776739120a85427e753f3bb25d293da9566b253",
+    "B9star_summary_sha256": "82c89b06419734addc90d0e64c39db2da48be875a597fb064a94aa24edd709f1",
+    "split_mapping_sha256": "3f4d71aacaf97b68a4d75bfde213ccd283e1e5c7f59d5d6fd5128dec4f29acb0",
+    "test_scans_accessed": 0
+  },
+  "git": {
+    "initial_branch": "b13-et-confidence-filter",
+    "current_branch": "b14-et-specialist",
+    "commit": "HEAD",
+    "dirty_state": "A  .gitignore\nA  README.md\nA  configs/data_brats.yaml\nA  data/metadata/brats2023_raw_index.csv\nA  data/metadata/brats_label_mapping.json\nA  data/metadata/brats_validation_errors.csv\nA  data/metadata/dataloader_benchmark.json\nA  data/metadata/dataloader_benchmark_workers4.json\nAM data/metadata/dataset_inventory.json\nA  data/metadata/dataset_statistics.json\nA  data/metadata/normalization_diagnostics.csv\nA  data/published_baseline_metrics.json\nA  data/splits/split_metadata.json\nA  data/splits/test.csv\nA  data/splits/train.csv\nA  data/splits/val.csv\nA  docs/baseline_json_schema.md\nA  docs/baseline_pipeline.md\nA  docs/baseline_preprocessing.md\nA  docs/baseline_repository_state.md\nA  docs/brats_target_regions.md\nA  docs/dataset_count_reconciliation.md\nA  docs/environment.md\nA  docs/new_project_proposal_outline.md\nA  docs/official_code_changes.md\nA  docs/official_segmentation_execution_path.md\nA  docs/original_preprocessing_audit.md\nA  docs/reproduction_changes.md\nA  docs/segmentation_models.md\nA  experiments/prepare_dataset.py\nA  experiments/run_baseline.py\nA  experiments/run_official_segmentation.py\nA  requirements-compat.txt\nAM requirements-dev.txt\nAM src/__init__.py\nA  src/data/__init__.py\nA  src/data/brats_dataset.py\nA  src/data/brats_labels.py\nA  src/data/transforms.py\nA  src/data/validate_brats.py\nA  src/data/visualize_case.py\nA  tests/test_data_pipeline.py\n?? configs/letr_seg.yaml\n?? data/metadata/longitudinal_pair_statistics.json\n?? data/metadata/longitudinal_pairs_train.csv\n?? data/metadata/longitudinal_pairs_val.csv\n?? data/splits/b9_hpo_inner_split.csv\n?? data/splits/b9_hpo_inner_split_stats.json\n?? docs/b10_b9star_feature_audit.md\n?? docs/b10_csdf_source_mapping.md\n?? docs/b11_b9star_feature_audit.md\n?? docs/b11_boundary_attention_source_mapping.md\n?? docs/b12_b9star_feature_audit.md\n?? docs/b12_swin_attention_source_mapping.md\n?? docs/b1_amp_overflow_fix.md\n?? docs/b3_hierarchy_protocol_revision.md\n?? docs/b9_architecture_mapping.md\n?? docs/b9_hpo_research_basis.md\n?? docs/b9_method_attribution.md\n?? docs/b9_rezk_source_audit.md\n?? docs/proposed_method_design.md\n?? docs/segresnet_feature_interface.md\n?? experiments/audit_b9_b7_features.py\n?? experiments/prepare_b9_hpo_split.py\n?? experiments/prepare_longitudinal_pairs.py\n?? experiments/run_b13_et_confidence_filter.py\n?? experiments/run_b9_hpo.py\n?? experiments/smoke_letr_seg.py\n?? experiments/train_b10_csdf.py\n?? experiments/train_b11_boundary_attention.py\n?? experiments/train_b12_shifted_window.py\n?? experiments/train_b14_et_specialist.py\n?? experiments/train_b1_et_refinement.py\n?? experiments/train_b1_et_refinement.py.orig\n?? experiments/train_b2_longitudinal.py\n?? experiments/train_b2_longitudinal.py.orig\n?? experiments/train_b3_hierarchy.py\n?? experiments/train_b3_hierarchy.py.orig\n?? experiments/train_b4_boundary.py\n?? experiments/train_b5_t1ce_guided.py\n?? experiments/train_b5_t1ce_guided.py.orig\n?? experiments/train_b6_hard_et_focal.py\n?? experiments/train_b7_decoder_finetune.py\n?? experiments/train_b7_decoder_finetune.py.orig\n?? experiments/train_b8_ema.py\n?? experiments/train_b9_regional_et.py\n?? experiments/validate_letr_seg.py\n?? external_refs/\n?? src/proposed/\n?? tests/test_b10_csdf.py\n?? tests/test_b11_boundary_attention.py\n?? tests/test_b12_shifted_window.py\n?? tests/test_b13_et_confidence_filter.py\n?? tests/test_b14_et_specialist.py\n?? tests/test_b2_longitudinal.py\n?? tests/test_b3_hierarchy.py\n?? tests/test_b4_boundary.py\n?? tests/test_b5_reporting.py\n?? tests/test_b5_t1ce_guided.py\n?? tests/test_b6_focal.py\n?? tests/test_b6_protocol.py\n?? tests/test_b7_finetune.py\n?? tests/test_b7_protocol.py\n?? tests/test_b8_ema.py\n?? tests/test_b9_hpo.py\n?? tests/test_b9_regional_et.py\n?? tests/test_letr_seg.py"
+  },
+  "test_scans_accessed": 0
+}

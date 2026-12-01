@@ -1,0 +1,8 @@
+{
+  "seed": 3,
+  "python_random": 3,
+  "numpy": 3,
+  "pytorch_cpu": 3,
+  "pytorch_cuda_all": 3,
+  "monai_set_determinism": 3
+}

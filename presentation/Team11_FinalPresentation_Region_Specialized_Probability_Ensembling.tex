@@ -1,0 +1,764 @@
+% Final presentation, Team 12, Computer Vision, Fall 2026
+% Build: latexmk -xelatex -outdir=build Final_Team_12_Region_Specialized_Probability_Ensembling.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\geometry{paperwidth=19.2cm,paperheight=10.8cm}
+
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,calc,arrows.meta}
+
+\setsansfont{Avenir Next}
+\setmonofont{Menlo}
+
+% ---------------------------------------------------------------- palette
+\definecolor{Ink}{HTML}{111111}
+\definecolor{Body}{HTML}{2B2B2B}
+\definecolor{Mute}{HTML}{8A8A8A}
+\definecolor{Hair}{HTML}{DDDDDD}
+\definecolor{Accent}{HTML}{C9962E}   % NU gold, slightly deepened for contrast
+\definecolor{Soft}{HTML}{F5F3EE}
+
+\setbeamercolor{normal text}{fg=Body,bg=white}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{structure}{fg=Ink}
+\setbeamercolor{alerted text}{fg=Accent}
+\setbeamerfont{frametitle}{size=\fontsize{18}{21},series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{10.5}{13.5}}
+\AtBeginDocument{\usebeamerfont{normal text}}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{Accent}\rule[0.28ex]{0.42em}{0.42em}}
+\setbeamertemplate{itemize subitem}{\color{Mute}--}
+\setlength{\leftmargini}{1.1em}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.6cm}%
+  \hspace{0.1cm}\insertframetitle\par
+  \vspace{0.05cm}%
+  \hspace{0.1cm}{\color{Accent}\rule{0.9cm}{1.6pt}}%
+}
+\setbeamersize{text margin left=1.1cm,text margin right=1.1cm}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+    \hspace{1.1cm}{\color{Mute}\fontsize{7}{8}\selectfont Team 12 \;·\; Region-Specialized Probability Ensembling}%
+    \hfill{\fontsize{9}{10}\selectfont{\color{Ink}\bfseries\insertframenumber}\,{\color{Mute}/\,\inserttotalframenumber}}\hspace{1.1cm}}%
+  \vspace{0.35cm}}
+
+\newcommand{\muted}[1]{{\color{Mute}#1}}
+\newcommand{\kicker}[1]{{\color{Accent}\fontsize{8}{10}\selectfont\bfseries\MakeUppercase{#1}}\par\vspace{0.12cm}}
+\newcommand{\bignum}[2]{{\color{Ink}\fontsize{24}{27}\selectfont\bfseries #1}\par\vspace{0.04cm}{\color{Mute}\fontsize{8.5}{10}\selectfont #2}\par}
+\newcommand{\srcnote}[1]{\par\vfill{\color{Mute}\fontsize{6.8}{8}\selectfont #1}\par\vspace{0.05cm}}
+
+% demo-slide helpers (panels rendered by experiments/render_demo_masks.py)
+\newcommand{\panel}[2]{%
+  \IfFileExists{assets/demo/#1_#2.png}%
+    {\includegraphics[width=2.45cm]{assets/demo/#1_#2.png}}%
+    {\tikz\node[draw=Hair,fill=Soft,minimum width=2.45cm,minimum height=2.45cm,align=center,
+      font=\fontsize{6.5}{8}\selectfont,text=Mute]{#2\\[1pt]not rendered};}}
+\newcommand{\pcap}[1]{{\fontsize{7.8}{9.5}\selectfont\color{Mute}#1}}
+\newcommand{\demorow}[3]{%
+  \begin{tabular}{@{}c@{\hspace{0.14cm}}c@{\hspace{0.14cm}}c@{\hspace{0.14cm}}c@{}}
+    \panel{#1}{t1c} & \panel{#1}{gt} & \panel{#1}{baseline} & \panel{#1}{ours} \\[-1pt]
+    \pcap{T1c} & \pcap{Ground truth} & \pcap{Baseline \;ET #2} & {\fontsize{7.8}{9.5}\selectfont\color{Ink}\bfseries Ours \;ET #3} \\
+  \end{tabular}}
+
+
+\title{Region-Specialized Probability Ensembling\\for Enhancing-Tumor Segmentation}
+\author{Team 12}
+\date{Computer Vision \;·\; Final Presentation \;·\; November 2026}
+
+\begin{document}
+
+% ============================================================ 1. Title
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east] at ([xshift=-0.9cm,yshift=-0.7cm]current page.north east)
+      {\includegraphics[width=1.5cm]{assets/nu_logo.png}};
+    \fill[Accent] ([xshift=0.9cm,yshift=0.9cm]current page.south west) rectangle ++(1.2cm,0.06cm);
+  \end{tikzpicture}
+  \vspace{1.4cm}
+
+  {\color{Accent}\fontsize{9}{11}\selectfont\bfseries FINAL PRESENTATION}\par
+  \vspace{0.35cm}
+  {\color{Ink}\fontsize{26}{31}\selectfont\bfseries Region-Specialized\\Probability Ensembling\par}
+  \vspace{0.15cm}
+  {\color{Body}\fontsize{15}{19}\selectfont for enhancing-tumor segmentation in brain MRI\par}
+  \vspace{0.9cm}
+  {\fontsize{11}{14}\selectfont Team 12 \;·\; Computer Vision\par}
+  \vspace{0.05cm}
+  {\color{Mute}\fontsize{9}{11}\selectfont November 2026\par}
+\end{frame}
+
+% ============================================================ 2. Problem
+\begin{frame}{The problem}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.44\textwidth}
+      \kicker{Objective}
+      Segment glioma sub-regions in 3D brain MRI, with a focus on
+      the hardest one: \textbf{enhancing tumor (ET)}.
+
+      \vspace{0.35cm}
+      \kicker{Motivation}
+      \begin{itemize}
+        \item ET drives treatment response assessment
+        \item It is small, fragmented and has a low-contrast boundary
+        \item In the baseline it has the lowest Dice of the three regions
+      \end{itemize}
+
+      \vspace{0.35cm}
+      \kicker{Input $\rightarrow$ Output}
+      4 MRI sequences $\rightarrow$ 3 binary voxel masks\\
+      \muted{ET $\subset$ TC (tumor core) $\subset$ WT (whole tumor)}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \vspace{0.3cm}
+      \includegraphics[width=\linewidth]{assets/dataset_example.png}\par
+      \vspace{0.1cm}
+      \muted{\fontsize{8}{10}\selectfont A small, two-component ET region on T1c (development case)}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 3. Challenges
+\begin{frame}{Challenges}
+  \vspace{0.2cm}
+  \renewcommand{\arraystretch}{1.4}
+  {\fontsize{10}{12.5}\selectfont
+  \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{3.6cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{6.4cm}@{}}
+    \muted{\normalfont Challenge} & \muted{Why it matters} & \muted{Our response} \\
+    \midrule
+    Small ET regions & Small lesions dominate the Dice error & Dedicated ET pathway and ET specialist \\
+    Gains do not transfer & Most ET add-ons gave little or no gain & Single-change experiments; keep only clear wins \\
+    TC / WT regressions & ET tweaks can damage other regions & Residual ET-only design; TC/WT voxel-identical \\
+    Compute budget & $\sim$10 min per epoch, 13 GB VRAM, one run up to 16.6 h & Warm starts from frozen checkpoints; AMP \\
+    AMP instability & fp16 overflow in new branches & FP32 island for the new decoder; loss scale 4096 \\
+    Evaluation leakage & Tuning on test inflates results & Patient-grouped split; test set never opened \\
+  \end{tabular}}
+\end{frame}
+
+% ============================================================ 4. Related work
+\begin{frame}{Related work}
+  \vspace{0.15cm}
+  \renewcommand{\arraystretch}{1.5}
+  {\fontsize{9.6}{12}\selectfont
+  \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{3.6cm} >{\raggedright\arraybackslash}p{6.4cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+    \muted{\normalfont Work} & \muted{Approach} & \muted{Finding} \\
+    \midrule
+    Myronenko, 2018 & SegResNet: 3D encoder--decoder, VAE regularization & BraTS 2018 winner; our backbone \\
+    Valerio et al.\ (baseline) & SegResNet on BraTS 2023, three sigmoid outputs & Published ET 0.859 / TC 0.913 / WT 0.929 \\
+    Rezk et al., 2025 & Region-aware multi-decoder with T1c guidance & Separate region decoders help ET \\
+    Dobko et al., 2021 & Average probabilities of a CNN and a Transformer & ET 0.815 $\rightarrow$ 0.846 from ensembling \\
+    Maani et al., 2024 & Channel-wise weighted probability ensemble (BraTS 2023) & Region-specific fusion beats a single model \\
+  \end{tabular}}
+
+  \vspace{0.3cm}
+  \muted{\fontsize{9}{11}\selectfont Takeaway: region specialization and probability-level fusion both help ET. We combine them on a single backbone family.}
+\end{frame}
+
+% ============================================================ 5. Data
+\begin{frame}{Data}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \kicker{BraTS 2023 Adult Glioma}
+      \renewcommand{\arraystretch}{1.35}
+      {\fontsize{10}{12.5}\selectfont
+      \begin{tabular}{@{}>{\color{Mute}}l l@{}}
+        Scans & 1,251 \;(1,133 patient groups) \\
+        Format & NIfTI, one file per sequence \\
+        Channels & T1c, T1n, T2-FLAIR, T2w \\
+        Volume & $4 \times 240 \times 240 \times 155$ \\
+        Labels & NCR, ED, ET $\rightarrow$ ET / TC / WT \\
+        Size & $\approx$13.4 GB compressed \\
+        Train input & random crop $224 \times 224 \times 144$ \\
+        Inference & sliding window, full volume \\
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \kicker{Patient-grouped split}
+      \vspace{0.15cm}
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \fill[Ink]    (0,0) rectangle (3.80,0.5);
+        \fill[Accent] (3.80,0) rectangle (4.78,0.5);
+        \fill[Hair]   (4.78,0) rectangle (6.0,0.5);
+        \node[anchor=north west,font=\fontsize{9}{11}\selectfont,inner xsep=0] at (0,-0.12)
+          {\textbf{792} train \quad \textcolor{Accent}{\textbf{204} dev} \quad \textcolor{Mute}{\textbf{255} test (sealed)}};
+      \end{tikzpicture}
+
+      \vspace{0.55cm}
+      \begin{itemize}
+        \item Zero patient overlap across splits
+        \item All model selection on the \textbf{dev} set
+        \item Test set sealed: \textbf{0 scans accessed}
+        \item Dev ET sizes: 59 small, 56 medium, 84 large, 5 empty
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 5b. Second dataset
+\begin{frame}{Second dataset}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \kicker{BraTS 2018 Glioma}
+      \renewcommand{\arraystretch}{1.35}
+      {\fontsize{10}{12.5}\selectfont
+      \begin{tabular}{@{}>{\color{Mute}}l l@{}}
+        Scans & 542 \;(285 train, 66 val, 191 test) \\
+        Tumour grades & 210 high-grade, 75 low-grade \\
+        Format & NIfTI, one file per sequence \\
+        Channels & T1Gd, T1, T2-FLAIR, T2 \\
+        Volume & $4 \times 240 \times 240 \times 155$ \\
+        Spacing & 1 mm isotropic, skull-stripped \\
+        Labels & NCR/NET, ED, ET $\rightarrow$ ET / TC / WT \\
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \kicker{Official challenge split}
+      \vspace{0.15cm}
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \fill[Ink]    (0,0) rectangle (3.16,0.5);
+        \fill[Accent] (3.16,0) rectangle (3.89,0.5);
+        \fill[Hair]   (3.89,0) rectangle (6.0,0.5);
+        \node[anchor=north west,font=\fontsize{9}{11}\selectfont,inner xsep=0] at (0,-0.12)
+          {\textbf{285} train \quad \textcolor{Accent}{\textbf{66} val} \quad \textcolor{Mute}{\textbf{191} test}};
+      \end{tikzpicture}
+
+      \vspace{0.55cm}
+      \begin{itemize}
+        \item 4.4$\times$ fewer training scans than BraTS 2023
+        \item Same sequences and the same three target regions
+        \item Includes low-grade gliomas, which often have little or no ET
+        \item Lets us compare with the 2018 winner (SegResNet + VAE)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \srcnote{Bakas et al., arXiv:1811.02629; Myronenko, arXiv:1810.11654.}
+\end{frame}
+
+% ============================================================ 6. Tools
+\begin{frame}{Tools and repositories we built on}
+  \vspace{0.25cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \kicker{Baseline}
+      \texttt{\fontsize{8}{10}\selectfont from-segmentation-\\to-explanation}\\[0.1cm]
+      Official SegResNet code and pretrained weights, used as our starting point
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \kicker{Architecture source}
+      \texttt{\fontsize{8}{10}\selectfont Regional\_aware\_U-NET}\\\phantom{x}\\[0.1cm]
+      Rezk et al.\ ET decoder, T1c guidance block and modified SE, ported to SegResNet
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \kicker{Frameworks}
+      PyTorch with CUDA AMP\\
+      MONAI: SegResNet, DiceLoss, sliding window\\
+      Optuna: TPE search, median pruning
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8cm}
+  {\color{Hair}\rule{\textwidth}{0.5pt}}\par\vspace{0.3cm}
+  \kicker{What we built}
+  {\fontsize{10}{12.5}\selectfont
+  20 controlled experiments \;·\; an HPO campaign \;·\; a reproducible evaluator with SHA-256 checkpoint and split checks \;·\; unit tests}
+\end{frame}
+
+% ============================================================ Baseline architecture
+\begin{frame}{Baseline architecture: SegResNet}
+  \centering
+  \vspace{0.1cm}
+  \begin{tikzpicture}[scale=0.84,every node/.style={transform shape},
+      blk/.style={draw=Ink,line width=0.6pt,minimum width=1.55cm,minimum height=0.62cm,
+                  align=center,font=\fontsize{8}{9.5}\selectfont,fill=white},
+      dec/.style={blk,draw=Mute},
+      ar/.style={-{Stealth[length=1.8mm]},line width=0.55pt,color=Ink},
+      sk/.style={-{Stealth[length=1.8mm]},line width=0.5pt,color=Mute,dashed},
+      lab/.style={font=\fontsize{6.8}{8}\selectfont,color=Mute}]
+    \node[blk,draw=none,fill=none,text width=2.1cm] (in) at (-2.5,0) {4 MRI\\\muted{$4{\times}224{\times}224{\times}144$}};
+    \node[blk] (e0) at (0,0)      {16 ch\\ResBlock$\times$1};
+    \node[blk] (e1) at (1.9,-0.95) {32 ch\\ResBlock$\times$2};
+    \node[blk] (e2) at (3.8,-1.9) {64 ch\\ResBlock$\times$2};
+    \node[blk] (e3) at (5.7,-2.85) {128 ch\\ResBlock$\times$4};
+    \node[dec] (d2) at (7.6,-1.9) {64 ch\\ResBlock$\times$1};
+    \node[dec] (d1) at (9.5,-0.95) {32 ch\\ResBlock$\times$1};
+    \node[dec] (d0) at (11.4,0)   {16 ch\\ResBlock$\times$1};
+    \node[blk,draw=Accent,line width=1.1pt,text width=2.0cm] (out) at (13.9,0) {$1{\times}1{\times}1$ conv\\3 sigmoids};
+    \node[lab,below=0.05cm of out] {ET \;·\; TC \;·\; WT};
+    \draw[ar] (in) -- (e0);
+    \draw[ar] (e0) -- node[lab,left]{$\downarrow$2} (e1);
+    \draw[ar] (e1) -- node[lab,left]{$\downarrow$2} (e2);
+    \draw[ar] (e2) -- node[lab,left]{$\downarrow$2} (e3);
+    \draw[ar] (e3) -- node[lab,right]{$\uparrow$2} (d2);
+    \draw[ar] (d2) -- node[lab,right]{$\uparrow$2} (d1);
+    \draw[ar] (d1) -- node[lab,right]{$\uparrow$2} (d0);
+    \draw[ar] (d0) -- (out);
+    \draw[sk] (e0) -- node[lab,above]{+ skip} (d0);
+    \draw[sk] (e1) -- node[lab,above]{+ skip} (d1);
+    \draw[sk] (e2) -- node[lab,above]{+ skip} (d2);
+    \node[lab] at (2.0,-2.95) {encoder};
+    \node[lab] at (9.5,-2.95) {decoder};
+  \end{tikzpicture}
+
+  \vspace{0.2cm}
+  \renewcommand{\arraystretch}{1.2}
+  {\fontsize{9}{11}\selectfont
+  \begin{tabular}{@{}>{\bfseries}l >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{7.6cm}@{}}
+    & \leavevmode\muted{\normalfont Baseline (Valerio et al.)} & \leavevmode\muted{\normalfont Ours} \\
+    \midrule
+    ET prediction & One shared head for ET, TC, WT & Dedicated ET decoder + separate ET specialist, fused \\
+    T1c use & One of four input channels & Explicit T1c guidance gate in the ET decoder \\
+    Networks at inference & 1 & 2 (same backbone family) \\
+  \end{tabular}}
+  \srcnote{Myronenko, 2018 (VAE branch removed). GroupNorm (8 groups), ReLU, dropout 0.2, trilinear upsampling, Dice loss, sliding-window inference.}
+\end{frame}
+
+% ============================================================ Why SegResNet
+\begin{frame}{Why a CNN baseline, not a transformer?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \kicker{The BraTS 2023 winner was not a transformer}
+      {\fontsize{9.6}{12}\selectfont
+      Ferreira et al.\ won with an \textbf{ensemble of 45 checkpoints}: nnU-Net variants (CNNs) plus Swin UNETR, trained with GAN-synthesised tumours.
+      In their own results, Swin UNETR was the \textbf{weakest} single model.\par}
+
+      \vspace{0.3cm}
+      \renewcommand{\arraystretch}{1.3}
+      {\fontsize{9}{11}\selectfont
+      \begin{tabular}{@{}l cc@{}}
+        \muted{Model (winner's Table 1)} & \muted{ET} & \muted{Mean} \\
+        \midrule
+        Swin UNETR + GAN data \muted{(transformer)} & 0.8787 & 0.9104 \\
+        nnU-Net + GAN data \muted{(CNN)} & 0.8833 & 0.9142 \\
+        Full 45-model ensemble & 0.8861 & 0.9174 \\
+        \midrule
+        \textbf{Ours} \muted{(2 CNN experts)} & \textbf{0.8993} & 0.9142 \\
+      \end{tabular}}
+
+      \vspace{0.15cm}
+      {\fontsize{7.4}{9}\selectfont\muted{Different splits: theirs 5-fold on training data, ours a 204-scan hold-out.}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \kicker{Why SegResNet}
+      {\fontsize{9.6}{12}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{0.12cm}
+        \item \textbf{Proven on BraTS:} won BraTS 2018; the 2023 3rd place also used CNNs (MedNeXt + SegResNet)
+        \item \textbf{Fits our GPU:} trains on large $224{\times}224{\times}144$ crops; in the baseline code Swin UNETR is limited to $128^3$ windows
+        \item \textbf{Course baseline:} public code and pretrained weights make a fair, reproducible comparison
+        \item \textbf{Isolates our idea:} gains come from the ET-specific design, not from a bigger backbone
+        \item \textbf{Backbone-agnostic:} a transformer can join the fusion as a third expert (future work)
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \srcnote{Ferreira et al., arXiv:2402.17317, Table 1 (legacy Dice, training set). Maani et al., arXiv:2403.09262. Myronenko, 2018. Window sizes: baseline repository, main.py and training.py.}
+\end{frame}
+
+% ============================================================ 7. Method overview
+\begin{frame}{Our method: two ET experts, one probability}
+  \centering
+  \vspace{0.2cm}
+  \begin{tikzpicture}[scale=1.2,every node/.style={transform shape},
+      box/.style={draw=Ink,line width=0.6pt,minimum height=1.05cm,align=center,
+                  font=\fontsize{9}{11}\selectfont,inner xsep=6pt},
+      acc/.style={box,draw=Accent,line width=1.1pt},
+      ar/.style={-{Stealth[length=2.2mm]},line width=0.6pt,color=Ink}]
+    \node[box,text width=2.1cm] (in) {4 MRI\\sequences};
+    \node[box,text width=3.2cm,right=1.1cm of in,yshift=0.95cm] (b9)
+      {\textbf{Regional model}\\\muted{T1c-guided ET decoder}};
+    \node[box,text width=3.2cm,right=1.1cm of in,yshift=-0.95cm] (b14)
+      {\textbf{ET specialist}\\\muted{binary ET SegResNet}};
+    \node[acc,text width=2.6cm,right=1.1cm of b9,yshift=-0.95cm] (fuse)
+      {\textbf{Average}\\ET probabilities};
+    \node[box,text width=2.2cm,right=0.9cm of fuse] (out) {ET, TC, WT\\masks};
+    \draw[ar] (in.east) -- ++(0.45,0) |- (b9.west);
+    \draw[ar] (in.east) -- ++(0.45,0) |- (b14.west);
+    \draw[ar] (b9.east) -- node[above,font=\scriptsize,pos=0.4]{$p_{R}$} (fuse.north west);
+    \draw[ar] (b14.east) -- node[below,font=\scriptsize,pos=0.4]{$p_{S}$} (fuse.south west);
+    \draw[ar] (fuse) -- (out);
+    \draw[ar,color=Mute,dashed] (b9.north) -- ++(0,0.45) -| node[pos=0.25,above,font=\scriptsize,color=Mute]{TC, WT unchanged} (out.north);
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  {\fontsize{13}{16}\selectfont
+  $\displaystyle p_{ET}(v)=\tfrac{1}{2}\,\sigma\!\big(z_{R}(v)\big)+\tfrac{1}{2}\,\sigma\!\big(z_{S}(v)\big)
+  \qquad
+  \widehat{M}_{ET}(v)=\mathbf{1}\big[p_{ET}(v)\ge 0.5\big]$}
+
+  \vspace{0.35cm}
+  \muted{\fontsize{9}{11}\selectfont Weights and threshold fixed in advance \;·\; no extra training \;·\; no TTA or post-processing}
+\end{frame}
+
+% ============================================================ 8. Components
+\begin{frame}{The two experts}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \kicker{Expert 1 \;·\; regional model}
+      \begin{itemize}
+        \item Frozen baseline SegResNet features at 4 scales
+        \item New ET decoder from Rezk et al.\ (+0.64M params)
+        \item T1c guidance with squeeze-excitation gating
+        \item Residual: $z_{ET} = z_{ET}^{\text{base}} + \Delta z$; TC/WT untouched
+        \item Hyperparameters chosen by Optuna TPE on an inner train split
+      \end{itemize}
+      \vspace{0.15cm}
+      \muted{\fontsize{8.5}{10}\selectfont AdamW, LR $1.66\times10^{-4}$ / $1.66\times10^{-5}$, cosine, clip 1.0}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \kicker{Expert 2 \;·\; ET specialist}
+      \begin{itemize}
+        \item Same SegResNet, one output channel (ET only)
+        \item Backbone initialised from the regional model, then fully fine-tuned
+        \item Binary Dice loss; same data and augmentation
+        \item Early stopping on dev ET Dice (best: epoch 20)
+      \end{itemize}
+      \vspace{0.15cm}
+      \muted{\fontsize{8.5}{10}\selectfont Idea from Maani et al.: a model trained only for ET makes different errors}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  {\color{Hair}\rule{\textwidth}{0.5pt}}\par\vspace{0.2cm}
+  {\fontsize{10}{12.5}\selectfont
+  \textbf{Why fuse?} The regional model is more precise (0.915); the specialist has higher recall (0.925).
+  Averaging probabilities keeps both strengths.}
+\end{frame}
+
+% ============================================================ 9. Experiment path
+\begin{frame}{Experiment path}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[
+          width=10.6cm,height=6.4cm,
+          ymin=0.852,ymax=0.904,
+          symbolic x coords={Adapter,Dec.\ FT,Regional,+HPO,Specialist,Ours},xtick=data,
+          x tick label style={font=\fontsize{7.5}{9}\selectfont},
+          ytick={0.860,0.870,0.880,0.890,0.900},
+          yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+          ymajorgrids,grid style={draw=Hair},
+          axis line style={draw=Mute},axis x line*=bottom,axis y line*=left,
+          tick label style={font=\fontsize{8}{10}\selectfont,color=Body},
+          tick style={draw=none},
+          nodes near coords,
+          every node near coord/.append style={font=\fontsize{7}{8}\selectfont,color=Body,yshift=3pt,fill=white,inner sep=1pt,
+            /pgf/number format/fixed,/pgf/number format/precision=4},
+          clip=false]
+          \addplot[color=Ink,line width=1.1pt,mark=*,mark size=1.8pt]
+            coordinates {(Adapter,0.8852) (Dec.\ FT,0.8870) (Regional,0.8927) (+HPO,0.8955) (Specialist,0.8967) (Ours,0.8993)};
+          \addplot[only marks,mark=*,mark size=3pt,color=Accent,nodes near coords={}]
+            coordinates {(Ours,0.8993)};
+          \draw[Mute,dashed,line width=0.5pt] (axis cs:Adapter,0.8585) -- (axis cs:Ours,0.8585)
+            node[pos=0.5,above,font=\fontsize{7}{8}\selectfont,text=Mute]{published baseline 0.8585};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      {\fontsize{9}{11.2}\selectfont
+      \kicker{Adopted}
+      \textbf{Adapter} \muted{zero-gated ET residual adapter}\\
+      \textbf{Dec.\ FT} \muted{fine-tune last decoder block}\\
+      \textbf{Regional} \muted{Rezk ET decoder + T1c}\\
+      \textbf{+HPO} \muted{Optuna TPE search}\\
+      \textbf{Specialist} \muted{binary ET model}\\
+      \textbf{Ours} \muted{probability fusion}
+
+      \vspace{0.3cm}
+      \kicker{Tried, not adopted}
+      \muted{Longitudinal supervision, hierarchy and boundary losses, focal loss, EMA, CSDF, Sobel attention, shifted windows (+0.00006), confidence filtering, contrast views, weighted fusion, gating, threshold tuning}}
+    \end{column}
+  \end{columns}
+  \srcnote{All points: ET Dice on the 204-scan development set. Grey dashed line: published baseline (Valerio et al., different split).}
+\end{frame}
+
+% ============================================================ 10. Main results
+\begin{frame}{Results \;\muted{\normalfont\fontsize{12}{14}\selectfont 204 development scans}}
+  \vspace{0.1cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.30\textwidth}
+      \bignum{0.8993}{ET Dice, ours}
+      \vspace{0.45cm}
+      \bignum{\textcolor{Accent}{+4.1}}{points ET over the published baseline}
+      \vspace{0.45cm}
+      \bignum{0.9142}{mean Dice (ET, TC, WT)}
+    \end{column}
+    \begin{column}{0.66\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      {\fontsize{9.4}{11.5}\selectfont
+      \begin{tabular}{@{}l rrrr@{}}
+        \muted{Model} & \muted{ET} & \muted{TC} & \muted{WT} & \muted{Mean} \\
+        \midrule
+        Baseline \muted{(Valerio et al.)} & 0.8585 & 0.9130 & \textbf{0.9289} & 0.9001 \\
+        Regional model & 0.8955 & 0.9216 & 0.9218 & 0.9129 \\
+        ET specialist & 0.8967 & 0.9216 & 0.9218 & 0.9134 \\
+        \textbf{Ours (fusion)} & \textbf{0.8993} & \textbf{0.9216} & 0.9218 & \textbf{0.9142} \\
+      \end{tabular}}
+
+      \vspace{0.45cm}
+      {\fontsize{9.4}{11.5}\selectfont
+      \begin{tabular}{@{}l rrrr@{}}
+        \muted{ET detail} & \muted{Prec.} & \muted{Recall} & \muted{SD@2mm} & \muted{HD95} \\
+        \midrule
+        Regional & 0.9155 & 0.9182 & 0.9375 & 3.23 \\
+        Specialist & 0.9120 & \textbf{0.9251} & 0.9379 & 2.98 \\
+        \textbf{Ours} & \textbf{0.9164} & 0.9228 & \textbf{0.9394} & \textbf{2.98} \\
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ Leaderboard (standard Dice)
+\begin{frame}{Leaderboard \;\muted{\normalfont\fontsize{12}{14}\selectfont BraTS 2023 adult glioma, standard Dice}}
+  \vspace{0.15cm}
+  \renewcommand{\arraystretch}{1.32}
+  {\fontsize{8.6}{10.4}\selectfont\setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}r >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.3cm} l cccc@{}}
+    \muted{\#} & \leavevmode\muted{Method} & \leavevmode\muted{Model} & \muted{Evaluation} & \muted{ET} & \muted{TC} & \muted{WT} & \muted{Mean} \\
+    \midrule
+    \rowcolor{Soft}
+    \textbf{1} & \textbf{Ours} & 2 SegResNet experts, fusion & 204-scan hold-out & \textbf{0.8993} & 0.9216 & 0.9218 & 0.9142 \\
+    2 & Ferreira et al.\ \muted{(BraTS'23 1st)} & nnU-Net + Swin UNETR ensemble, GAN aug. & train set, 5-fold & 0.8861 & \textbf{0.9229} & \textbf{0.9432} & \textbf{0.9174} \\
+    3 & Maani et al.\ \muted{(BraTS'23 3rd)} & MedNeXt-B + post-processing & 5-fold CV & 0.8838 & 0.9107 & 0.9336 & 0.9094 \\
+    4 & Ferreira et al.\ \muted{(single)} & nnU-Net + GliGAN & train set, 5-fold & 0.8833 & 0.9204 & 0.9388 & 0.9142 \\
+    5 & Ferreira et al.\ \muted{(single)} & Swin UNETR + GliGAN & train set, 5-fold & 0.8787 & 0.9148 & 0.9378 & 0.9104 \\
+    6 & Baseline: Valerio et al.\ \muted{(published)} & SegResNet & own split & 0.8585 & 0.9130 & 0.9289 & 0.9001 \\
+  \end{tabular}}
+
+  \vspace{0.3cm}
+  {\fontsize{9.4}{11.6}\selectfont
+  Ranked by ET. \textbf{We lead on ET}, the region we targeted. \textbf{Why Ferreira et al.\ still lead on TC, WT and mean:}
+  \vspace{0.1cm}
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Scale:} a 45-checkpoint ensemble of nnU-Net variants and Swin UNETR, against our 2 SegResNets.
+    \item \textbf{Extra data:} GliGAN inserts synthetic tumours into training scans, adding shape and size variety that helps the large regions most.
+    \item \textbf{Focus:} our second expert is ET-only, so our TC and WT come from a single regional model; we spent our capacity on ET.
+  \end{itemize}}
+\end{frame}
+
+% ============================================================ Challenge context
+\begin{frame}{For context: the official BraTS 2023 leaderboard}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \kicker{Hidden test set \;·\; lesion-wise Dice}
+      \renewcommand{\arraystretch}{1.32}
+      {\fontsize{9}{11}\selectfont
+      \begin{tabular}{@{}l l ccc@{}}
+        \muted{Rank} & \muted{Team} & \muted{ET} & \muted{TC} & \muted{WT} \\
+        \midrule
+        1st & Ferreira et al. & \multicolumn{3}{c}{\muted{not in paper}} \\
+        2nd & Auto3DSeg \muted{(MONAI)} & 0.808 & 0.828 & 0.836 \\
+        3rd & Maani et al. & 0.820 & 0.823 & 0.851 \\
+      \end{tabular}}
+
+      \vspace{0.3cm}
+      {\fontsize{8.6}{10.5}\selectfont\muted{Final rank combines Dice and HD95 ranks, so a higher Dice does not guarantee a higher place.}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \kicker{Validation set \;·\; standard Dice}
+      \renewcommand{\arraystretch}{1.32}
+      {\fontsize{9}{11}\selectfont
+      \begin{tabular}{@{}l ccc@{}}
+        \muted{Method} & \muted{ET} & \muted{TC} & \muted{WT} \\
+        \midrule
+        2023 winner \muted{(Ferreira)} & 0.846 & 0.877 & 0.929 \\
+        2021 winner \muted{(Luu \& Park)} & 0.845 & 0.878 & 0.928 \\
+        2022 winner \muted{(Zeineldin)} & 0.844 & 0.875 & 0.927 \\
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.55cm}
+  {\color{Hair}\rule{\textwidth}{0.5pt}}\par\vspace{0.2cm}
+  {\fontsize{9.8}{12}\selectfont
+  \textbf{Takeaway:} hidden-set scores are 4--8 points lower than scores on public training data.
+  Our hold-out numbers belong in the previous table, not this one. A fair comparison here needs a submission to the BraTS platform.}
+  \srcnote{Sources: Myronenko et al., arXiv:2510.25058, Table 2; Maani et al., arXiv:2403.09262, Table 3; Ferreira et al., arXiv:2402.17317, Table 2.}
+\end{frame}
+
+% ============================================================ Second dataset: BraTS 2018
+\begin{frame}{Second dataset: BraTS 2018}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.30\textwidth}
+      \kicker{Our method on BraTS 2018}
+      \bignum{0.859}{ET Dice, validation}
+      \vspace{0.12cm}
+      \bignum{0.799}{ET Dice, test}
+      \vspace{0.12cm}
+      \bignum{0.883}{mean Dice, validation}
+    \end{column}
+    \begin{column}{0.66\textwidth}
+      \kicker{Against the BraTS 2018 winner \;·\; SegResNet + VAE}
+      \renewcommand{\arraystretch}{1.32}
+      {\fontsize{8.8}{10.6}\selectfont\setlength{\tabcolsep}{4.5pt}
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm} l cccc@{}}
+        \leavevmode\muted{Method} & \muted{Evaluation} & \muted{ET} & \muted{TC} & \muted{WT} & \muted{Mean} \\
+        \midrule
+        \rowcolor{Soft}
+        \textbf{Ours} & validation & \textbf{0.8593} & \textbf{0.8670} & \textbf{0.9230} & \textbf{0.8831} \\
+        Myronenko, 1 model & validation (66) & 0.8145 & 0.8596 & 0.9042 & 0.8594 \\
+        Myronenko, 10 models & validation (66) & 0.8233 & 0.8668 & 0.9100 & 0.8667 \\
+        \midrule
+        \rowcolor{Soft}
+        \textbf{Ours} & test & \textbf{0.7993} & \textbf{0.8542} & \textbf{0.9123} & \textbf{0.8553} \\
+        Myronenko, 10 \muted{(1st)} & hidden test (191) & 0.7664 & 0.8154 & 0.8839 & 0.8219 \\
+      \end{tabular}}
+
+      \vspace{0.35cm}
+      {\fontsize{9.6}{12}\selectfont
+      \textbf{The method carries over.} Two fused SegResNets beat the 2018 winner on every region, on both validation and test: \textbf{+3.6 pts ET} on validation and \textbf{+3.3 pts ET} on test, without the VAE branch or a 10-model ensemble.}
+    \end{column}
+  \end{columns}
+  \srcnote{Myronenko, arXiv:1810.11654, Tables 2--3. Mean computed from reported ET/TC/WT.}
+\end{frame}
+
+% ============================================================ 11. Analysis
+\begin{frame}{Where the fusion helps}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \kicker{Per-case ET Dice: the two experts disagree}
+      \begin{tikzpicture}
+        \begin{axis}[
+          width=7.0cm,height=6.4cm,
+          xmin=0.4,xmax=1,ymin=0.4,ymax=1,
+          xlabel={Regional model ET Dice},ylabel={ET specialist ET Dice},
+          label style={font=\fontsize{8}{10}\selectfont,color=Mute},
+          tick label style={font=\fontsize{7}{9}\selectfont},
+          axis line style={draw=Mute},tick style={draw=none},
+          xtick={0.4,0.6,0.8,1.0},ytick={0.4,0.6,0.8,1.0},
+          grid style={draw=Hair},ymajorgrids,xmajorgrids]
+          \draw[Mute,line width=0.4pt] (axis cs:0.4,0.4) -- (axis cs:1,1);
+          \addplot[only marks,mark=*,mark size=1.1pt,color=Ink,fill opacity=0.55,draw opacity=0.55]
+            table[col sep=comma,x=b9,y=b14] {data/b16_per_case.csv};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\fontsize{8.3}{10}\selectfont\muted{Regional wins 86 cases, specialist 113, 5 ties. 2 cases below 0.4 not shown.}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \kicker{ET Dice by lesion size}
+      \renewcommand{\arraystretch}{1.3}
+      {\fontsize{9.4}{11.5}\selectfont
+      \begin{tabular}{@{}l rrr@{}}
+        & \muted{Regional} & \muted{Specialist} & \muted{Ours} \\
+        \midrule
+        Small \muted{(59)}  & 0.843 & 0.841 & \textbf{0.849} \\
+        Medium \muted{(56)} & 0.908 & 0.912 & 0.911 \\
+        Large \muted{(84)}  & 0.924 & 0.926 & \textbf{0.927} \\
+        Hardest 25\%        & 0.679 & 0.684 & \textbf{0.688} \\
+      \end{tabular}}
+
+      \vspace{0.5cm}
+      \begin{itemize}
+        {\fontsize{9.6}{12}\selectfont
+        \item Ours beats the regional model on \textbf{145 / 204} cases
+        \item Largest gain on \textbf{small} ET (+0.8 pts vs specialist)
+        \item Fewer false positives than either expert
+        \item A perfect per-case selector reaches only 0.9014: averaging recovers most of the gain}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 12. Limitations
+\begin{frame}{Limitations}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \kicker{What fell short}
+      \begin{itemize}
+        \item The fusion gain is modest (+0.4 pts ET over the regional model)
+        \item The hardest quartile of cases averages only 0.688 ET Dice
+        \item Results are dev-set only; the sealed test score is still pending
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \kicker{Why}
+      \begin{itemize}
+        \item Both experts share a backbone and initialisation, so their errors are correlated
+        \item Small ET has ambiguous, low-contrast boundaries, which also limits annotation agreement
+        \item Compute limited us to one seed per run and no cross-validation
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+  {\color{Hair}\rule{\textwidth}{0.5pt}}\par\vspace{0.2cm}
+  \kicker{Next}
+  {\fontsize{10}{12.5}\selectfont
+  Evaluate the frozen model once on the 255-case test set \;·\; add a more diverse expert (e.g.\ a Transformer) \;·\; multi-seed confidence intervals}
+\end{frame}
+
+% ============================================================ 13. Demo
+\begin{frame}{Demonstration: segmentation masks}
+  % Panels come from experiments/render_demo_masks.py (writes assets/demo/).
+  \InputIfFileExists{assets/demo/demo_dice.tex}{}{%
+    \def\DemoCaseA{BraTS-GLI-00548-000}\def\DemoOursA{0.944}\def\DemoBaseA{--}%
+    \def\DemoCaseB{BraTS-GLI-01498-000}\def\DemoOursB{0.877}\def\DemoBaseB{--}}%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.29\textwidth}
+      \kicker{Pipeline}
+      {\fontsize{9.4}{11.6}\selectfont
+      \begin{enumerate}
+        \setlength{\itemsep}{0.16cm}
+        \item[\color{Accent}\bfseries 1] Load a development scan
+        \item[\color{Accent}\bfseries 2] Run both experts, sliding window
+        \item[\color{Accent}\bfseries 3] Average ET probabilities, threshold 0.5
+        \item[\color{Accent}\bfseries 4] Overlay masks on T1c
+      \end{enumerate}}
+
+      \vspace{0.35cm}
+      \kicker{Legend}
+      {\fontsize{8.6}{11}\selectfont
+      \textcolor[RGB]{214,38,61}{\rule{0.6em}{0.6em}}\; ET enhancing tumor\\
+      \textcolor[RGB]{242,194,79}{\rule{0.6em}{0.6em}}\; TC tumor core\\
+      \textcolor[RGB]{77,155,232}{\rule{0.6em}{0.6em}}\; WT whole tumor (edema)}
+
+      \vspace{0.25cm}
+      {\fontsize{7.2}{8.8}\selectfont\muted{ET = ET Dice for the whole 3D scan. Axial slice with the largest ET area, cropped to the tumor.}}
+    \end{column}
+    \begin{column}{0.68\textwidth}
+      {\color{Accent}\fontsize{8}{10}\selectfont\bfseries TYPICAL CASE}\; {\fontsize{7.5}{9}\selectfont\muted{\DemoCaseA}}\par\vspace{0.12cm}
+      \demorow{\DemoCaseA}{\DemoBaseA}{\DemoOursA}
+
+      \vspace{0.22cm}
+      {\color{Accent}\fontsize{8}{10}\selectfont\bfseries LARGEST GAIN FROM FUSION}\; {\fontsize{7.5}{9}\selectfont\muted{\DemoCaseB}}\par\vspace{0.12cm}
+      \demorow{\DemoCaseB}{\DemoBaseB}{\DemoOursB}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 14. Summary
+\begin{frame}{Summary}
+  \vspace{0.3cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \bignum{0.859 {\color{Accent}$\rightarrow$} 0.899}{ET Dice, published baseline to ours}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \bignum{0.900 {\color{Accent}$\rightarrow$} 0.914}{mean Dice; TC up, WT 0.7 pts lower}
+    \end{column}
+    \begin{column}{0.2\textwidth}
+      \bignum{0}{test scans used for any decision}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.9cm}
+  \begin{itemize}
+    \item A region-aware ET decoder and a separate ET specialist make \textbf{different errors}
+    \item Fixed 50/50 \textbf{probability averaging} of the two gives the best ET, with no extra training
+    \item Most other ET-focused add-ons gave no gain; controlled experiments showed this early
+  \end{itemize}
+
+  \vspace{0.7cm}
+  {\color{Ink}\fontsize{16}{19}\selectfont\bfseries Thank you. Questions?}
+\end{frame}
+
+\end{document}

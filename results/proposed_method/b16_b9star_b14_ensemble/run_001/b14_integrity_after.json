@@ -1,0 +1,7 @@
+{
+  "checkpoint": "/home/yasar/Documents/Computer Vision v2 /brats23-segmentation-explanation-improvement/checkpoints/proposed_method/b14_et_specialist/run_001/best_et.pth",
+  "checkpoint_sha256": "8d336722215c9adba5acc2502f08178744d2477f53b9a7841a18f944754c00d0",
+  "summary_sha256": "8f48479ff56d84bcc008d4d09e05c3e7da4c5785014d9c5c666353439ebfe267",
+  "final_report_sha256": "bf547e5f2105e77d1a617062e1e851722349e486576af91e4a391b4443d73457",
+  "best_epoch": 20
+}

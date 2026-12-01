@@ -1,0 +1,1593 @@
+{
+  "source_checkpoint": "/home/yasar/Documents/Computer Vision v2 /brats23-segmentation-explanation-improvement/results/proposed_method/b9_hpo/b9_hpo_final/best.pth",
+  "source_sha256": "c9b6c3c63e878e730c3fd2df7776739120a85427e753f3bb25d293da9566b253",
+  "copied_parameters": 4702193,
+  "total_specialist_parameters": 4702193,
+  "initialized_percent": 100.0,
+  "parameters": [
+    {
+      "target_parameter": "backbone.convInit.conv.weight",
+      "source_parameter": "b7.backbone.convInit.conv.weight",
+      "copied": true,
+      "source_shape": [
+        16,
+        4,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        16,
+        4,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "f6913b4c05a8bd01ddc4223d283358f5413b06db767d8cfefc0f000b44520d0d",
+      "target_hash": "f6913b4c05a8bd01ddc4223d283358f5413b06db767d8cfefc0f000b44520d0d",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 1728,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.0.1.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.0.1.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "77270052dacfedf39edbaa66d48912ee04db6cf4c1eaba8fa3f9dd34ee20dcf3",
+      "target_hash": "77270052dacfedf39edbaa66d48912ee04db6cf4c1eaba8fa3f9dd34ee20dcf3",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.0.1.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.0.1.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "13764c2134f934a2dae660099ab436b18a3e2be9c6bbbad53e713858abe2b58f",
+      "target_hash": "13764c2134f934a2dae660099ab436b18a3e2be9c6bbbad53e713858abe2b58f",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.0.1.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.0.1.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "af5a5233f13e43eca1ddb9c6b552de9f96fd341b8012b2a91eb16bec7ac21a5e",
+      "target_hash": "af5a5233f13e43eca1ddb9c6b552de9f96fd341b8012b2a91eb16bec7ac21a5e",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.0.1.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.0.1.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "1d20cb26a134dc445249350ff9915c6e899e24f5346d04d234b899ee138afb92",
+      "target_hash": "1d20cb26a134dc445249350ff9915c6e899e24f5346d04d234b899ee138afb92",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.0.1.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.0.1.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "780db87d237250e89c5d2bb1cb447dc8379d8bae9a4d4b9a7a42e7be1c23e5af",
+      "target_hash": "780db87d237250e89c5d2bb1cb447dc8379d8bae9a4d4b9a7a42e7be1c23e5af",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 6912,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.0.1.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.0.1.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "f181ced6ffcd3741a1bea9446b45f56a2b895090b639bd8353a574b58d7ae78d",
+      "target_hash": "f181ced6ffcd3741a1bea9446b45f56a2b895090b639bd8353a574b58d7ae78d",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 6912,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.0.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.1.0.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        16,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        16,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "d607d8d071d4ae7fce35e5de38865a11e5e4a68c9e31cd17c342d8284842d152",
+      "target_hash": "d607d8d071d4ae7fce35e5de38865a11e5e4a68c9e31cd17c342d8284842d152",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 13824,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.1.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.1.1.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "b65ab2ab7624fa270f4468b5a568e4d3966c7b648cd0e7b0b65361db25c322a9",
+      "target_hash": "b65ab2ab7624fa270f4468b5a568e4d3966c7b648cd0e7b0b65361db25c322a9",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.1.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.1.1.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "21f9746cadc65e773b3f5b6026d0905485723a2af259dba92c2b000cf0b11947",
+      "target_hash": "21f9746cadc65e773b3f5b6026d0905485723a2af259dba92c2b000cf0b11947",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.1.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.1.1.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "4c97c5915022254f6d0b12fd62a0cedf05dd749f9e65534bff938d53d4855335",
+      "target_hash": "4c97c5915022254f6d0b12fd62a0cedf05dd749f9e65534bff938d53d4855335",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.1.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.1.1.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "dd9d3174f5fe37719d682a9ba78d18ff30d3d603684b1c6ed4234067634893c7",
+      "target_hash": "dd9d3174f5fe37719d682a9ba78d18ff30d3d603684b1c6ed4234067634893c7",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.1.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.1.1.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "f2ac7d690ddc70581aaf3b30bab90e6d3486d8002b93b3ffcbd26e5dd5b39d27",
+      "target_hash": "f2ac7d690ddc70581aaf3b30bab90e6d3486d8002b93b3ffcbd26e5dd5b39d27",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 27648,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.1.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.1.1.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "f05af66c000fa80db81f5fd23eef180de012ea5b7fcbae26ae30104cd7e22f2c",
+      "target_hash": "f05af66c000fa80db81f5fd23eef180de012ea5b7fcbae26ae30104cd7e22f2c",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 27648,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.2.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.1.2.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "cadda4ac50d406995f2eafda4f7ef9c66355fde300282acbb003a0f397a98634",
+      "target_hash": "cadda4ac50d406995f2eafda4f7ef9c66355fde300282acbb003a0f397a98634",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.2.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.1.2.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "b968c930cd1eb8880a3c003f360815e117962bba8447a43c8d170e933a9519bc",
+      "target_hash": "b968c930cd1eb8880a3c003f360815e117962bba8447a43c8d170e933a9519bc",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.2.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.1.2.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "77eac2df9943dbb2e9b16f9fe4490f59afcbf1f6dd4daaeab40ce39fc91dac6e",
+      "target_hash": "77eac2df9943dbb2e9b16f9fe4490f59afcbf1f6dd4daaeab40ce39fc91dac6e",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.2.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.1.2.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "1660a4b45beb382b9107e198747406b37940fa2fd85851f8539ea5d08ef9a022",
+      "target_hash": "1660a4b45beb382b9107e198747406b37940fa2fd85851f8539ea5d08ef9a022",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.2.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.1.2.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "53ca607bd6a8c2a2bd9519dc3f4c09bfdb5fd7b3fb58717b37b0d66ad33404f5",
+      "target_hash": "53ca607bd6a8c2a2bd9519dc3f4c09bfdb5fd7b3fb58717b37b0d66ad33404f5",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 27648,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.1.2.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.1.2.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "256436de1b15f53ac75a6aad2df9d5750e0d633dc682c54d97a2e13be0457c8c",
+      "target_hash": "256436de1b15f53ac75a6aad2df9d5750e0d633dc682c54d97a2e13be0457c8c",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 27648,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.0.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.2.0.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "79fff88519e792701d5493a8fd9b988fc52004387fc79eca5d18a000337b8ae4",
+      "target_hash": "79fff88519e792701d5493a8fd9b988fc52004387fc79eca5d18a000337b8ae4",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 55296,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.1.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.2.1.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "c489c1d520227a40a2504d51e9e95a467edc50f28a3c0aef242daa6839b2b6c9",
+      "target_hash": "c489c1d520227a40a2504d51e9e95a467edc50f28a3c0aef242daa6839b2b6c9",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.1.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.2.1.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "5b11fe05f3b0690ad8458db78ddffa62752619866d4694b2ad591415578efa8e",
+      "target_hash": "5b11fe05f3b0690ad8458db78ddffa62752619866d4694b2ad591415578efa8e",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.1.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.2.1.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "3e24848c55a7132e7ecef707a8afd20409b72308ed50d00ccaf79cf69458e069",
+      "target_hash": "3e24848c55a7132e7ecef707a8afd20409b72308ed50d00ccaf79cf69458e069",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.1.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.2.1.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "c95a3431d5058a0bd5e593786e47393e1a9ab16b17b406c814e24913d8652078",
+      "target_hash": "c95a3431d5058a0bd5e593786e47393e1a9ab16b17b406c814e24913d8652078",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.1.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.2.1.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "1c0d0ccbd0203d227c79bdbca7c7017f52551a26147291d7a9e482d9adebddd5",
+      "target_hash": "1c0d0ccbd0203d227c79bdbca7c7017f52551a26147291d7a9e482d9adebddd5",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 110592,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.1.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.2.1.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "73d636456131c5d929f0033777755196315ee49a213ef841a5732f989f6941fb",
+      "target_hash": "73d636456131c5d929f0033777755196315ee49a213ef841a5732f989f6941fb",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 110592,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.2.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.2.2.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "0fea4633f786f38a157c14e905df6cf3af36dabba8c1c495c0ee26fbdcfc3317",
+      "target_hash": "0fea4633f786f38a157c14e905df6cf3af36dabba8c1c495c0ee26fbdcfc3317",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.2.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.2.2.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "eb679e3e8fba31848dabf83c2cc9b7af5b91da2e2e9e72970c1be5a035a00d43",
+      "target_hash": "eb679e3e8fba31848dabf83c2cc9b7af5b91da2e2e9e72970c1be5a035a00d43",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.2.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.2.2.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "44e5aadd6d71ffdd0e4401059a20abf0127ce23f7517d64a5628251c34e19d9e",
+      "target_hash": "44e5aadd6d71ffdd0e4401059a20abf0127ce23f7517d64a5628251c34e19d9e",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.2.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.2.2.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "5d42e71923932428b21783b94f014bd54e3fcfec911afb62f317123ccc2a36b1",
+      "target_hash": "5d42e71923932428b21783b94f014bd54e3fcfec911afb62f317123ccc2a36b1",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.2.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.2.2.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "da9dc6ce46079bca4f9ebfd9b65f60c123f33064c2d90e9e7f9e33bb40647271",
+      "target_hash": "da9dc6ce46079bca4f9ebfd9b65f60c123f33064c2d90e9e7f9e33bb40647271",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 110592,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.2.2.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.2.2.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "caaf2c4f0b190b656525b2c1d855a005bffc777686fb9f0ef4b64e324129dd48",
+      "target_hash": "caaf2c4f0b190b656525b2c1d855a005bffc777686fb9f0ef4b64e324129dd48",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 110592,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.0.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.0.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "7377550a782609a26ae6f24af28e7552748b4e53d62e4a315926a8364e3519f7",
+      "target_hash": "7377550a782609a26ae6f24af28e7552748b4e53d62e4a315926a8364e3519f7",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 221184,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.1.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.3.1.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "bd2835fb450c51cb0aa608324c7331aaa3e4b252fb669a171504852ef563e497",
+      "target_hash": "bd2835fb450c51cb0aa608324c7331aaa3e4b252fb669a171504852ef563e497",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.1.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.3.1.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "7e7b2f057113b0b2ea84745dbecae6591b7467c6b36d9b02cf00e9d1edf7aed5",
+      "target_hash": "7e7b2f057113b0b2ea84745dbecae6591b7467c6b36d9b02cf00e9d1edf7aed5",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.1.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.3.1.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "e473d8b1a873e4940d271ea382a33453b4f54373e3eb8eafe39445e1dd1157d8",
+      "target_hash": "e473d8b1a873e4940d271ea382a33453b4f54373e3eb8eafe39445e1dd1157d8",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.1.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.3.1.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "507c6fa6fb9ec54f1a6b4e49e39f68414fe8fc9445943715c0541fc299e643dd",
+      "target_hash": "507c6fa6fb9ec54f1a6b4e49e39f68414fe8fc9445943715c0541fc299e643dd",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.1.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.1.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "87f4df10a5068f5f6fb273ec89c4051f04eb4a158599af45bfb898f36ddd329e",
+      "target_hash": "87f4df10a5068f5f6fb273ec89c4051f04eb4a158599af45bfb898f36ddd329e",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.1.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.1.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "2a19703e17b814011aa6c73cf6929b710e0fcd27a6a67200c7f6ac3598f93458",
+      "target_hash": "2a19703e17b814011aa6c73cf6929b710e0fcd27a6a67200c7f6ac3598f93458",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.2.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.3.2.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "a32ddeff1873613294147223c3835ea5fce32e77fb4e5c009d349fdd7a78eac9",
+      "target_hash": "a32ddeff1873613294147223c3835ea5fce32e77fb4e5c009d349fdd7a78eac9",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.2.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.3.2.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "f2ccb93a9a9bc786a09576389e7cf6bcf519497f65eb035b63c7e985f4ef54bd",
+      "target_hash": "f2ccb93a9a9bc786a09576389e7cf6bcf519497f65eb035b63c7e985f4ef54bd",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.2.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.3.2.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "190bdcac365a15914c7fcbd3a106b98cc20d2294f16116ff2cb3fceceba47b0f",
+      "target_hash": "190bdcac365a15914c7fcbd3a106b98cc20d2294f16116ff2cb3fceceba47b0f",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.2.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.3.2.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "2b950da7394a5f82368c8887f77cfb88992c672d7532241bd21821963e0ef6e2",
+      "target_hash": "2b950da7394a5f82368c8887f77cfb88992c672d7532241bd21821963e0ef6e2",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.2.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.2.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "ff12b85953ea1c0670b164e0b4d36f3340199f6551d176709f548ec219a1cb08",
+      "target_hash": "ff12b85953ea1c0670b164e0b4d36f3340199f6551d176709f548ec219a1cb08",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.2.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.2.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "17f0020befa90ccc9e24f8203e69bfbc269419a352ab6c5cf5ff2300ecb71e31",
+      "target_hash": "17f0020befa90ccc9e24f8203e69bfbc269419a352ab6c5cf5ff2300ecb71e31",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.3.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.3.3.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "937446fd69d8f254b19d52edc7e0739d535ca73c0c62ff2e8d00704fefa63147",
+      "target_hash": "937446fd69d8f254b19d52edc7e0739d535ca73c0c62ff2e8d00704fefa63147",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.3.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.3.3.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "a6144810364f75602fa76d85d066842bcaffbc770957334413821f24a90c46ef",
+      "target_hash": "a6144810364f75602fa76d85d066842bcaffbc770957334413821f24a90c46ef",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.3.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.3.3.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "92ee6c501356bbed15bd3f592a18e502c5d049a065a8449290dd5ed2f7c51066",
+      "target_hash": "92ee6c501356bbed15bd3f592a18e502c5d049a065a8449290dd5ed2f7c51066",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.3.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.3.3.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "4f63ee39b44becb2cfaaf97bdd1f0d36168b0292bee83da247284a0387c6a5ed",
+      "target_hash": "4f63ee39b44becb2cfaaf97bdd1f0d36168b0292bee83da247284a0387c6a5ed",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.3.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.3.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "84c37aee1558d6e991129f04111dbc3de04833e0efee79c177a4a0b6dc720f19",
+      "target_hash": "84c37aee1558d6e991129f04111dbc3de04833e0efee79c177a4a0b6dc720f19",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.3.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.3.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "63f64462df7b6efb1144f3a1e9853a704e97bb9ac4bc834e1d39f98c0a772a83",
+      "target_hash": "63f64462df7b6efb1144f3a1e9853a704e97bb9ac4bc834e1d39f98c0a772a83",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.4.norm1.weight",
+      "source_parameter": "b7.backbone.down_layers.3.4.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "5aebf163c5620c90912c13f982a523695fdede83654c0a652019767d55ee554d",
+      "target_hash": "5aebf163c5620c90912c13f982a523695fdede83654c0a652019767d55ee554d",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.4.norm1.bias",
+      "source_parameter": "b7.backbone.down_layers.3.4.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "a09a1ed51f6e9c9bc6e86fa209b4de4edda47a5cef7af24229e6ddb27bfbb6f7",
+      "target_hash": "a09a1ed51f6e9c9bc6e86fa209b4de4edda47a5cef7af24229e6ddb27bfbb6f7",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.4.norm2.weight",
+      "source_parameter": "b7.backbone.down_layers.3.4.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "8e2d9f211cef27878b698baf2809c2bed004da4cea240f93e99e83aaf5591910",
+      "target_hash": "8e2d9f211cef27878b698baf2809c2bed004da4cea240f93e99e83aaf5591910",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.4.norm2.bias",
+      "source_parameter": "b7.backbone.down_layers.3.4.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        128
+      ],
+      "target_shape": [
+        128
+      ],
+      "source_hash": "e5d2325212e66ae6bb61a162dfc74f66a6982895de7dac2e9ff704085ebd398d",
+      "target_hash": "e5d2325212e66ae6bb61a162dfc74f66a6982895de7dac2e9ff704085ebd398d",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 128,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.4.conv1.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.4.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "201d376530041c4a935b40ffca1625ab91a896f33c18d72a4782306c8969d0f8",
+      "target_hash": "201d376530041c4a935b40ffca1625ab91a896f33c18d72a4782306c8969d0f8",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.down_layers.3.4.conv2.conv.weight",
+      "source_parameter": "b7.backbone.down_layers.3.4.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "8bb888ce9e3110e55177593b9077c85a5bf85ac7fa4bdb3fcab8f860c39aa248",
+      "target_hash": "8bb888ce9e3110e55177593b9077c85a5bf85ac7fa4bdb3fcab8f860c39aa248",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 442368,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.0.0.norm1.weight",
+      "source_parameter": "b7.backbone.up_layers.0.0.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "ee6b16c053559d17fb6b32dc534521b0ad7e1708d9556ed792ab039c4519294b",
+      "target_hash": "ee6b16c053559d17fb6b32dc534521b0ad7e1708d9556ed792ab039c4519294b",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.0.0.norm1.bias",
+      "source_parameter": "b7.backbone.up_layers.0.0.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "fdcb5948e95597be4999bdbd81d0be13c2cf0630ebf188bd3902799a3af21357",
+      "target_hash": "fdcb5948e95597be4999bdbd81d0be13c2cf0630ebf188bd3902799a3af21357",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.0.0.norm2.weight",
+      "source_parameter": "b7.backbone.up_layers.0.0.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "38c23e9db8a31242e79b7a498778ed63d7f9dd6f159b3c7a02a0c4bc27945715",
+      "target_hash": "38c23e9db8a31242e79b7a498778ed63d7f9dd6f159b3c7a02a0c4bc27945715",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.0.0.norm2.bias",
+      "source_parameter": "b7.backbone.up_layers.0.0.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        64
+      ],
+      "target_shape": [
+        64
+      ],
+      "source_hash": "aa212c7f4d39b0f402c75baa32b214b2774d4cd3fa867afe2074842e21c3c0e6",
+      "target_hash": "aa212c7f4d39b0f402c75baa32b214b2774d4cd3fa867afe2074842e21c3c0e6",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 64,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.0.0.conv1.conv.weight",
+      "source_parameter": "b7.backbone.up_layers.0.0.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "2cfa029d7da2c7c802edf673b817660e3a8916de084b46d41fb71f4f56560d79",
+      "target_hash": "2cfa029d7da2c7c802edf673b817660e3a8916de084b46d41fb71f4f56560d79",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 110592,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.0.0.conv2.conv.weight",
+      "source_parameter": "b7.backbone.up_layers.0.0.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        64,
+        64,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "8c30dd54d48e2455f3d054dfb0f4b746a28e7a9c1c3da02fed0ebc5543e938af",
+      "target_hash": "8c30dd54d48e2455f3d054dfb0f4b746a28e7a9c1c3da02fed0ebc5543e938af",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 110592,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.1.0.norm1.weight",
+      "source_parameter": "b7.backbone.up_layers.1.0.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "d09052a0902f728f8757a4fb70e95a505ebe6695b9fa9a588d1783dda79b453a",
+      "target_hash": "d09052a0902f728f8757a4fb70e95a505ebe6695b9fa9a588d1783dda79b453a",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.1.0.norm1.bias",
+      "source_parameter": "b7.backbone.up_layers.1.0.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "f4ec6ca208d9a27495e8e115c2e5aa833acccfd79a1b97b6c5e271fd8549d59b",
+      "target_hash": "f4ec6ca208d9a27495e8e115c2e5aa833acccfd79a1b97b6c5e271fd8549d59b",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.1.0.norm2.weight",
+      "source_parameter": "b7.backbone.up_layers.1.0.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "2ab923db2a4619a3595b889296b41589f05e47e64ba4588a93fd651c4df7705e",
+      "target_hash": "2ab923db2a4619a3595b889296b41589f05e47e64ba4588a93fd651c4df7705e",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.1.0.norm2.bias",
+      "source_parameter": "b7.backbone.up_layers.1.0.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        32
+      ],
+      "target_shape": [
+        32
+      ],
+      "source_hash": "764efedcaa90e6b8dfce4df92311b8254d129b303602ab438227dd815e37012b",
+      "target_hash": "764efedcaa90e6b8dfce4df92311b8254d129b303602ab438227dd815e37012b",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 32,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.1.0.conv1.conv.weight",
+      "source_parameter": "b7.backbone.up_layers.1.0.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "03c46f6088c36165f78a4e9f370e7c94db2f030a8010b68cb6dd74824b1e6ad4",
+      "target_hash": "03c46f6088c36165f78a4e9f370e7c94db2f030a8010b68cb6dd74824b1e6ad4",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 27648,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.1.0.conv2.conv.weight",
+      "source_parameter": "b7.backbone.up_layers.1.0.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        32,
+        32,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "a5048f3daaeef78faa29f4a32bdc3da5b3817ece7f971e884211750081ba943d",
+      "target_hash": "a5048f3daaeef78faa29f4a32bdc3da5b3817ece7f971e884211750081ba943d",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 27648,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.2.0.norm1.weight",
+      "source_parameter": "b7.backbone.up_layers.2.0.norm1.weight",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "77ee943a761d6731a5609b27fe6efa365434faf60396fe809e7e3893b2881b18",
+      "target_hash": "77ee943a761d6731a5609b27fe6efa365434faf60396fe809e7e3893b2881b18",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.2.0.norm1.bias",
+      "source_parameter": "b7.backbone.up_layers.2.0.norm1.bias",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "1ed8c0d1a3df4a95de43fba974279596bd59efd052074433a4879f8680f26495",
+      "target_hash": "1ed8c0d1a3df4a95de43fba974279596bd59efd052074433a4879f8680f26495",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.2.0.norm2.weight",
+      "source_parameter": "b7.backbone.up_layers.2.0.norm2.weight",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "070748383847edb792da953755c0c85f0f5a24ef4e9db334755355b2a7b7422a",
+      "target_hash": "070748383847edb792da953755c0c85f0f5a24ef4e9db334755355b2a7b7422a",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.2.0.norm2.bias",
+      "source_parameter": "b7.backbone.up_layers.2.0.norm2.bias",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "593d2974047fd85eca3dbb200d16892291ddd8aaa2722218a37cbef4605a5ee3",
+      "target_hash": "593d2974047fd85eca3dbb200d16892291ddd8aaa2722218a37cbef4605a5ee3",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.2.0.conv1.conv.weight",
+      "source_parameter": "b7.backbone.up_layers.2.0.conv1.conv.weight",
+      "copied": true,
+      "source_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "4eaee10509b834f9d30dc98310ac2cb5a0d6c6416db4f9e4d3973cfbcc6a0cb6",
+      "target_hash": "4eaee10509b834f9d30dc98310ac2cb5a0d6c6416db4f9e4d3973cfbcc6a0cb6",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 6912,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_layers.2.0.conv2.conv.weight",
+      "source_parameter": "b7.backbone.up_layers.2.0.conv2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "target_shape": [
+        16,
+        16,
+        3,
+        3,
+        3
+      ],
+      "source_hash": "0bb621dc01bc94d8ecc936c80366d6b96792d71e58e0e6e0cd84e3185275eab3",
+      "target_hash": "0bb621dc01bc94d8ecc936c80366d6b96792d71e58e0e6e0cd84e3185275eab3",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 6912,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_samples.0.0.conv.weight",
+      "source_parameter": "b7.backbone.up_samples.0.0.conv.weight",
+      "copied": true,
+      "source_shape": [
+        64,
+        128,
+        1,
+        1,
+        1
+      ],
+      "target_shape": [
+        64,
+        128,
+        1,
+        1,
+        1
+      ],
+      "source_hash": "bc533480d2ddca1049c7924d2d9924bbd82818966d443dffb99c0af041ed7976",
+      "target_hash": "bc533480d2ddca1049c7924d2d9924bbd82818966d443dffb99c0af041ed7976",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 8192,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_samples.1.0.conv.weight",
+      "source_parameter": "b7.backbone.up_samples.1.0.conv.weight",
+      "copied": true,
+      "source_shape": [
+        32,
+        64,
+        1,
+        1,
+        1
+      ],
+      "target_shape": [
+        32,
+        64,
+        1,
+        1,
+        1
+      ],
+      "source_hash": "f02d1a40377e38f2b4480f159dc68d67dc87a9ed4fcaddf34061d1e53359f4ec",
+      "target_hash": "f02d1a40377e38f2b4480f159dc68d67dc87a9ed4fcaddf34061d1e53359f4ec",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 2048,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.up_samples.2.0.conv.weight",
+      "source_parameter": "b7.backbone.up_samples.2.0.conv.weight",
+      "copied": true,
+      "source_shape": [
+        16,
+        32,
+        1,
+        1,
+        1
+      ],
+      "target_shape": [
+        16,
+        32,
+        1,
+        1,
+        1
+      ],
+      "source_hash": "8ca13d4c9da36cb07656f20a5aa0d5ec47b4a840b8e73730be0bce8024559546",
+      "target_hash": "8ca13d4c9da36cb07656f20a5aa0d5ec47b4a840b8e73730be0bce8024559546",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 512,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.conv_final.0.weight",
+      "source_parameter": "b7.backbone.conv_final.0.weight",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "dc78490e8ddadf42e539e396bc0560b6b698b67228ec8c0cc2ee36ff21e7dd3c",
+      "target_hash": "dc78490e8ddadf42e539e396bc0560b6b698b67228ec8c0cc2ee36ff21e7dd3c",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.conv_final.0.bias",
+      "source_parameter": "b7.backbone.conv_final.0.bias",
+      "copied": true,
+      "source_shape": [
+        16
+      ],
+      "target_shape": [
+        16
+      ],
+      "source_hash": "2496e169167bbbb30eedd68edbc598a43d897538a19d082e5ad31d21fdca38f0",
+      "target_hash": "2496e169167bbbb30eedd68edbc598a43d897538a19d082e5ad31d21fdca38f0",
+      "reason": "exact compatible SegResNet parameter copy",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.conv_final.2.conv.weight",
+      "source_parameter": "b7.backbone.conv_final.2.conv.weight",
+      "copied": true,
+      "source_shape": [
+        3,
+        16,
+        1,
+        1,
+        1
+      ],
+      "target_shape": [
+        1,
+        16,
+        1,
+        1,
+        1
+      ],
+      "source_hash": "f66f53c1c010ad20c45fb1d7efae529f4e09e3d5db02c7be8643af34826dc015",
+      "target_hash": "f66f53c1c010ad20c45fb1d7efae529f4e09e3d5db02c7be8643af34826dc015",
+      "reason": "copied B9* SegResNet ET output channel 0",
+      "parameter_count": 16,
+      "hash_verified": true
+    },
+    {
+      "target_parameter": "backbone.conv_final.2.conv.bias",
+      "source_parameter": "b7.backbone.conv_final.2.conv.bias",
+      "copied": true,
+      "source_shape": [
+        3
+      ],
+      "target_shape": [
+        1
+      ],
+      "source_hash": "ea422738b67efc0919ad954058b9f532a7da0b8bf3a41c22d4f6e8339b5606ad",
+      "target_hash": "ea422738b67efc0919ad954058b9f532a7da0b8bf3a41c22d4f6e8339b5606ad",
+      "reason": "copied B9* SegResNet ET output channel 0",
+      "parameter_count": 1,
+      "hash_verified": true
+    }
+  ]
+}

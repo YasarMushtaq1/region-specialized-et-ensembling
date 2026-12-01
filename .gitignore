@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.orig
+.venv/
+.env
+
+# Data and model weights (download separately; see README)
+data/BraTS2023-GLI/
+*.nii.gz
+*.pth
+*.pt
+checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.blg
+*.bbl
+*.brf
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+build/
+
+# OS
+.DS_Store

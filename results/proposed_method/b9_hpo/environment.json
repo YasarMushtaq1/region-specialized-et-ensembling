@@ -1,0 +1,13 @@
+{
+  "optuna": "4.9.0",
+  "torch": "2.8.0+cu128",
+  "monai": "1.5.1",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "python": "3.12.3",
+  "git_commit": "UNBORN:proposed-letr-seg",
+  "architecture_sha256": "4fc834a1484c849cef89e51be9331f785d5cdfaf7a9624a86ad58c9213c3d797",
+  "inner_split_sha256": "7fbeb5eb16217118929529a52974a30ed7ac36dcd1d6c36739f5b228ef5cec7d",
+  "official_validation_scans_accessed_during_HPO": 0,
+  "test_samples_accessed": 0
+}

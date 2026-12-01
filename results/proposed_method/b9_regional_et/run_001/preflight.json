@@ -1,0 +1,662 @@
+{
+  "status": "passed",
+  "integrity": {
+    "baseline_checkpoint_verified": true,
+    "baseline_sha256": "9f856005305e19dbb9373fd31e1b0d8e00aa0b4a6e6271b8ec19cccd814df939",
+    "frozen_split_verified": true,
+    "frozen_split_sha256": "3f4d71aacaf97b68a4d75bfde213ccd283e1e5c7f59d5d6fd5128dec4f29acb0",
+    "train_scans": 792,
+    "train_patient_groups": 724,
+    "validation_scans": 204,
+    "validation_patient_groups": 182,
+    "test_manifest_read": false,
+    "test_samples_accessed": 0,
+    "B0_through_B8_artifacts_modified": false,
+    "Rezk_source_commit": "fe65cdee3e14625bb323b8e23cce868a0b901bbb",
+    "reference_sha256": {
+      "B0_checkpoint": "9f856005305e19dbb9373fd31e1b0d8e00aa0b4a6e6271b8ec19cccd814df939",
+      "B1_checkpoint": "68e10e51ccac4e2b5ce6a661849c7003c4a94f6fb9d4406b439c94457445406a",
+      "B1_summary": "bbe33f54745e324574a6dea4a5334b42ed3b42cb3d8c6ab3284e672ef74c1ba5",
+      "B2_checkpoint": "899fa5349b6806a4574a3d97101b8a6cc3ba76106a400ade7e537c203b5b2868",
+      "B2_summary": "4d2dd8bb98122b4b60a4131bb503c11ef0c6fd736beed45c8149da1180e035df",
+      "B3_checkpoint": "fec7151c700b6bcae48f595eb7c7eb1908a4cd2793f720f8c34a2115f080bf34",
+      "B3_summary": "c4ce3c703eff50218c8738b7714bd9ad6ebfc51684af726937d5d5ca7399aad1",
+      "B4_checkpoint": "caf0ceff4ae025e3c2070cdea3b0755abbe4f9abef7bb3f1b6195d2c58c78058",
+      "B4_summary": "b0934d7285424a27895ecb8d06d993d25a88ca12b44a1de12212e7f18cd077bc",
+      "B5_checkpoint": "452308beb2fa890a6ad69342bb3e9a30c753aa3d1df87d17f5eb07e126f0fcf3",
+      "B5_summary": "cfa747628090216636523bacdded9100d40a2dfc73928c0ab920721b5585e538",
+      "B6_checkpoint": "03afad839aa7232ce142629747e12acc8b0b36ea26d7c2c8a47ea20950a3f7c0",
+      "B6_summary": "7c1c7be712f65485d53101deba6b2fbf857fa2c89459c25749984520bda14c21",
+      "B7_checkpoint": "434a3349923978792d76e165e8f49328415b17f4d4a1c226f60144bbe1b70250",
+      "B7_summary": "76183149228543934caaf61caae57abdef0a6b625a316d00a62bad6c9d534150",
+      "B8_checkpoint": "508d450ff3407f1eda055e4df89f31fecdee452fbb3037bd4b7bd1a65eb1d16e",
+      "B8_summary": "2614a9629010e87d62ead3410271b3b30affe0a05d777d29a3dbcc560e45e0f1"
+    }
+  },
+  "epoch0": {
+    "B9": {
+      "ET_Dice": 0.887019157409668,
+      "TC_Dice": 0.9189679622650146,
+      "WT_Dice": 0.9212813973426819,
+      "Arithmetic_Mean_Dice": 0.9090895056724548,
+      "ET_precision": 0.9092103298936091,
+      "ET_recall": 0.9113450316933752,
+      "validation_loss": 0.08799769175147601,
+      "Framework_Mean_Dice": 0.9078402519226074,
+      "regional_residual_mean": -3.5844764656456363e-10,
+      "regional_residual_std": 2.6006128361899528e-09,
+      "regional_residual_abs_mean": 1.1421050494231366e-09,
+      "sib_mean": 0.17675935849547386,
+      "sib_std": 0.6259288340806961,
+      "sib_abs_mean": 0.18033025413751602,
+      "se_gate_mean": 0.5143442451953888,
+      "se_gate_std": 0.09960799291729927,
+      "se_gate_min": 0.3464016690850258,
+      "se_gate_max": 0.6664602309465408
+    },
+    "B7": {
+      "ET_Dice": 0.887019157409668,
+      "TC_Dice": 0.9189679622650146,
+      "WT_Dice": 0.9212813973426819,
+      "Arithmetic_Mean_Dice": 0.9090895056724548,
+      "ET_precision": 0.9092103298936091,
+      "ET_recall": 0.9113450316933752
+    },
+    "max_abs_logit_difference": {
+      "ET": 1.1920928955078125e-07,
+      "TC": 0.0,
+      "WT": 0.0
+    },
+    "validation_scans": 204,
+    "test_samples_accessed": 0
+  },
+  "parameter_accounting": {
+    "B7_total_parameters": 4713973,
+    "new_projection_parameters": 0,
+    "new_ET_decoder_parameters": 581073,
+    "new_SIB_parameters": 28576,
+    "new_modified_SE_parameters": 162,
+    "B9_total_parameters": 5323784,
+    "trainable_group_A_parameters": 609811,
+    "trainable_group_B_parameters": 25717,
+    "total_trainable_parameters": 635528,
+    "total_frozen_parameters": 4688256,
+    "percentage_parameter_increase_vs_B7": 12.936242952600704,
+    "trainable_parameter_names": [
+      "b7.gamma",
+      "b7.backbone.up_layers.2.0.norm1.weight",
+      "b7.backbone.up_layers.2.0.norm1.bias",
+      "b7.backbone.up_layers.2.0.norm2.weight",
+      "b7.backbone.up_layers.2.0.norm2.bias",
+      "b7.backbone.up_layers.2.0.conv1.conv.weight",
+      "b7.backbone.up_layers.2.0.conv2.conv.weight",
+      "b7.backbone.conv_final.0.weight",
+      "b7.backbone.conv_final.0.bias",
+      "b7.backbone.conv_final.2.conv.weight",
+      "b7.backbone.conv_final.2.conv.bias",
+      "b7.et_refinement.net.0.weight",
+      "b7.et_refinement.net.0.bias",
+      "b7.et_refinement.net.1.weight",
+      "b7.et_refinement.net.1.bias",
+      "b7.et_refinement.net.3.weight",
+      "b7.et_refinement.net.3.bias",
+      "b7.et_refinement.net.4.weight",
+      "b7.et_refinement.net.4.bias",
+      "b7.et_refinement.net.6.weight",
+      "b7.et_refinement.net.6.bias",
+      "regional_et.deep_stage.conv_block.conv1.conv.weight",
+      "regional_et.deep_stage.conv_block.conv1.norm.weight",
+      "regional_et.deep_stage.conv_block.conv1.norm.bias",
+      "regional_et.deep_stage.conv_block.conv2.conv.weight",
+      "regional_et.deep_stage.conv_block.conv2.norm.weight",
+      "regional_et.deep_stage.conv_block.conv2.norm.bias",
+      "regional_et.intermediate_stage.conv_block.conv1.conv.weight",
+      "regional_et.intermediate_stage.conv_block.conv1.norm.weight",
+      "regional_et.intermediate_stage.conv_block.conv1.norm.bias",
+      "regional_et.intermediate_stage.conv_block.conv2.conv.weight",
+      "regional_et.intermediate_stage.conv_block.conv2.norm.weight",
+      "regional_et.intermediate_stage.conv_block.conv2.norm.bias",
+      "regional_et.guided_stage.guidance_input_block_et.conv1.weight",
+      "regional_et.guided_stage.guidance_input_block_et.conv2.weight",
+      "regional_et.guided_stage.guidance_input_block_et.norm.weight",
+      "regional_et.guided_stage.guidance_input_block_et.norm.bias",
+      "regional_et.guided_stage.SE.fc1.weight",
+      "regional_et.guided_stage.SE.fc1.bias",
+      "regional_et.guided_stage.SE.fc2.weight",
+      "regional_et.guided_stage.SE.fc2.bias",
+      "regional_et.guided_stage.conv_with_guidance.conv1.conv.weight",
+      "regional_et.guided_stage.conv_with_guidance.conv1.norm.weight",
+      "regional_et.guided_stage.conv_with_guidance.conv1.norm.bias",
+      "regional_et.guided_stage.conv_with_guidance.conv2.conv.weight",
+      "regional_et.guided_stage.conv_with_guidance.conv2.norm.weight",
+      "regional_et.guided_stage.conv_with_guidance.conv2.norm.bias",
+      "regional_et.output_projection.weight",
+      "regional_et.output_projection.bias"
+    ]
+  },
+  "optimizer_integrity": {
+    "groups": [
+      {
+        "index": 0,
+        "name": "new_regional_et",
+        "learning_rate": 0.0001,
+        "parameter_count": 609811,
+        "parameters": [
+          {
+            "name": "regional_et.deep_stage.conv_block.conv1.conv.weight",
+            "shape": [
+              64,
+              192,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.deep_stage.conv_block.conv1.norm.weight",
+            "shape": [
+              64
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.deep_stage.conv_block.conv1.norm.bias",
+            "shape": [
+              64
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.deep_stage.conv_block.conv2.conv.weight",
+            "shape": [
+              64,
+              64,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.deep_stage.conv_block.conv2.norm.weight",
+            "shape": [
+              64
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.deep_stage.conv_block.conv2.norm.bias",
+            "shape": [
+              64
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.intermediate_stage.conv_block.conv1.conv.weight",
+            "shape": [
+              32,
+              96,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.intermediate_stage.conv_block.conv1.norm.weight",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.intermediate_stage.conv_block.conv1.norm.bias",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.intermediate_stage.conv_block.conv2.conv.weight",
+            "shape": [
+              32,
+              32,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.intermediate_stage.conv_block.conv2.norm.weight",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.intermediate_stage.conv_block.conv2.norm.bias",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.guidance_input_block_et.conv1.weight",
+            "shape": [
+              32,
+              1,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.guidance_input_block_et.conv2.weight",
+            "shape": [
+              32,
+              32,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.guidance_input_block_et.norm.weight",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.guidance_input_block_et.norm.bias",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.SE.fc1.weight",
+            "shape": [
+              2,
+              32,
+              1,
+              1,
+              1
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.SE.fc1.bias",
+            "shape": [
+              2
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.SE.fc2.weight",
+            "shape": [
+              32,
+              2,
+              1,
+              1,
+              1
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.SE.fc2.bias",
+            "shape": [
+              32
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.conv_with_guidance.conv1.conv.weight",
+            "shape": [
+              16,
+              48,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.conv_with_guidance.conv1.norm.weight",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.conv_with_guidance.conv1.norm.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.conv_with_guidance.conv2.conv.weight",
+            "shape": [
+              16,
+              16,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.conv_with_guidance.conv2.norm.weight",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.guided_stage.conv_with_guidance.conv2.norm.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.output_projection.weight",
+            "shape": [
+              1,
+              16,
+              1,
+              1,
+              1
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "regional_et.output_projection.bias",
+            "shape": [
+              1
+            ],
+            "requires_grad": true
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "name": "existing_b7",
+        "learning_rate": 1e-05,
+        "parameter_count": 25717,
+        "parameters": [
+          {
+            "name": "b7.gamma",
+            "shape": [],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.0.weight",
+            "shape": [
+              16,
+              19,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.0.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.1.weight",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.1.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.3.weight",
+            "shape": [
+              8,
+              16,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.3.bias",
+            "shape": [
+              8
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.4.weight",
+            "shape": [
+              8
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.4.bias",
+            "shape": [
+              8
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.6.weight",
+            "shape": [
+              1,
+              8,
+              1,
+              1,
+              1
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.et_refinement.net.6.bias",
+            "shape": [
+              1
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.up_layers.2.0.norm1.weight",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.up_layers.2.0.norm1.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.up_layers.2.0.norm2.weight",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.up_layers.2.0.norm2.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.up_layers.2.0.conv1.conv.weight",
+            "shape": [
+              16,
+              16,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.up_layers.2.0.conv2.conv.weight",
+            "shape": [
+              16,
+              16,
+              3,
+              3,
+              3
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.conv_final.0.weight",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.conv_final.0.bias",
+            "shape": [
+              16
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.conv_final.2.conv.weight",
+            "shape": [
+              3,
+              16,
+              1,
+              1,
+              1
+            ],
+            "requires_grad": true
+          },
+          {
+            "name": "b7.backbone.conv_final.2.conv.bias",
+            "shape": [
+              3
+            ],
+            "requires_grad": true
+          }
+        ]
+      }
+    ],
+    "groups_disjoint": true,
+    "exact_trainable_coverage": true,
+    "frozen_parameters_in_optimizer": false,
+    "learning_rate_ratio": 10.0
+  },
+  "gradient_optimizer_VRAM_preflight": {
+    "subject": "BraTS-GLI-00000-000",
+    "loss": 0.028263648971915245,
+    "loss_finite": true,
+    "channel_dice_losses": {
+      "ET": 0.03238236904144287,
+      "TC": 0.013777732849121094,
+      "WT": 0.03863084316253662
+    },
+    "gradient_norms": {
+      "regional_decoder": 0.008684303879486837,
+      "SIB": 2.1242612451956304e-12,
+      "SE": 2.045589855347319e-12,
+      "B7_decoder": 0.0717579879149857,
+      "output_head": 0.026831259486840602,
+      "ET_adapter": 0.0056472433264732
+    },
+    "frozen_gradients_all_none": true,
+    "disallowed_tensors_changed": [],
+    "changed_tensor_count": 49,
+    "peak_allocated_bytes": 20094295552,
+    "peak_reserved_bytes": 22716350464,
+    "peak_allocated_GiB": 18.714271068572998,
+    "peak_reserved_GiB": 21.15625,
+    "parameter_accounting": {
+      "B7_total_parameters": 4713973,
+      "new_projection_parameters": 0,
+      "new_ET_decoder_parameters": 581073,
+      "new_SIB_parameters": 28576,
+      "new_modified_SE_parameters": 162,
+      "B9_total_parameters": 5323784,
+      "trainable_group_A_parameters": 609811,
+      "trainable_group_B_parameters": 25717,
+      "total_trainable_parameters": 635528,
+      "total_frozen_parameters": 4688256,
+      "percentage_parameter_increase_vs_B7": 12.936242952600704,
+      "trainable_parameter_names": [
+        "b7.gamma",
+        "b7.backbone.up_layers.2.0.norm1.weight",
+        "b7.backbone.up_layers.2.0.norm1.bias",
+        "b7.backbone.up_layers.2.0.norm2.weight",
+        "b7.backbone.up_layers.2.0.norm2.bias",
+        "b7.backbone.up_layers.2.0.conv1.conv.weight",
+        "b7.backbone.up_layers.2.0.conv2.conv.weight",
+        "b7.backbone.conv_final.0.weight",
+        "b7.backbone.conv_final.0.bias",
+        "b7.backbone.conv_final.2.conv.weight",
+        "b7.backbone.conv_final.2.conv.bias",
+        "b7.et_refinement.net.0.weight",
+        "b7.et_refinement.net.0.bias",
+        "b7.et_refinement.net.1.weight",
+        "b7.et_refinement.net.1.bias",
+        "b7.et_refinement.net.3.weight",
+        "b7.et_refinement.net.3.bias",
+        "b7.et_refinement.net.4.weight",
+        "b7.et_refinement.net.4.bias",
+        "b7.et_refinement.net.6.weight",
+        "b7.et_refinement.net.6.bias",
+        "regional_et.deep_stage.conv_block.conv1.conv.weight",
+        "regional_et.deep_stage.conv_block.conv1.norm.weight",
+        "regional_et.deep_stage.conv_block.conv1.norm.bias",
+        "regional_et.deep_stage.conv_block.conv2.conv.weight",
+        "regional_et.deep_stage.conv_block.conv2.norm.weight",
+        "regional_et.deep_stage.conv_block.conv2.norm.bias",
+        "regional_et.intermediate_stage.conv_block.conv1.conv.weight",
+        "regional_et.intermediate_stage.conv_block.conv1.norm.weight",
+        "regional_et.intermediate_stage.conv_block.conv1.norm.bias",
+        "regional_et.intermediate_stage.conv_block.conv2.conv.weight",
+        "regional_et.intermediate_stage.conv_block.conv2.norm.weight",
+        "regional_et.intermediate_stage.conv_block.conv2.norm.bias",
+        "regional_et.guided_stage.guidance_input_block_et.conv1.weight",
+        "regional_et.guided_stage.guidance_input_block_et.conv2.weight",
+        "regional_et.guided_stage.guidance_input_block_et.norm.weight",
+        "regional_et.guided_stage.guidance_input_block_et.norm.bias",
+        "regional_et.guided_stage.SE.fc1.weight",
+        "regional_et.guided_stage.SE.fc1.bias",
+        "regional_et.guided_stage.SE.fc2.weight",
+        "regional_et.guided_stage.SE.fc2.bias",
+        "regional_et.guided_stage.conv_with_guidance.conv1.conv.weight",
+        "regional_et.guided_stage.conv_with_guidance.conv1.norm.weight",
+        "regional_et.guided_stage.conv_with_guidance.conv1.norm.bias",
+        "regional_et.guided_stage.conv_with_guidance.conv2.conv.weight",
+        "regional_et.guided_stage.conv_with_guidance.conv2.norm.weight",
+        "regional_et.guided_stage.conv_with_guidance.conv2.norm.bias",
+        "regional_et.output_projection.weight",
+        "regional_et.output_projection.bias"
+      ]
+    },
+    "test_samples_accessed": 0
+  },
+  "source_audit_completed": true,
+  "test_samples_accessed": 0
+}

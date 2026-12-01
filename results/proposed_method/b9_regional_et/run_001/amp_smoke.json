@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "normal_loss": 0.027579646557569504,
+  "normal_step_succeeded": true,
+  "overflow_induced": true,
+  "overflow_step_skipped": true,
+  "overflow_parameters_unchanged": true,
+  "scaler_reduced": true,
+  "recovered_loss": 0.027537068352103233,
+  "next_step_succeeded": true,
+  "parameters_finite": true,
+  "optimizer_state_finite": true,
+  "lr_ratio": 10.0,
+  "test_samples_accessed": 0
+}

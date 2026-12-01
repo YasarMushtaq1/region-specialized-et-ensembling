@@ -1,0 +1,15 @@
+{
+  "run_name": "B9_HPO_FINAL",
+  "optimizer": "AdamW",
+  "scheduler": "cosine",
+  "regional_lr": 0.00016608642926442115,
+  "lr_ratio": 10,
+  "weight_decay": 0.008403019628403166,
+  "warmup_epochs": 0,
+  "poly_power": null,
+  "gradient_clip": 1.0,
+  "max_epochs": 100,
+  "min_epochs": 15,
+  "patience": 10,
+  "seed": 3
+}

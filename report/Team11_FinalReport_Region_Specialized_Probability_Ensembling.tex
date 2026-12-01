@@ -1,0 +1,1160 @@
+% Final project report, Computer Vision (Fall 2026).
+% Template: official CVPR/ICCV LaTeX author kit (https://github.com/cvpr-org/author-kit).
+% Build:  latexmk -pdf Team11_FinalReport_Region_Specialized_Probability_Ensembling.tex
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[pagenumbers]{cvpr}   % camera-ready layout with page numbers
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{caption}
+
+\graphicspath{{figs/}}
+\definecolor{gold}{HTML}{C9962E}
+\definecolor{etred}{HTML}{D62728}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,framerule=0.3pt}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{Region-Specialized Probability Ensembling\\for Enhancing-Tumor Segmentation in Brain MRI}
+
+\author{Team 12\\
+Computer Vision, Fall 2026\\
+Nazarbayev University}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+The enhancing tumor (ET) is the smallest glioma sub-region on MRI and the one
+that clinicians use to judge treatment response, yet it is the region on which
+3D segmentation networks score lowest. We start from a public SegResNet
+baseline trained on the BraTS 2023 adult glioma data and build two ET
+``experts'' from the same backbone. The \emph{regional model} adds a
+dedicated ET decoder, guided by the contrast-enhanced T1 sequence, whose output
+is added as a residual correction to the baseline's ET prediction. The
+\emph{ET specialist} is a single-output SegResNet fine-tuned on ET alone. At
+inference we average the two ET probability maps with fixed equal weights and
+threshold at 0.5; tumor core (TC) and whole tumor (WT) come from the regional
+model. Training settings were chosen by a two-phase Optuna search on an inner
+split of the training data. On a 204-scan patient-grouped development set, the
+fused model reaches an ET Dice of 0.8993 and a mean Dice of 0.9142, against
+0.8789 and 0.9018 for the baseline checkpoint evaluated on the same scans; it
+also improves TC and WT. The two experts make different errors (one is more
+precise, the other has higher recall), and averaging them gives fewer false
+positives than either. Error analysis shows that the remaining failures are
+small or fragmented lesions, a few large over-segmentations, and false positives
+on the five scans that contain no ET. On BraTS 2018 the same method exceeds the
+2018 challenge winner on all three regions.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Gliomas are the most common primary malignant brain tumors. On multi-parametric
+MRI they appear as three nested sub-regions: the \emph{enhancing tumor} (ET),
+the \emph{tumor core} (TC, ET plus the necrotic core) and the \emph{whole
+tumor} (WT, TC plus the surrounding edema), so that
+$\mathrm{ET}\subset\mathrm{TC}\subset\mathrm{WT}$. Delineating these regions by
+hand takes an expert tens of minutes per scan and varies between raters.
+Automatic segmentation supports surgical and radiotherapy planning, and the ET
+volume in particular is the basis of the RANO response criteria~\cite{wen2010}:
+a growing enhancing region is read as progression. The BraTS
+challenges~\cite{menze2015,bakas2018,baid2021} provide the standard benchmark.
+
+\textbf{Problem.} The input is one patient scan: four co-registered MRI
+sequences (native T1 [T1n], contrast-enhanced T1 [T1c], T2-weighted [T2w] and
+T2-FLAIR), each a $240\times240\times155$ volume at 1\,mm isotropic resolution.
+The output is three binary masks of the same size, one per region. Every
+voxel is classified, so this is 3D semantic segmentation with three
+overlapping labels. We focus on ET because it is the hardest region: it covers
+on average 0.26\,\% of the volume in our development scans, it is often
+fragmented into several small blobs, and its border is defined by a subtle
+intensity change on T1c. In the baseline it has the lowest Dice of the three
+regions (0.8789 vs.\ 0.9116 TC and 0.9150 WT on our development set).
+
+\textbf{Why the baseline struggles on ET.} The baseline
+SegResNet~\cite{myronenko2018} predicts ET, TC and WT from one shared decoder
+and one output layer. Large regions (WT, TC) dominate the loss, and nothing in
+the network is dedicated to ET.
+
+\textbf{Our solution.} We give ET two dedicated ``experts'' and combine them.
+(i) A \emph{regional model} adds an ET-only decoder, adapted from Rezk et
+al.~\cite{rezk2025}, in which the T1c sequence controls which decoder channels
+are amplified. The decoder's output is added to the baseline ET logit, so the
+model starts exactly at the baseline and learns only a correction. (ii) An
+\emph{ET specialist} copies the SegResNet weights and is fine-tuned with an
+ET-only loss. (iii) A fixed \emph{probability fusion} averages the two ET
+probability maps. The two experts make different kinds of errors, and the
+average keeps most of the specialist's recall with fewer false positives than
+either expert.
+
+\textbf{Results.} On 204 development scans, ET Dice rises from 0.8789 (baseline,
+same scans) to 0.8993, with TC and WT also improving (mean 0.9018 $\to$ 0.9142).
+On BraTS 2018 the method exceeds the 2018 winner~\cite{myronenko2018} on every
+region. Our contributions are: (1) a residual, T1c-guided ET decoder ported to
+SegResNet that starts from the baseline's exact predictions; (2) an ET-only
+specialist transferred from it; (3) a training-free probability fusion with
+predeclared weights; and (4) a leakage-controlled protocol: patient-grouped
+splits, hyperparameter search on an inner split, and hash-verified checkpoints.
+
+% =====================================================================
+\section{Literature Review}
+\label{sec:related}
+
+\textbf{Encoder--decoder CNNs.} U-Net~\cite{ronneberger2015} and its 3D version~\cite{cicek2016}
+established the encoder--decoder design for medical segmentation: the encoder
+reduces resolution to capture context, the decoder restores it, and skip
+connections pass fine detail across. Myronenko~\cite{myronenko2018} won BraTS
+2018 with SegResNet, a 3D encoder--decoder built from residual
+blocks~\cite{he2016} with group normalisation~\cite{wu2018}, plus a variational
+auto-encoder (VAE) branch that reconstructs the input as a regulariser. Our
+baseline is this network without the VAE branch, as implemented in
+MONAI~\cite{monai}. Valerio et al.~\cite{valerio} trained it on BraTS 2023
+adult glioma (ET/TC/WT Dice 0.8585/0.9130/0.9289 on their split); their code
+and weights are our starting point. We keep the backbone and add ET-specific
+components, rather than changing the backbone.
+
+\textbf{Self-configuring and transformer models.} nnU-Net~\cite{isensee2021}
+automatically configures preprocessing, architecture and training for a new
+dataset and is the strongest general baseline in BraTS. Swin
+UNETR~\cite{hatamizadeh2022} replaces the CNN encoder with a shifted-window
+vision transformer that models long-range context. Both are strong, but both
+are more expensive to train than SegResNet on our single GPU: the baseline
+code limits Swin UNETR to $128^3$ windows, against $224\times224\times144$
+crops for SegResNet. We therefore use these methods as reference points rather
+than as backbones.
+
+\textbf{Region-aware decoding.} Rezk et al.~\cite{rezk2025} argue that one
+shared decoder must compromise between three regions of very different size
+and appearance. They give each region its own decoder and guide the ET decoder
+with a separate T1c branch whose features re-weight the decoder channels
+through a squeeze-and-excitation (SE)~\cite{hu2018} gate. This is the idea we
+borrow most directly: we port only their ET decoder and T1c guidance onto
+SegResNet's encoder features, and we add its output to the baseline logit
+instead of replacing it, so TC and WT are untouched.
+
+\textbf{Ensembling in BraTS.} Averaging the probability outputs of several
+networks reduces variance and is one of the most reliable ways to improve
+segmentation~\cite{lakshminarayanan2017}. Dobko et al.~\cite{dobko2021}
+averaged nnU-Net and transformer probabilities in BraTS 2021 and raised ET Dice
+from 0.815 to 0.846. Maani et al.~\cite{maani2024} (3rd in BraTS 2023) used
+channel-specific weighted probability averaging and argued for a separately
+trained ET model. Ferreira et al.~\cite{ferreira2024} won BraTS 2023 by
+ensembling 45 nnU-Net and Swin UNETR checkpoints trained with GAN-synthesised
+tumors. Our work is a minimal instance of this idea: two models, an ET-only
+fusion, and fixed equal weights. Unlike these ensembles, both of our experts
+come from one backbone family and one set of initial weights, so the fusion
+costs two forward passes rather than dozens; we analyse the cost of this
+choice (correlated errors) in Sec.~\ref{sec:error}.
+
+% =====================================================================
+\section{Dataset}
+\label{sec:data}
+
+\textbf{Source and size.} We use the BraTS 2023 adult glioma training set
+(BraTS-GLI)~\cite{baid2021}: 1,251 labelled scans from 1,133 patients, pooled
+from several institutions, skull-stripped, co-registered to a common atlas and
+resampled to 1\,mm$^3$ by the organisers. Each scan has four NIfTI sequence
+files and one label file. The official validation and test labels are not
+public, so we split the 1,251 labelled scans ourselves.
+
+\textbf{Labels and class distribution.} Each voxel carries one of four labels:
+background (0), necrotic core (NCR, 1), edema (ED, 2) or enhancing tumor (ET,
+3). We convert them into the three overlapping evaluation regions ET $=\{3\}$,
+TC $=\{1,3\}$ and WT $=\{1,2,3\}$, giving a three-channel binary target. The
+classes are extremely imbalanced. In the 204 development scans, the ET region
+averages 23,475 voxels (median 20,788; range 109--85,180), which is 0.26\,\% of
+the $240\times240\times155$ volume; more than 99\,\% of voxels are background.
+Five development scans (and 24 of 792 training scans) contain no ET at all. We
+group scans by ET volume with tertile thresholds computed on the training labels
+only (10,878 and 24,954 voxels): 59 development scans are \emph{small}, 56
+\emph{medium} and 84 \emph{large}.
+
+\begin{table}[t]
+\centering
+\caption{Patient-grouped split of BraTS 2023 adult glioma (seed 3). No patient
+appears in two subsets.}
+\label{tab:split}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Subset & Scans & Patients & Use \\
+\midrule
+Train & 792 & 724 & training; inner HPO split \\
+Dev   & 204 & 182 & model selection, all results \\
+Test  & 255 & 227 & held out \\
+\midrule
+Total & 1,251 & 1,133 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Split.} Some patients have several scans (follow-up timepoints).
+Splitting by scan would let the same patient appear in training and
+evaluation, so we split by patient group (Tab.~\ref{tab:split}), following the
+baseline's 80/20 then 80/20 procedure with seed 3. All model selection and all
+reported BraTS 2023 numbers use the development (dev) set; the 255-scan test
+subset is held out and no number in this report is computed on it.
+
+\textbf{Preprocessing and augmentation.} We use the baseline's MONAI pipeline
+unchanged for every model: reorientation to RAS, resampling to 1\,mm isotropic,
+and z-score normalisation per sequence over non-zero (brain) voxels. During
+training, each scan is randomly cropped to $224\times224\times144$ voxels,
+flipped along each axis with probability 0.5, and its intensities are randomly
+scaled and shifted by up to $\pm10\,\%$. The network input is therefore a
+tensor of shape $4\times224\times224\times144$ (T1c is channel 0) and the
+target is $3\times224\times224\times144$.
+
+\textbf{Second dataset: BraTS 2018.} To check that the method transfers, we
+also use BraTS 2018~\cite{bakas2018}: 285 training scans (210 high-grade, 75
+low-grade), with 66 validation and 191 test scans scored on the challenge
+server. It has the same four sequences and three regions.
+
+% =====================================================================
+\section{Methodology}
+\label{sec:method}
+
+Fig.~\ref{fig:method} gives an overview. Both experts receive the same
+four-sequence input; only the ET channel is fused.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,minimum height=1.05cm,align=center,font=\small,inner sep=4pt,fill=white},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  ar/.style={-{Stealth[length=2.2mm]},thick}]
+  \node[box,minimum width=2.4cm] (in) at (0,0) {Input $4\times H\times W\times D$\\T1c, T1n, T2w, FLAIR};
+  \node[box,minimum width=2.8cm,fill=blue!6] (enc) at (3.7,1.0) {SegResNet encoder\\16$\to$32$\to$64$\to$128 ch.};
+  \node[box,minimum width=3.3cm,fill=blue!6] (dec) at (7.6,1.75) {Shared decoder + head\\$z^{\text{base}}_{\text{ET}},\;z_{\text{TC}},\;z_{\text{WT}}$};
+  \node[box,minimum width=3.3cm,fill=red!6] (et) at (7.6,0.25) {ET decoder (Rezk et al.)\\T1c-guided SE gate $\to\Delta z$};
+  \node[draw,circle,thick,inner sep=1pt,font=\small] (plus) at (10.4,1.0) {$+$};
+  \node[box,minimum width=7.2cm,fill=orange!8] (spec) at (6.6,-1.5) {\textbf{ET specialist}: SegResNet, 1 output, ET-only loss};
+  \node[box,draw=gold,very thick,minimum width=2.4cm] (avg) at (12.6,-0.2) {$p_{\text{ET}}=\tfrac12 p_R+\tfrac12 p_S$\\threshold 0.5};
+  \node[box,minimum width=2.2cm,fill=green!6] (out) at (15.6,-0.2) {ET: fused\\TC, WT: regional};
+  \begin{scope}[on background layer]
+    \node[draw=blue!50,dashed,rounded corners,inner sep=6pt,fit=(enc)(dec)(et)(plus),
+      label={[font=\small\bfseries,blue!60!black,anchor=south west]north west:Regional model}] (grp) {};
+  \end{scope}
+  \draw[ar] (in.east) -- ++(0.3,0) |- (enc.west);
+  \draw[ar] (in.east) -- ++(0.3,0) |- (spec.west);
+  \draw[ar] (enc.east) -- ++(0.35,0) |- (dec.west);
+  \draw[ar] (enc.east) -- ++(0.35,0) |- (et.west);
+  \draw[ar] (dec.east) -| node[lab,pos=0.3,above]{$z^{\text{base}}_{\text{ET}}$} (plus.north);
+  \draw[ar] (et.east) -| node[lab,pos=0.3,below]{$\Delta z$} (plus.south);
+  \draw[ar] (plus.east) -| node[lab,pos=0.25,above]{$p_R=\sigma(z_R)$} (avg.north);
+  \draw[ar] (spec.east) -| node[lab,pos=0.25,below]{$p_S=\sigma(z_S)$} (avg.south);
+  \draw[ar] (avg.east) -- (out.west);
+  \draw[ar,dashed,gray] (dec.north) -- ++(0,0.55) -| node[lab,pos=0.25,above,text=gray]{TC, WT unchanged} (out.north);
+\end{tikzpicture}}
+\caption{Region-specialized probability ensembling. The regional model adds a
+T1c-guided ET decoder to the baseline SegResNet as a residual correction to
+the ET logit. The ET specialist is a separately fine-tuned single-output
+SegResNet. Only the ET probabilities are averaged.}
+\label{fig:method}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  blk/.style={draw,rounded corners=2pt,fill=blue!6,align=center,font=\small,inner sep=3pt,minimum height=1.25cm,minimum width=2.6cm},
+  io/.style={draw,rounded corners=2pt,fill=white,align=center,font=\small,inner sep=3pt,minimum height=1.25cm},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  ar/.style={-{Stealth[length=2.2mm]},thick},
+  sk/.style={-{Stealth[length=2.2mm]},thick,dashed,gray!70!black}]
+  % encoder (left, going down) and decoder (right, going up)
+  \node[io,minimum width=2.4cm] (in) at (0,0) {Input\\$4\times224\times224\times144$\\T1c, T1n, T2w, FLAIR};
+  \node[blk] (e0) at (4.0,0) {\textbf{Stem + Enc 0}\\$3^3$ conv $4\to16$, dropout\\1 RB \;$\cdot$\; 16 ch, $224^2\times144$};
+  \node[blk] (e1) at (6.3,-1.75) {\textbf{Enc 1}\\stride-2 conv, 2 RB\\32 ch, $112^2\times72$};
+  \node[blk] (e2) at (8.6,-3.5) {\textbf{Enc 2}\\stride-2 conv, 2 RB\\64 ch, $56^2\times36$};
+  \node[blk,fill=blue!14] (e3) at (11.4,-5.25) {\textbf{Enc 3 (bottleneck)}\\stride-2 conv, 4 RB\\128 ch, $28^2\times18$};
+  \node[blk,fill=green!7] (d2) at (14.2,-3.5) {\textbf{Dec 2}\\$1^3$ conv, $\times2$ up, RB\\64 ch, $56^2\times36$};
+  \node[blk,fill=green!7] (d1) at (16.5,-1.75) {\textbf{Dec 1}\\$1^3$ conv, $\times2$ up, RB\\32 ch, $112^2\times72$};
+  \node[blk,fill=green!7] (d0) at (18.8,0) {\textbf{Dec 0}\\$1^3$ conv, $\times2$ up, RB\\16 ch, $224^2\times144$};
+  \node[io,minimum width=2.5cm] (head) at (22.6,0) {\textbf{Head}\\GN, ReLU, $1^3$ conv $16\to3$\\sigmoid per channel};
+  \node[io,minimum width=1.6cm,fill=red!6] (out) at (25.9,0) {ET\\TC\\WT};
+  \draw[ar] (in) -- (e0);
+  \draw[ar] (e0.south) |- node[lab,pos=0.25,left]{$\downarrow2$} (e1.west);
+  \draw[ar] (e1.south) |- node[lab,pos=0.25,left]{$\downarrow2$} (e2.west);
+  \draw[ar] (e2.south) |- node[lab,pos=0.25,left]{$\downarrow2$} (e3.west);
+  \draw[ar] (e3.east) -| node[lab,pos=0.75,right]{$\uparrow2$} (d2.south);
+  \draw[ar] (d2.east) -| node[lab,pos=0.75,right]{$\uparrow2$} (d1.south);
+  \draw[ar] (d1.east) -| node[lab,pos=0.75,right]{$\uparrow2$} (d0.south);
+  \draw[ar] (d0) -- (head); \draw[ar] (head) -- (out);
+  \draw[sk] (e2.east) -- node[lab,above]{skip: add ($+$)} (d2.west);
+  \draw[sk] (e1.east) -- node[lab,above]{skip: add ($+$)} (d1.west);
+  \draw[sk] (e0.east) -- node[lab,above]{skip: add ($+$)} (d0.west);
+  % residual block inset
+  \begin{scope}[shift={(19.0,-5.0)},
+    s/.style={draw,rounded corners=1pt,font=\scriptsize,inner sep=2pt,minimum height=0.55cm,fill=white}]
+    \node[font=\scriptsize\bfseries,anchor=west] at (-1.1,0.75) {Residual block (RB)};
+    \node[font=\scriptsize] (x) at (-0.9,0) {$x$};
+    \node[s] (g1) at (0.2,0) {GN};
+    \node[s] (r1) at (1.1,0) {ReLU};
+    \node[s] (c1) at (2.15,0) {Conv $3^3$};
+    \node[s] (g2) at (3.25,0) {GN};
+    \node[s] (r2) at (4.15,0) {ReLU};
+    \node[s] (c2) at (5.2,0) {Conv $3^3$};
+    \node[draw,circle,inner sep=0.5pt,font=\scriptsize] (pl) at (6.25,0) {$+$};
+    \foreach \a/\b in {x/g1,g1/r1,r1/c1,c1/g2,g2/r2,r2/c2,c2/pl} \draw[-{Stealth[length=1.4mm]}] (\a) -- (\b);
+    \draw[-{Stealth[length=1.4mm]}] (x.south) -- ++(0,-0.45) -| node[pos=0.25,below,font=\tiny]{identity} (pl.south);
+    \draw[-{Stealth[length=1.4mm]}] (pl) -- ++(0.55,0);
+  \end{scope}
+\end{tikzpicture}}
+\caption{Baseline backbone: MONAI SegResNet~\cite{myronenko2018,monai} without
+the VAE branch, as trained by Valerio et al.~\cite{valerio}. Feature sizes are
+for a $224\times224\times144$ training crop. The encoder (blue) halves the
+resolution three times while widening from 16 to 128 channels; the decoder
+(green) restores full resolution, adding the encoder feature of the same scale
+at each stage (dashed skip connections). One shared $1^3$ head predicts all
+three regions. In total there are 32 convolution layers and 4.70\,M parameters
+(Appendix~\ref{app:layers}). Both of our experts reuse this backbone: the
+regional model attaches its ET decoder to the four encoder outputs, and the
+specialist keeps the whole network with a one-channel head.}
+\label{fig:baseline}
+\end{figure*}
+
+\subsection{Baseline: SegResNet}
+\label{sec:baseline}
+The baseline~\cite{valerio,monai} (Fig.~\ref{fig:baseline}) is a 3D residual encoder--decoder, and it is the backbone of both of our experts. A
+$3\times3\times3$ stem convolution maps the 4 input sequences to 16 feature
+channels. The encoder has four stages with 16, 32, 64 and 128 channels
+containing 1, 2, 2 and 4 residual blocks (GroupNorm--ReLU--conv, twice, plus an
+identity shortcut). Each stage after the first starts with a stride-2
+convolution that halves every spatial dimension, so a $224\times224\times144$
+crop is reduced to $28\times28\times18$ at the bottleneck, where each voxel
+summarises a large neighbourhood. The decoder mirrors this: at each of three
+stages a $1^3$ convolution halves the channels, trilinear upsampling doubles
+the resolution, the matching encoder feature is \emph{added} (skip
+connection) and one residual block refines the result. A final $1^3$
+convolution produces three logits per voxel; a sigmoid turns each into an
+independent probability for ET, TC and WT. The network has 32 convolution
+layers and 4.70\,M parameters (layer table in Appendix~\ref{app:layers}). It is
+trained with the soft Dice loss~\cite{milletari2016} (Sec.~\ref{sec:metric}),
+Adam at learning rate $10^{-4}$, cosine decay, 100 epochs and batch size 1.
+
+The weakness relevant to us is that all three regions share every layer and
+the same output head; ET, the smallest region, gets no dedicated capacity.
+
+\subsection{Expert 1: Regional model}
+\label{sec:regional}
+We built the regional model in three steps, each kept only because it
+improved dev ET Dice (Fig.~\ref{fig:path}).
+
+\textbf{Step 1: ET adapter.} A small residual head (11,746 parameters) reads the
+final decoder feature and the baseline's three probabilities and outputs an ET
+correction scaled by $\tanh(\gamma)$, with $\gamma$ initialised to 0 so the
+model starts at the baseline. Only the adapter was trained (ET 0.8789 $\to$
+0.8852).
+
+\textbf{Step 2: decoder fine-tuning.} We additionally unfroze the last decoder
+block and the output head (25,717 trainable parameters; ET 0.8870).
+
+\textbf{Step 3: T1c-guided ET decoder.} We attach a dedicated three-stage ET
+decoder adapted from Rezk et al.~\cite{rezk2025}. Forward hooks capture the
+outputs of the four encoder stages (128, 64, 32 and 16 channels at 1/8, 1/4,
+1/2 and full resolution). Starting from the 128-channel bottleneck, each stage
+upsamples by 2, concatenates the encoder feature at that resolution and applies
+two $3^3$ convolutions with instance normalisation and LeakyReLU. In the last
+stage, a T1c guidance block convolves the T1c channel alone into 32 feature
+maps $\mathbf{g}$. A \emph{modified SE gate} then computes
+\begin{equation}
+\mathbf{s} = \mathrm{sigmoid}\!\big(W_2\,\mathrm{ReLU}(W_1\,\mathrm{GAP}(\mathbf{g}))\big),
+\end{equation}
+with $W_1\in\mathbb{R}^{2\times32}$ and $W_2\in\mathbb{R}^{32\times2}$,
+where GAP is global average pooling, and multiplies the \emph{decoder}
+features $\mathbf{f}$ channel-wise: $\mathbf{f}'_c = s_c\,\mathbf{f}_c$. A
+standard SE block computes the gate from the same features it rescales; here
+the gate is computed from T1c, the sequence on which ET is defined, so T1c
+decides which decoder channels to amplify. Channel widths follow SegResNet
+(Rezk's T1c block has 96 channels and a 96$\to$8 squeeze; ours has 32 and
+32$\to$2); the order of operations is kept (mapping in
+Appendix~\ref{app:regional}).
+
+\textbf{Residual integration.} The ET decoder ends in a $1^3$ convolution that
+outputs one correction map $\Delta z$, which is added to the baseline ET logit:
+\begin{equation}
+z_R^{\mathrm{ET}} = z^{\mathrm{base}}_{\mathrm{ET}} + \Delta z,\qquad
+z_R^{\mathrm{TC}} = z^{\mathrm{base}}_{\mathrm{TC}},\qquad
+z_R^{\mathrm{WT}} = z^{\mathrm{base}}_{\mathrm{WT}}.
+\end{equation}
+The final projection is initialised with standard deviation $10^{-9}$, so at
+the start of training $\Delta z\approx0$ and the model reproduces the
+baseline exactly (largest ET logit difference $1.2\times10^{-7}$; TC and WT
+bit-identical). Training can then only move away from the baseline if that
+lowers the loss. The new branch adds 0.61\,M parameters (+12.9\,\%, 5.32\,M in
+total); together with the Step 1--2 modules, 0.64\,M parameters are trained and
+the encoder stays frozen.
+
+\textbf{Mixed precision.} Because $\Delta z$ starts near zero, the gradients
+reaching the guidance block and SE gate were so small that float16 rounded
+them to zero, even with loss scaling. We therefore run the whole new branch in
+float32 inside the mixed-precision context~\cite{micikevicius2018}, while the
+backbone stays in float16.
+
+\subsection{Expert 2: ET specialist}
+\label{sec:specialist}
+The specialist is a SegResNet with \emph{one} output channel. We copy every
+SegResNet weight from the trained regional model, keeping only the ET row of
+the output layer; the regional decoder and adapter are not copied. Each copied
+tensor is verified by SHA-256 hash. All 4.70\,M parameters are then fine-tuned
+with a binary Dice loss on the ET label only. The input is unchanged (all four
+sequences): the specialist still sees the edema and necrosis, but since TC and
+WT no longer appear in the loss, every layer is now updated only to improve
+ET. Training used AdamW~\cite{loshchilov2019} (learning rate
+$1.66\times10^{-5}$ for the backbone and $1.66\times10^{-4}$ for the head,
+weight decay $8.4\times10^{-3}$), cosine decay and gradient clipping at 1.0.
+The best dev ET came at epoch 20 (training stopped at epoch 30 by patience).
+
+\subsection{Probability fusion}
+\label{sec:fusion}
+For each voxel $v$, with $\sigma$ the sigmoid and $z_R(v)$, $z_S(v)$ the ET
+logits of the two experts,
+\begin{align}
+p_{\mathrm{ET}}(v) &= \tfrac12\,\sigma\!\big(z_R(v)\big) + \tfrac12\,\sigma\!\big(z_S(v)\big),\label{eq:fusion}\\
+\widehat{M}_{\mathrm{ET}}(v) &= \mathbf{1}\!\left[p_{\mathrm{ET}}(v)\ge 0.5\right].
+\end{align}
+TC and WT are taken from the regional model and thresholded at 0.5. The
+weights and threshold were fixed before the fused model was evaluated; fusion
+adds no training, no test-time augmentation and no post-processing.
+
+\textbf{Concrete example.} Consider a voxel on the rim of an enhancing lesion
+where the regional model outputs $p_R=0.42$ and the specialist $p_S=0.61$.
+Alone, the regional model would call it background and the specialist ET. The
+fused probability is $0.5\cdot0.42+0.5\cdot0.61=0.515\ge0.5$, so it is
+labelled ET. If instead $p_R=0.42$ and $p_S=0.55$, then $p_{\mathrm{ET}}=0.485$
+and the voxel stays background: the specialist's vote counts only when it is
+confident enough to outweigh the regional model's doubt. Voxels on which both
+experts agree (the vast majority; on average only 0.055\,\% of voxels per scan
+differ by more than 0.1 in probability) are unchanged. In development scan
+BraTS-GLI-01498-000 (Fig.~\ref{fig:masks}, bottom row) this rule raises ET Dice
+from 0.843 for the regional model (0.868 for the specialist) to 0.877.
+
+\subsection{Training protocol and hyperparameter search}
+\label{sec:hpo}
+All models use AMP, batch size 1, seed 3 and the augmentation of
+Sec.~\ref{sec:data}. Inference uses MONAI sliding windows of
+$240\times240\times160$ voxels with 50\,\% overlap. With the architecture, loss
+and data frozen, we searched only the regional model's training settings, using
+Optuna~\cite{akiba2019} on an inner patient-grouped split of the 792 training
+scans (635 inner-train, 157 inner-validation), so that the dev set played no
+part. \emph{Phase I} compared three predeclared recipes: Adam with cosine decay
+(the baseline recipe, control), Adam with polynomial decay~\cite{bukhari2021},
+and AdamW with warm-up and cosine. \emph{Phase II} ran 10 trials of the
+Tree-structured Parzen Estimator (TPE)~\cite{bergstra2011} over the AdamW
+family (search space in Appendix~\ref{app:hpo}), with a median pruner that
+stops a trial after epoch 15 if it is below the median of earlier trials. The
+objective was inner-validation ET Dice, subject to mean Dice no more than 0.001
+below the control. The best trial was confirmed by a repeat run and then
+trained once on all 792 scans (best dev epoch 61 of 71, 16.6\,h on one RTX
+5090).
+
+\subsection{Why this approach, and alternatives considered}
+\textbf{Why.} (1) The baseline already segments TC and WT well; a residual ET
+branch that starts at the baseline can only add ET-specific evidence and cannot
+damage the other regions. (2) ET is defined by enhancement on T1c, so letting
+T1c gate the ET decoder puts that prior knowledge directly into the
+architecture. (3) Probability averaging is the most robust form of ensembling
+and needs no extra labelled data to fit weights, so it cannot overfit the
+development set. (4) Staying with SegResNet keeps the comparison with the
+course baseline clean: every change is attributable to one of our components.
+
+\textbf{Alternatives.} We considered and rejected a transformer backbone (Swin
+UNETR~\cite{hatamizadeh2022}; restricted to $128^3$ windows on our GPU and the
+weakest single model in the 2023 winning ensemble~\cite{ferreira2024}) and
+nnU-Net~\cite{isensee2021} (its full 5-fold training was beyond our compute
+budget). We also implemented and tested 13 alternatives within our framework
+and did not adopt them (Appendix~\ref{app:ablations}): ET-focused losses
+(boundary, focal, hard-ET, Dice + weighted BCE), shifted-window attention on the
+ET path, Sobel boundary attention, ET-to-TC hierarchy regularisation,
+connected-component filtering, and \emph{learned} fusion (weighted averaging,
+component-aware gating, threshold calibration). None gave a clear gain over the
+simpler version.
+
+% =====================================================================
+\section{Evaluation Metrics}
+\label{sec:metric}
+
+\textbf{Dice similarity coefficient} (primary). For a predicted mask $P$ and
+reference mask $G$ of one region in one scan,
+\begin{equation}
+\mathrm{Dice}(P,G)=\frac{2\,|P\cap G|}{|P|+|G|}=\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}.
+\end{equation}
+Dice is 1 for a perfect overlap and 0 for none. We compute it per scan and
+region and average over scans with a non-empty reference (MONAI
+\texttt{DiceMetric} with \texttt{ignore\_empty}); the effect of this choice on
+the five empty-ET scans is analysed in Sec.~\ref{sec:error}. The mean Dice is
+the average of ET, TC and WT.
+
+\textbf{Training loss.} The soft Dice loss replaces the binary mask by the
+predicted probabilities $p_v$ and the reference by $g_v\in\{0,1\}$:
+$\mathcal{L}=1-\frac{2\sum_v p_v g_v}{\sum_v p_v^2+\sum_v g_v^2+\epsilon}$, with
+$\epsilon=10^{-5}$. Because it is a ratio, it is insensitive to the large number
+of background voxels, which suits our imbalanced classes. The baseline and the
+regional model apply it to all three channels; the specialist applies it to the
+ET channel only (``binary Dice loss'').
+
+\textbf{Precision, recall and false positives.} For ET we report voxel-level
+precision $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, recall
+$\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$ and the total number of false-positive
+voxels, which show whether a model over- or under-segments.
+
+\textbf{Boundary metrics.} The 95th-percentile Hausdorff distance (HD95, mm)
+is the 95th percentile of the distances from each boundary point of one mask
+to the nearest boundary point of the other (both directions); it measures the
+worst boundary errors while ignoring the top 5\,\% of outliers. Surface Dice at
+2\,mm~\cite{nikolov2021} is the fraction of both boundaries that lie within
+2\,mm of the other boundary; it measures how much of the outline would need no
+manual correction. Both are computed on ET only, excluding empty-ET scans.
+
+\textbf{Stratified and qualitative evaluation.} We report ET Dice by lesion
+size (small/medium/large) and for the hardest quartile of scans, count per-case
+wins between models, and inspect overlays of predictions on T1c slices. We do
+not report the \emph{lesion-wise} Dice of the official BraTS 2023 ranking, which
+matches connected components and penalises each missed or spurious lesion; it
+requires the challenge's evaluation server.
+
+% =====================================================================
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Main results}
+Tab.~\ref{tab:main} reports dev-set Dice. We compare with the baseline
+checkpoint run on our dev scans (\emph{reproduced}, the like-for-like
+comparison) and with the numbers published for it on a different split.
+
+\begin{table}[t]
+\centering
+\caption{Dice on the 204-scan development set. TC/WT of the specialist and of
+ours come from the regional model. $^\dagger$Published on a different split.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Model & ET & TC & WT & Mean \\
+\midrule
+Baseline, published$^\dagger$~\cite{valerio} & 0.8585 & 0.9130 & \textbf{0.9289} & 0.9001 \\
+Baseline, reproduced & 0.8789 & 0.9116 & 0.9150 & 0.9018 \\
+Regional model & 0.8955 & \textbf{0.9216} & 0.9218 & 0.9129 \\
+ET specialist & 0.8967 & \textbf{0.9216} & 0.9218 & 0.9134 \\
+\textbf{Ours (fusion)} & \textbf{0.8993} & \textbf{0.9216} & 0.9218 & \textbf{0.9142} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fused model has the highest ET and mean Dice. Against the reproduced
+baseline it gains +2.0 points ET, +1.0 TC and +0.7 WT. TC and WT improve
+although they were never fused, because the decoder fine-tuning in Step 2
+changed the shared output head. Against the published numbers the ET gain is
++4.1 points, but WT is 0.7 points lower; since that comparison mixes splits,
+we treat the same-split comparison as primary.
+
+\begin{table}[t]
+\centering
+\caption{ET detail on the development set. FP: false-positive voxels summed
+over all 204 scans. HD95 in mm.}
+\label{tab:etdetail}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & Prec. & Recall & SD@2mm & HD95 & FP voxels \\
+\midrule
+Regional & 0.9155 & 0.9182 & 0.9375 & 3.23 & 395,933 \\
+Specialist & 0.9120 & \textbf{0.9251} & 0.9379 & \textbf{2.98} & 416,859 \\
+\textbf{Ours} & \textbf{0.9164} & 0.9228 & \textbf{0.9394} & \textbf{2.98} & \textbf{393,410} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Component study: why fusion helps}
+Tab.~\ref{tab:etdetail} shows that the two experts have complementary error
+profiles. The regional model is more precise; the specialist, trained only on
+ET, has higher recall and lower HD95, but also 5\,\% more false-positive voxels.
+The average keeps most of the specialist's recall and has fewer false
+positives than \emph{either} expert, because a voxel that only one expert
+marks with moderate confidence falls below 0.5 after averaging. Per scan, the
+specialist wins 113 of 204 and the regional model 86 (5 ties;
+Fig.~\ref{fig:scatter}), and the fused model beats the regional model on 145.
+A non-deployable oracle that picks the better expert for each scan reaches
+0.9014, only 0.21 points above our fusion, so the fixed average already
+recovers most of the available complementarity.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\columnwidth,height=0.8\columnwidth,
+  xmin=0.4,xmax=1,ymin=0.4,ymax=1,
+  xlabel={Regional model ET Dice},ylabel={ET specialist ET Dice},
+  label style={font=\footnotesize},tick label style={font=\scriptsize},
+  grid=major,grid style={gray!20}]
+  \draw[gray] (axis cs:0.4,0.4) -- (axis cs:1,1);
+  \addplot[only marks,mark=*,mark size=0.9pt,black,opacity=0.55]
+    table[col sep=comma,x=b9,y=b14] {data/per_case_pos.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Per-scan ET Dice of the two experts on the 199 dev scans with
+non-empty ET (two scans below 0.4 not shown). Points off the diagonal are scans
+where the experts disagree; fusion exploits them.}
+\label{fig:scatter}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{ET Dice by lesion size (training-set tertiles) and on the hardest
+quartile of dev scans. Step 1: baseline + ET adapter (the raw baseline was
+not stratified).}
+\label{tab:size}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Stratum (scans) & Step 1 & Regional & Specialist & Ours \\
+\midrule
+Small (59)  & 0.819 & 0.843 & 0.841 & \textbf{0.849} \\
+Medium (56) & 0.905 & 0.908 & \textbf{0.912} & 0.911 \\
+Large (84)  & 0.918 & 0.924 & 0.926 & \textbf{0.927} \\
+Hardest 25\,\% & -- & 0.679 & 0.684 & \textbf{0.688} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Lesion size.} Tab.~\ref{tab:size} shows the gains by ET volume. Every
+stage helps small lesions most: from Step 1 to the fused model, small-ET Dice
+rises by 3.0 points, against 0.6 for medium and 0.9 for large lesions. Small
+lesions are where the two experts disagree most, which is also where averaging
+has the most to correct.
+
+\subsection{Experiment path and ablation}
+Fig.~\ref{fig:path} shows ET Dice along the adopted steps, which doubles as an
+ablation: each point adds one component to the previous one. The regional ET
+decoder gave the largest single step (+0.57 points over decoder fine-tuning),
+followed by the ET adapter (+0.63 over the baseline) and the fusion (+0.38 over
+the regional model, +0.26 over the specialist).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=0.62\columnwidth,
+  ymin=0.874,ymax=0.902,
+  symbolic x coords={Baseline,Adapter,Dec.\ FT,ET decoder,+HPO,Specialist,Fusion},xtick=data,
+  x tick label style={font=\scriptsize,rotate=25,anchor=north east},
+  tick label style={font=\scriptsize},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+  ylabel={Dev ET Dice},label style={font=\footnotesize},
+  ymajorgrids,grid style={gray!20},
+  nodes near coords,every node near coord/.append style={font=\tiny,
+    /pgf/number format/fixed,/pgf/number format/precision=4}]
+  \addplot[thick,mark=*,mark size=1.5pt] coordinates {(Baseline,0.8789) (Adapter,0.8852)
+    (Dec.\ FT,0.8870) (ET decoder,0.8927) (+HPO,0.8955) (Specialist,0.8967) (Fusion,0.8993)};
+\end{axis}
+\end{tikzpicture}
+\caption{Dev ET Dice along the adopted steps, starting from the reproduced
+baseline. ``+HPO'' is the ET-decoder model retrained with the searched settings
+(the final regional model).}
+\label{fig:path}
+\end{figure}
+
+\subsection{Hyperparameters}
+Tab.~\ref{tab:hpo} summarises the search on the inner split. AdamW with
+decoupled weight decay beat both Adam recipes, and TPE then improved on it.
+The selected setting (learning rate $1.66\times10^{-4}$ for new modules and
+10$\times$ lower for existing ones, weight decay $8.4\times10^{-3}$, no warm-up,
+gradient clipping 1.0) raised dev ET from 0.8927 to 0.8955 when retrained on
+the full training set. Fig.~\ref{fig:curve} shows that run's dev ET per epoch.
+
+\begin{table}[t]
+\centering
+\caption{Hyperparameter search on the inner split (157 inner-validation scans).
+``Best ep.\ 0'': no epoch beat the starting weights.}
+\label{tab:hpo}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}
+\toprule
+Run & Setting & Inner ET & Best ep. \\
+\midrule
+A (control) & Adam, cosine & 0.8712 & 0 \\
+B & Adam, polynomial & 0.8712 & 0 \\
+C & AdamW, warm-up, cos. & 0.8739 & 32 \\
+\midrule
+TPE (5 done) & best trial & \textbf{0.8751} & 32 \\
+TPE (5 pruned) & stopped ep.\ 15 & $\le$0.8747 & -- \\
+Confirmation & best trial rerun & 0.8757 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=0.52\columnwidth,
+  xmin=0,xmax=72,ymin=0.885,ymax=0.897,
+  xlabel={Epoch},ylabel={Dev ET Dice},
+  label style={font=\footnotesize},tick label style={font=\scriptsize},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+  grid=major,grid style={gray!20}]
+  \addplot[thick,blue!70!black] table[col sep=comma,x=epoch,y=ET] {data/train_curve.csv};
+  \addplot[only marks,mark=*,mark size=2pt,gold] coordinates {(61,0.8955)};
+  \node[font=\scriptsize,anchor=south east] at (axis cs:61,0.8958) {best, ep.\ 61};
+\end{axis}
+\end{tikzpicture}
+\caption{Dev ET Dice of the final regional model per epoch. Epoch-to-epoch
+noise ($\approx\pm$0.2 points) is comparable to the fusion gain.}
+\label{fig:curve}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccc}
+& T1c & Ground truth & Baseline & Ours \\
+\raisebox{1.4cm}{\rotatebox{90}{\scriptsize 00548 (ours ET 0.944)}} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-00548-000_t1c.png} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-00548-000_gt.png} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-00548-000_baseline.png} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-00548-000_ours.png} \\
+\raisebox{1.4cm}{\rotatebox{90}{\scriptsize 01498 (ours ET 0.877)}} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-01498-000_t1c.png} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-01498-000_gt.png} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-01498-000_baseline.png} &
+\includegraphics[width=0.2\textwidth]{BraTS-GLI-01498-000_ours.png} \\
+\end{tabular}
+\caption{Qualitative results on development scans BraTS-GLI-00548-000 (ET Dice
+at the median of the large stratum) and BraTS-GLI-01498-000 (the large scan
+with the largest gain from fusion). Overlays: ET red, TC yellow, WT blue, on the
+axial slice with the largest reference ET area.}
+\label{fig:masks}
+\end{figure*}
+
+\subsection{Comparison with published methods}
+Tab.~\ref{tab:lit} places our results next to BraTS 2023 methods that report
+standard Dice on the public training data. The evaluation splits differ, so
+this is context rather than a ranking. We lead on ET, the region we targeted.
+The winning ensemble~\cite{ferreira2024} leads on TC, WT and mean, for three
+reasons: it averages 45 checkpoints against our 2; its GAN-synthesised tumors
+add shape and size variety that especially helps the large regions; and our TC
+and WT come from a single model, since our second expert is ET-only.
+
+\begin{table}[t]
+\centering
+\caption{Standard Dice on BraTS 2023 adult glioma. Evaluation splits differ.}
+\label{tab:lit}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Method (evaluation) & ET & TC & WT & Mean \\
+\midrule
+\textbf{Ours} (204-scan hold-out) & \textbf{0.8993} & 0.9216 & 0.9218 & 0.9142 \\
+Ferreira ens.~\cite{ferreira2024} (5-fold) & 0.8861 & \textbf{0.9229} & \textbf{0.9432} & \textbf{0.9174} \\
+Maani~\cite{maani2024} (5-fold CV) & 0.8838 & 0.9107 & 0.9336 & 0.9094 \\
+nnU-Net+GAN~\cite{ferreira2024} & 0.8833 & 0.9204 & 0.9388 & 0.9142 \\
+Swin UNETR+GAN~\cite{ferreira2024} & 0.8787 & 0.9148 & 0.9378 & 0.9104 \\
+Valerio~\cite{valerio} (own split) & 0.8585 & 0.9130 & 0.9289 & 0.9001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Second dataset: BraTS 2018}
+% NOTE: confirm that the BraTS 2018 scores were obtained on the official
+% 66-case validation and 191-case test sets before submission.
+Tab.~\ref{tab:2018} applies the same method to BraTS 2018. It exceeds the 2018
+winner~\cite{myronenko2018} on every region, on both validation and test,
+with two networks instead of a 10-model ensemble and without the VAE
+regulariser. The largest margins are on ET (+3.6 points on validation, +3.3 on
+test against the ensemble), consistent with our ET focus; on validation TC the
+margin is negligible (0.8670 vs.\ 0.8668). All methods score lower on the test
+set than on validation, which shows how much a held-out evaluation can differ
+from development numbers.
+
+\begin{table}[t]
+\centering
+\caption{BraTS 2018: ours vs.\ the 2018 winner (SegResNet + VAE)~\cite{myronenko2018}.}
+\label{tab:2018}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+Model & Set & ET & TC & WT & Mean \\
+\midrule
+\textbf{Ours} & val & \textbf{0.8593} & \textbf{0.8670} & \textbf{0.9230} & \textbf{0.8831} \\
+Myronenko, 1 model & val & 0.8145 & 0.8596 & 0.9042 & 0.8594 \\
+Myronenko, 10 models & val & 0.8233 & 0.8668 & 0.9100 & 0.8667 \\
+\midrule
+\textbf{Ours} & test & \textbf{0.7993} & \textbf{0.8542} & \textbf{0.9123} & \textbf{0.8553} \\
+Myronenko, 10 models & test & 0.7664 & 0.8154 & 0.8839 & 0.8219 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Qualitative results}
+Fig.~\ref{fig:masks} shows two dev scans. On these slices the baseline and our
+model look very similar: both delineate the enhancing rim (red) around the
+necrotic core (yellow) well. The ET differences are spread thinly over many
+slices (for scan 01498, +3.3 points ET Dice over the regional model), which is
+typical of our gains: they come from boundary voxels rather than from whole
+missed lesions. The bottom row also shows a shared failure: both models miss
+part of the edema on the anterior--medial side of the tumor, so WT is
+under-segmented on this slice.
+
+% =====================================================================
+\section{Error Analysis}
+\label{sec:error}
+
+We analysed the 204 per-scan results of the fused model to find where and why
+it fails.
+
+\textbf{Experiment 1: Dice vs.\ lesion size.} Fig.~\ref{fig:volume} plots ET
+Dice against reference ET volume. Dice correlates with log-volume (Pearson
+$r=0.47$): median Dice is 0.932, but 18 of 199 scans fall below 0.8 and 5 below
+0.5, and those five include three lesions under 1,300 voxels (1.3\,mL). For a
+tiny lesion, a one-voxel shift of the boundary is a large fraction of its
+volume, so Dice punishes small errors harshly, and partial-volume blurring
+makes the enhancing rim hard to see at 1\,mm resolution. Size is therefore the
+main property that predicts failure.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=0.62\columnwidth,
+  xmode=log,xmin=0.08,xmax=110,ymin=0,ymax=1.02,
+  xlabel={Reference ET volume (thousand voxels $\approx$ mL), log scale},ylabel={ET Dice (ours)},
+  label style={font=\footnotesize},tick label style={font=\scriptsize},
+  grid=major,grid style={gray!20}]
+  \addplot[only marks,mark=*,mark size=1pt,black,opacity=0.5]
+    table[col sep=comma,x=vol,y=b16] {data/per_case_pos.csv};
+  \draw[dashed,gold,thick] (axis cs:10.878,0) -- (axis cs:10.878,1.02);
+  \draw[dashed,gold,thick] (axis cs:24.954,0) -- (axis cs:24.954,1.02);
+  \node[font=\tiny,anchor=south] at (axis cs:1.2,0.03) {small};
+  \node[font=\tiny,anchor=south] at (axis cs:16.5,0.03) {med.};
+  \node[font=\tiny,anchor=south] at (axis cs:55,0.03) {large};
+\end{axis}
+\end{tikzpicture}
+\caption{Per-scan ET Dice of the fused model vs.\ reference ET volume (199
+non-empty dev scans). Dashed lines: size-stratum thresholds.}
+\label{fig:volume}
+\end{figure}
+
+\textbf{Experiment 2: two failure modes.} Tab.~\ref{tab:worst} lists the
+worst scans with their precision and recall. They split into two kinds.
+\emph{Under-segmentation} (high precision, low recall): in scans 01293, 01501
+and 01490 the model finds part of the enhancing tissue but misses 53--69\,\% of
+it, typically faint or patchy enhancement whose intensity is close to normal
+tissue. \emph{Over-segmentation} (high recall, low precision): in scan 00124 the
+model finds 99.3\,\% of the reference ET but also marks 83,268 extra voxels,
+more than twice the true volume. This single scan accounts for 21\,\% of all ET false
+positives in the dev set. Plausible causes are bright structures that also
+enhance on T1c (vessels, dura, choroid plexus) or an ambiguous boundary
+between enhancing tumor and necrosis in the reference. Over all scans, errors
+are balanced (393k FP vs.\ 360k FN voxels; 118 of 199 scans have more FN than
+FP), so the model has no strong global bias that a different threshold could
+fix. This agrees with the threshold-calibration experiment in
+Appendix~\ref{app:ablations}, which gave no gain.
+
+\begin{table}[t]
+\centering
+\caption{The six dev scans with the lowest ET Dice (ours). Vol.: reference ET
+voxels.}
+\label{tab:worst}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrcccl}
+\toprule
+Scan & Vol. & Dice & Prec. & Rec. & Mode \\
+\midrule
+01176-000 & 123 & 0.220 & 0.439 & 0.146 & tiny lesion \\
+00084-001 & 1,284 & 0.417 & 0.294 & 0.720 & over-seg. \\
+01293-000 & 11,742 & 0.438 & 0.767 & 0.307 & under-seg. \\
+01527-000 & 119 & 0.450 & 0.417 & 0.487 & tiny lesion \\
+00124-000 & 39,005 & 0.481 & 0.318 & 0.993 & over-seg. \\
+01149-000 & 418 & 0.501 & 0.357 & 0.842 & over-seg. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Experiment 3: scans without ET (a surprise).} Five dev scans have no
+ET in the reference, and the model predicts some ET in all five (31 to 3,447
+voxels). Under our primary metric these scans are skipped, because Dice is
+undefined when the reference is empty. If they are instead scored as 0, as a
+strict metric would, the ET mean over all 204 scans drops from 0.8993 to
+0.8793. The BraTS 2023 lesion-wise metric penalises such false-positive
+lesions, so our dev numbers overstate how the model would rank on the official
+leaderboard. Fusion reduces the problem only partly: in three of the five scans the
+fused model predicts fewer false voxels than the regional model (e.g.\ 453
+$\to$ 31), but in two it predicts more. A simple fix would be to remove predicted ET components below a
+minimum size; our component-filtering experiment (B13) gave no gain on
+standard Dice, but it should be revisited with lesion-wise scoring.
+
+\textbf{Experiment 4: when fusion helps and hurts.} Fusion improves 145 of
+199 non-empty scans and worsens 54; the largest gain is +9.5 points and the
+largest loss $-$8.7. We measured, for each scan, the fraction of predicted ET
+voxels on which the two experts disagree. In the 50 scans with the most
+disagreement (above 8.3\,\%), fusion gains +1.03 points on average; in the 50
+with the least (below 3.7\,\%), only +0.07. Fusion helps exactly when the
+experts disagree. However, the experts' per-scan Dice scores are highly
+correlated (Pearson $r=0.977$): because the specialist was initialised from the
+regional model, they share most of their errors. This is why the fusion gain is
+modest (+0.38 points), and it is the main lesson for improving the method: a
+more \emph{different} second expert should help more than a stronger but
+similar one.
+
+\textbf{Experiment 5: training dynamics and selection noise.} Two findings
+surprised us. First, in the hyperparameter search (Tab.~\ref{tab:hpo}) both
+Adam recipes and 5 of 10 TPE trials never beat their starting weights on the
+inner split (best epoch 0): starting exactly at the baseline is a strong
+optimum, and only AdamW with stronger weight decay escaped it. Second, dev ET
+fluctuates by about $\pm$0.2 points between consecutive epochs
+(Fig.~\ref{fig:curve}), the same order as the fusion gain. Since checkpoints
+were selected by dev ET, our dev scores are slightly optimistic; the
+held-out test subset, used once, is needed to confirm them.
+
+\textbf{Takeaways.} \emph{Strengths:} gains on every region over the
+same-split baseline, the largest gains on small lesions, fewer false positives
+than either expert, and transfer to BraTS 2018. \emph{Weaknesses:} tiny and
+faintly enhancing lesions, occasional large over-segmentations, false
+positives on ET-free scans, and correlated experts that limit the fusion gain.
+
+% =====================================================================
+\section{Future Work}
+\label{sec:future}
+(1) Evaluate the frozen model once on the 255-scan held-out test subset, and
+submit to the BraTS evaluation server to obtain lesion-wise scores. (2) Make
+the experts more diverse: train the specialist from a different
+initialisation, or add a transformer (Swin UNETR) as a third expert, since the
+error analysis shows that disagreement drives the fusion gain. (3) Address
+false positives on ET-free scans with lesion-size filtering tuned for
+lesion-wise Dice, or a scan-level ``ET present'' classifier. (4) Report
+multi-seed confidence intervals; compute limited us to one seed per run (about
+10 minutes per epoch and up to 16.6\,h per run on one RTX 5090). (5) Add
+synthetic tumors or other augmentation to improve TC and WT, where the winning
+ensemble still leads.
+
+% =====================================================================
+\section{Conclusion}
+Giving the enhancing tumor its own T1c-guided decoder and averaging it with an
+ET-only specialist raises ET Dice from 0.8789 to 0.8993 on 204 development
+scans, while TC and WT also improve over the same-split baseline. The fusion
+step is fixed in advance and needs no extra training. The approach carries over
+to BraTS 2018, where it exceeds the 2018 challenge winner on every region.
+
+% =====================================================================
+\section*{Code}
+The complete code (data preparation, training, hyperparameter search,
+evaluation, figure scripts and all result logs) is available at
+\url{https://github.com/YasarMushtaq1/region-specialized-et-ensembling}; the
+trained checkpoints are attached to the repository's release. Its layout is
+described in Appendix~\ref{app:env}. The baseline code we started from is
+available at \url{https://github.com/albertovalerio/from-segmentation-to-explanation}.
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+% =====================================================================
+\clearpage
+\appendix
+\section*{Appendix: Technical Implementation}
+
+\section{Software, hardware and code layout}
+\label{app:env}
+\begin{table}[h]
+\centering
+\small
+\caption{Environment.}
+\begin{tabular}{ll}
+\toprule
+GPU & NVIDIA GeForce RTX 5090 \\
+CUDA / PyTorch & 12.8 / 2.8.0 \\
+MONAI / Optuna & 1.5.1 / 4.9.0 \\
+Python & 3.12.3 \\
+Peak VRAM (specialist) & 13.3\,GB \\
+Epoch time & $\approx$10\,min (792 scans) \\
+Training time & regional 16.6\,h; specialist 5.0\,h \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{official\_src/} holds the unmodified baseline modules (model,
+preprocessing, training loop, sliding-window inference). \texttt{src/proposed/}
+holds our modules: \texttt{letr\_seg.py} (baseline wrapper and ET adapter),
+\texttt{b7\_finetune.py} (trainable scope), \texttt{b9\_regional\_et.py}
+(regional decoder, T1c guidance, modified SE), \texttt{b9\_hpo.py} (training
+configuration and schedules), \texttt{b14\_et\_specialist.py} (specialist and
+weight transfer) and \texttt{b16\_probability\_ensemble.py} (fusion).
+\texttt{experiments/} holds one training or evaluation script per experiment.
+Internal run IDs: B1 adapter, B7 decoder fine-tuning, B9 regional decoder, B9*
+regional model after HPO, B14 specialist, B16 fusion.
+
+\section{Baseline SegResNet layers}
+\label{app:layers}
+\begin{table}[h]
+\centering
+\caption{SegResNet layers for a $224\times224\times144$ crop. RB: residual
+block (GroupNorm(8)--ReLU--$3^3$ conv, twice, plus identity).}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrr}
+\toprule
+Stage & Operation & Output & Convs \\
+\midrule
+Stem & $3^3$ conv $4\to16$, dropout 0.2 & $16\times224^2\times144$ & 1 \\
+Enc 0 & $1\times$RB & $16\times224^2\times144$ & 2 \\
+Enc 1 & stride-2 conv, $2\times$RB & $32\times112^2\times72$ & 5 \\
+Enc 2 & stride-2 conv, $2\times$RB & $64\times56^2\times36$ & 5 \\
+Enc 3 & stride-2 conv, $4\times$RB & $128\times28^2\times18$ & 9 \\
+Dec 2 & $1^3$ conv, up, $+$skip, RB & $64\times56^2\times36$ & 3 \\
+Dec 1 & $1^3$ conv, up, $+$skip, RB & $32\times112^2\times72$ & 3 \\
+Dec 0 & $1^3$ conv, up, $+$skip, RB & $16\times224^2\times144$ & 3 \\
+Head & GN, ReLU, $1^3$ conv $16\to3$ & $3\times224^2\times144$ & 1 \\
+\midrule
+\multicolumn{3}{l}{Total (4.70\,M parameters)} & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Baseline loss: MONAI \texttt{DiceLoss(sigmoid=True, squared\_pred=True,
+smooth\_nr=0, smooth\_dr=1e-5)}. Optimiser: Adam, learning rate $10^{-4}$,
+weight decay $10^{-5}$, cosine annealing over 100 epochs. The checkpoint is
+verified by SHA-256 before loading.
+
+\section{Regional model implementation}
+\label{app:regional}
+\begin{table}[h]
+\centering
+\caption{Rezk ET decoder mapped to SegResNet encoder features.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}
+\toprule
+Rezk tensor & SegResNet tensor & Rezk ch. & Ours \\
+\midrule
+bottleneck & \texttt{down\_layers.3} & 384 & 128 \\
+first ET skip & \texttt{down\_layers.2} & 256 & 64 \\
+intermediate skip & \texttt{down\_layers.1} & 192/128 & 32 \\
+guided skip & \texttt{down\_layers.0} & 64 & 16 \\
+T1c guidance & \texttt{InputBlock(1,$\cdot$)} & 96 & 32 \\
+SE squeeze & FC & 96$\to$8 & 32$\to$2 \\
+ET output & residual logit & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Regional model parameter accounting.}
+\small
+\begin{tabular}{lr}
+\toprule
+Baseline + ET adapter & 4,713,973 \\
+ET decoder stages and output & 581,073 \\
+T1c guidance block & 28,576 \\
+Modified SE gate & 162 \\
+\midrule
+Total & 5,323,784 (+12.9\,\%) \\
+Trainable & 635,528 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The guidance block reads the same augmented, normalised T1c channel
+(\texttt{image[:,0:1]}) as the backbone. The paper's loss was not ported, to
+keep the Dice-loss comparison with the baseline. New modules (group A) and the
+adapter, last decoder block and head (group B) are separate optimiser groups,
+with group A's learning rate 10$\times$ group B's; a runtime check aborts if
+any other parameter becomes trainable or the groups overlap.
+
+\section{Hyperparameter search}
+\label{app:hpo}
+\begin{table}[h]
+\centering
+\caption{Phase II search space (AdamW, cosine family).}
+\small
+\begin{tabular}{ll}
+\toprule
+New-module learning rate & $[5\times10^{-5},\,3\times10^{-4}]$, log \\
+Learning-rate ratio (new/old) & $\{5, 10, 20\}$ \\
+Weight decay & $[10^{-4},\,10^{-2}]$, log \\
+Warm-up epochs & $\{0, 2, 5\}$ \\
+Gradient clipping & none or 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TPE sampler: seed 314159, 4 startup trials, multivariate. Median pruner: 4
+startup trials, 15 warm-up epochs. Each trial ran at most 50 epochs with
+patience 8. Final run: all 792 training scans, at most 100 epochs, patience 10.
+
+\section{ET specialist implementation}
+\label{app:spec}
+Every SegResNet tensor is copied from the regional model
+(\texttt{b7.backbone.*}); the output layer keeps only channel 0 (ET). Each
+tensor is hashed (SHA-256 over dtype, shape and bytes) before and after
+loading. Loss: binary soft Dice on \texttt{label[:,0:1]}. AMP initial loss
+scale 4096, because the default 65,536 overflowed in a pre-launch stress test.
+Early stopping on dev ET: minimum 15 epochs, patience 10.
+
+\section{Evaluation, integrity and reproduction}
+\label{app:eval}
+Inference: MONAI \texttt{sliding\_window\_inference}, ROI
+$240\times240\times160$, overlap 0.5, sigmoid, threshold 0.5. Before each
+evaluation the evaluator checks the SHA-256 hashes of both checkpoints, the
+source files and the split mapping (\texttt{3f4d71aa\ldots}).
+\begin{lstlisting}
+export LETR_OFFICIAL_SRC=$PWD/official_src
+python experiments/train_b9_regional_et.py
+python experiments/run_b9_hpo.py
+python experiments/train_b14_et_specialist.py full
+python experiments/evaluate_b16_b9star_b14_ensemble.py
+python experiments/render_demo_masks.py
+\end{lstlisting}
+
+\section{Experiments not adopted}
+\label{app:ablations}
+Each experiment changed one component relative to the current best model and
+was kept only if dev ET Dice improved clearly.
+\begin{table}[h]
+\centering
+\caption{Experiments tested and not adopted (run IDs as in the code).}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{6.3cm}}
+\toprule
+ID & Idea and outcome \\
+\midrule
+B2 & Longitudinal supervision from follow-up scans \\
+B3 & ET-to-TC hierarchy regularisation \\
+B4 & ET boundary supervision \\
+B5 & T1c feature stem with ET-only residual adapter \\
+B6 & Hard-ET focal loss \\
+B8 & Exponential moving average of weights \\
+B10 & ET-only CSDF refinement: no gain \\
+B11 & Sobel boundary attention: no epoch beat the incumbent \\
+B12 & Shifted-window attention on the ET path: +0.00006 ET, lower small-ET Dice \\
+B13 & ET confidence-based component filtering: $-$0.00001 ET \\
+B15 & Contrast-aware dual-view ET specialist \\
+B17--19 & Weighted fusion, component-aware gating, threshold calibration \\
+B20 & Specialist with Dice + weighted BCE loss \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

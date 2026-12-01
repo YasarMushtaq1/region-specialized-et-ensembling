@@ -1,0 +1,37 @@
+{
+  "B9": {
+    "ET_Dice": 0.887019157409668,
+    "TC_Dice": 0.9189679622650146,
+    "WT_Dice": 0.9212813973426819,
+    "Arithmetic_Mean_Dice": 0.9090895056724548,
+    "ET_precision": 0.9092103298936091,
+    "ET_recall": 0.9113450316933752,
+    "validation_loss": 0.08799769175147601,
+    "Framework_Mean_Dice": 0.9078402519226074,
+    "regional_residual_mean": -3.5844764656456363e-10,
+    "regional_residual_std": 2.6006128361899528e-09,
+    "regional_residual_abs_mean": 1.1421050494231366e-09,
+    "sib_mean": 0.17675935849547386,
+    "sib_std": 0.6259288340806961,
+    "sib_abs_mean": 0.18033025413751602,
+    "se_gate_mean": 0.5143442451953888,
+    "se_gate_std": 0.09960799291729927,
+    "se_gate_min": 0.3464016690850258,
+    "se_gate_max": 0.6664602309465408
+  },
+  "B7": {
+    "ET_Dice": 0.887019157409668,
+    "TC_Dice": 0.9189679622650146,
+    "WT_Dice": 0.9212813973426819,
+    "Arithmetic_Mean_Dice": 0.9090895056724548,
+    "ET_precision": 0.9092103298936091,
+    "ET_recall": 0.9113450316933752
+  },
+  "max_abs_logit_difference": {
+    "ET": 1.1920928955078125e-07,
+    "TC": 0.0,
+    "WT": 0.0
+  },
+  "validation_scans": 204,
+  "test_samples_accessed": 0
+}

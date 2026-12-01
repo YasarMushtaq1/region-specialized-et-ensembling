@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "batches": [
+    {
+      "batch": 1,
+      "loss": 0.08712738752365112,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 3.4029390811920166,
+      "optimizer_step": true,
+      "seconds": 0.7737383840139955
+    },
+    {
+      "batch": 2,
+      "loss": 0.9377683997154236,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 2.615502119064331,
+      "optimizer_step": true,
+      "seconds": 0.243517124094069
+    },
+    {
+      "batch": 3,
+      "loss": 0.049390554428100586,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 2.8989481925964355,
+      "optimizer_step": true,
+      "seconds": 0.2415978480130434
+    },
+    {
+      "batch": 4,
+      "loss": 0.03350704908370972,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 0.23293335735797882,
+      "optimizer_step": true,
+      "seconds": 0.23354225209914148
+    },
+    {
+      "batch": 5,
+      "loss": 0.046177685260772705,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 0.701827347278595,
+      "optimizer_step": true,
+      "seconds": 0.23557539703324437
+    },
+    {
+      "batch": 6,
+      "loss": 0.1350630521774292,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 1.9180270433425903,
+      "optimizer_step": true,
+      "seconds": 0.23426557518541813
+    },
+    {
+      "batch": 7,
+      "loss": 0.07356595993041992,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 2.2060043811798096,
+      "optimizer_step": true,
+      "seconds": 0.23290909314528108
+    },
+    {
+      "batch": 8,
+      "loss": 0.3473665714263916,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 8.563807487487793,
+      "optimizer_step": true,
+      "seconds": 0.23450777702964842
+    },
+    {
+      "batch": 9,
+      "loss": 0.7607012391090393,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 94.89031982421875,
+      "optimizer_step": true,
+      "seconds": 0.23451336496509612
+    },
+    {
+      "batch": 10,
+      "loss": 0.10565608739852905,
+      "finite": true,
+      "gradients_finite": true,
+      "gradient_norm": 1.1169947385787964,
+      "optimizer_step": true,
+      "seconds": 0.23320414288900793
+    }
+  ],
+  "optimizer_steps": 10,
+  "AMP_initial_scale": 4096.0,
+  "peak_allocated_vram_bytes": 10441487872,
+  "peak_reserved_vram_bytes": 11549016064,
+  "B9star_hash_unchanged": true,
+  "test_scans_accessed": 0
+}

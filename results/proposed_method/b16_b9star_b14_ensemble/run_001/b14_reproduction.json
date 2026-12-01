@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "ET": 0.8967139720916748,
+  "precision": 0.9120299714180078,
+  "recall": 0.9251432254567663,
+  "TP": 4321789,
+  "FP": 416859,
+  "FN": 349692,
+  "small_ET": 0.840991601081459,
+  "medium_ET": 0.9117122729899866,
+  "large_ET": 0.9258533803933608,
+  "SurfaceDice2mm": 0.9379466590928096,
+  "HD95": 2.9789680290461784,
+  "HD95_nonfinite_cases": 5,
+  "validation_scans": 204,
+  "test_scans_accessed": 0,
+  "expected_ET": 0.8967139720916748,
+  "absolute_error": 0.0,
+  "tolerance": 1e-06,
+  "optimizer_updates": 0
+}

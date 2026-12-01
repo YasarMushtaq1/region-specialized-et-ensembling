@@ -1,0 +1,20 @@
+# Minimal Python 3.12 compatibility adaptation of the upstream requirements.
+# Scientific segmentation settings are unchanged; only packages without Python 3.12
+# wheels in the upstream pins are lifted to compatible versions.
+python-dotenv==1.0.0
+synapseclient==4.1.1
+nibabel==5.2.1
+nilearn==0.10.3
+matplotlib==3.9.4
+numpy==1.26.4
+monai==1.5.1
+torch==2.8.0
+einops==0.7.0
+siibra==1.0a9
+transformers==4.53.0
+sentencepiece==0.2.1
+spacy==3.7.4
+textstat==0.7.3
+sentence-transformers==3.0.0
+scikit-learn==1.5.0
+groq==0.9.0

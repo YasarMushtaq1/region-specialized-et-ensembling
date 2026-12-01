@@ -1,0 +1,11 @@
+{
+  "total": 150,
+  "passed": 150,
+  "failed": 0,
+  "warnings": 23,
+  "new_b9_hpo_tests": 15,
+  "command": ".venv/bin/python -m pytest -q",
+  "status": "passed",
+  "official_validation_scans_accessed": 0,
+  "test_samples_accessed": 0
+}

@@ -1,0 +1,45 @@
+{
+  "experiment": "B14 \u2014 B9*-Initialized Standalone Binary ET Specialist",
+  "architecture": "same project SegResNet; in_channels=4, out_channels=1",
+  "target": "ET raw label 3 only",
+  "train_scans": 792,
+  "validation_scans": 204,
+  "test_scans_accessed": 0,
+  "crop": [
+    224,
+    224,
+    144
+  ],
+  "validation_volume": [
+    240,
+    240,
+    155
+  ],
+  "validation_roi": [
+    240,
+    240,
+    160
+  ],
+  "augmentations": "unchanged B9*",
+  "loss": "MONAI DiceLoss(sigmoid=True,squared_pred=True,smooth_nr=0,smooth_dr=1e-5), binary ET only",
+  "optimizer": "AdamW",
+  "backbone_lr": 1.6608642926442114e-05,
+  "head_lr": 0.00016608642926442115,
+  "weight_decay": 0.008403019628403166,
+  "scheduler": "cosine",
+  "warmup": 0,
+  "gradient_clip": 1.0,
+  "AMP": true,
+  "AMP_initial_scale": 4096.0,
+  "AMP_initial_scale_rationale": "full-network stress test overflowed at default 65536 before launch; 4096 is a numerical-only stabilization",
+  "seed": 3,
+  "max_epochs": 100,
+  "minimum_epoch": 15,
+  "patience": 10,
+  "threshold": 0.5,
+  "all_specialist_parameters_trainable": true,
+  "B9star_frozen": true,
+  "parameter_search": false,
+  "postprocessing": false,
+  "TTA_change": false
+}

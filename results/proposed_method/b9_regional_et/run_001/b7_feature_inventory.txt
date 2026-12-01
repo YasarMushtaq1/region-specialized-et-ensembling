@@ -1,0 +1,14 @@
+B9 B7 FEATURE INVENTORY
+Measured from one transformed TRAIN crop; no validation/test selection.
+
+down_layers.0	shape=(1, 16, 224, 224, 144)	channels=16	spatial=(224, 224, 144)	semantic_level=high-resolution
+down_layers.1	shape=(1, 32, 112, 112, 72)	channels=32	spatial=(112, 112, 72)	semantic_level=intermediate
+down_layers.2	shape=(1, 64, 56, 56, 36)	channels=64	spatial=(56, 56, 36)	semantic_level=deep skip
+down_layers.3	shape=(1, 128, 28, 28, 18)	channels=128	spatial=(28, 28, 18)	semantic_level=deepest
+
+B9 mapping:
+deepest=down_layers.3
+deep_skip=down_layers.2
+intermediate_skip=down_layers.1
+high_skip=down_layers.0
+compatibility_projections=none

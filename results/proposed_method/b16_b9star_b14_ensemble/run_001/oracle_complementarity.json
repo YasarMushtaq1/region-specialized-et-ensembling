@@ -1,0 +1,16 @@
+{
+  "diagnostic_only": true,
+  "deployable_model": false,
+  "B9star_wins": 86,
+  "B14_wins": 113,
+  "ties": 5,
+  "oracle_case_selection_mean_ET": 0.9013981469265527,
+  "oracle_metric_cases": 199,
+  "oracle_metric_case_rule": "ET_volume > 0, matching established MONAI ignore_empty primary Dice",
+  "literal_all_204_case_mean_ET": 0.8793050550901176,
+  "literal_all_case_count": 204,
+  "mean_gain_in_B14_winning_cases": 0.010386691821539503,
+  "mean_gain_in_B9star_winning_cases": 0.010839017838329475,
+  "gap_B16_to_perfect_selector": 0.002103367237773046,
+  "test_scans_accessed": 0
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "B16 \u2014 Fixed Probability-Level ET Ensemble of B9* and B14",
+  "training": false,
+  "gradients": false,
+  "models": [
+    "B9*",
+    "B14"
+  ],
+  "equation": "P_B16 = 0.5 * sigmoid(B9*_ET_logit) + 0.5 * sigmoid(B14_ET_logit)",
+  "weights": {
+    "B9star": 0.5,
+    "B14": 0.5
+  },
+  "threshold": 0.5,
+  "average_probabilities": true,
+  "average_logits": false,
+  "average_binary_masks": false,
+  "weight_search": false,
+  "threshold_search": false,
+  "TTA": false,
+  "B13_filter": false,
+  "gating": false,
+  "postprocessing": false,
+  "uses_B15": false,
+  "TC_source": "voxel-identical B9*",
+  "WT_source": "voxel-identical B9*",
+  "validation_scans": 204,
+  "test_scans_accessed": 0,
+  "split_sha256": "3f4d71aacaf97b68a4d75bfde213ccd283e1e5c7f59d5d6fd5128dec4f29acb0"
+}

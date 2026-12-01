@@ -1,0 +1,7 @@
+{
+  "source": "TRAIN ground-truth ET volumes only",
+  "small_upper_voxels": 10878.333333333332,
+  "medium_upper_voxels": 24953.666666666664,
+  "positive_train_scans": 768,
+  "validation_used": false
+}

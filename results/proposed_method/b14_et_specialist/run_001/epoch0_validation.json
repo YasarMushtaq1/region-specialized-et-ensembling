@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "ET": 0.88178551197052,
+  "precision": 0.9103483040175961,
+  "recall": 0.9042355090387824,
+  "small_ET": 0.8148917514546027,
+  "medium_ET": 0.9021287427564874,
+  "large_ET": 0.915208157617231,
+  "empty_ET": 0.0,
+  "SurfaceDice2mm": 0.9290665398333587,
+  "HD95": 4.033453199731644,
+  "HD95_nonfinite_cases": 5,
+  "validation_loss": 0.12087602679635964,
+  "TP": 4224119,
+  "FP": 415994,
+  "FN": 447362,
+  "validation_scans": 204,
+  "test_scans_accessed": 0,
+  "delta_vs_B9star_ET": -0.013714611530303955,
+  "B9star_hash_unchanged": true
+}

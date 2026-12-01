@@ -1,0 +1,127 @@
+{
+  "status": "completed",
+  "method": "fixed probability ensemble",
+  "weights": {
+    "B9star": 0.5,
+    "B14": 0.5
+  },
+  "threshold": 0.5,
+  "ET": 0.8992948532104492,
+  "precision": 0.916373961715808,
+  "recall": 0.922830682603654,
+  "TP": 4310986,
+  "FP": 393410,
+  "FN": 360495,
+  "small_ET": 0.8487108385113233,
+  "medium_ET": 0.9113039463001927,
+  "large_ET": 0.926817865393908,
+  "SurfaceDice2mm": 0.939375647727181,
+  "HD95": 2.9760622253370044,
+  "HD95_nonfinite_cases": 5,
+  "validation_scans": 204,
+  "test_scans_accessed": 0,
+  "TC": 0.9215636253356934,
+  "WT": 0.9217754602432251,
+  "Mean": 0.9142113129297892,
+  "source_reproductions": {
+    "B9star": {
+      "status": "PASS",
+      "ET": 0.8955002427101135,
+      "precision": 0.9154942173109509,
+      "recall": 0.918197890561901,
+      "TP": 4289344,
+      "FP": 395933,
+      "FN": 382137,
+      "small_ET": 0.8426420621869674,
+      "medium_ET": 0.9077352712871499,
+      "large_ET": 0.9244699785885538,
+      "SurfaceDice2mm": 0.9375358840414122,
+      "HD95": 3.2337407586562574,
+      "HD95_nonfinite_cases": 5,
+      "validation_scans": 204,
+      "test_scans_accessed": 0,
+      "expected_ET": 0.895500123500824,
+      "absolute_error": 1.1920928955078125e-07,
+      "tolerance": 1e-06,
+      "optimizer_updates": 0
+    },
+    "B14": {
+      "status": "PASS",
+      "ET": 0.8967139720916748,
+      "precision": 0.9120299714180078,
+      "recall": 0.9251432254567663,
+      "TP": 4321789,
+      "FP": 416859,
+      "FN": 349692,
+      "small_ET": 0.840991601081459,
+      "medium_ET": 0.9117122729899866,
+      "large_ET": 0.9258533803933608,
+      "SurfaceDice2mm": 0.9379466590928096,
+      "HD95": 2.9789680290461784,
+      "HD95_nonfinite_cases": 5,
+      "validation_scans": 204,
+      "test_scans_accessed": 0,
+      "expected_ET": 0.8967139720916748,
+      "absolute_error": 0.0,
+      "tolerance": 1e-06,
+      "optimizer_updates": 0
+    }
+  },
+  "delta_vs_B14": {
+    "ET": 0.002580881118774414,
+    "precision": 0.004343990297800193,
+    "recall": -0.0023125428531123315,
+    "small_ET": 0.007719237429864356
+  },
+  "diagnostics": {
+    "hardest_quartile_cases": 51,
+    "hardest_quartile_B9star_ET": 0.6794241596036263,
+    "hardest_quartile_B14_ET": 0.6839344784462175,
+    "hardest_quartile_B16_ET": 0.6877242124413115,
+    "small_B16_vs_B9star": {
+      "wins": 38,
+      "ties": 0,
+      "losses": 21
+    },
+    "small_B16_vs_B14": {
+      "wins": 40,
+      "ties": 0,
+      "losses": 19
+    },
+    "all_B16_vs_B9star": {
+      "wins": 145,
+      "ties": 5,
+      "losses": 54
+    },
+    "all_B16_vs_B14": {
+      "wins": 134,
+      "ties": 5,
+      "losses": 65
+    },
+    "TC_voxel_identical_to_B9star": true,
+    "WT_voxel_identical_to_B9star": true
+  },
+  "oracle": {
+    "diagnostic_only": true,
+    "deployable_model": false,
+    "B9star_wins": 86,
+    "B14_wins": 113,
+    "ties": 5,
+    "oracle_case_selection_mean_ET": 0.9013981469265527,
+    "oracle_metric_cases": 199,
+    "oracle_metric_case_rule": "ET_volume > 0, matching established MONAI ignore_empty primary Dice",
+    "literal_all_204_case_mean_ET": 0.8793050550901176,
+    "literal_all_case_count": 204,
+    "mean_gain_in_B14_winning_cases": 0.010386691821539503,
+    "mean_gain_in_B9star_winning_cases": 0.010839017838329475,
+    "gap_B16_to_perfect_selector": 0.002103367237773046,
+    "test_scans_accessed": 0
+  },
+  "meaningful_improvement": true,
+  "ET_at_least_0.8985": true,
+  "ET_at_least_0.9000": false,
+  "strong_target": false,
+  "B9star_hash_unchanged": true,
+  "B14_hash_unchanged": true,
+  "current_meaningful_champion": "B16"
+}

@@ -1,0 +1,39 @@
+{
+  "validation_scans": 204,
+  "B7": {
+    "ET_Dice": 0.887019157409668,
+    "TC_Dice": 0.9189679622650146,
+    "WT_Dice": 0.9212813973426819,
+    "Arithmetic_Mean_Dice": 0.9090895056724548,
+    "ET_precision": 0.9092103298936091,
+    "ET_recall": 0.9113450316933752,
+    "ET_HD95_mean": Infinity,
+    "ET_HD95_median": 1.4142135381698608,
+    "ET_Surface_Dice_2mm_mean": 0.9331972165873238,
+    "TP": 4257331,
+    "FP": 425118,
+    "FN": 414150
+  },
+  "B9": {
+    "ET_Dice": 0.8927213549613953,
+    "TC_Dice": 0.9203187823295593,
+    "WT_Dice": 0.921424388885498,
+    "Arithmetic_Mean_Dice": 0.9114881753921509,
+    "ET_precision": 0.9093209198979583,
+    "ET_recall": 0.9209070956298442,
+    "ET_HD95_mean": Infinity,
+    "ET_HD95_median": 1.4142135381698608,
+    "ET_Surface_Dice_2mm_mean": 0.936884471160524,
+    "TP": 4302000,
+    "FP": 429003,
+    "FN": 369481
+  },
+  "B9_vs_B7_per_case": {
+    "wins": 162,
+    "ties": 5,
+    "losses": 37,
+    "mean_delta": 0.005562338978919062,
+    "median_delta": 0.004455296881005322
+  },
+  "test_samples_accessed": 0
+}

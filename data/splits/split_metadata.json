@@ -1,0 +1,28 @@
+{
+  "source_strategy": "upstream training.py:45-52; unique patient groups, seeded shuffle, 80% train pool/20% test, then 80% train/20% validation within train pool",
+  "reproduction_note": "upstream converts a set directly to list, so Python hash randomization prevents exact recovery without its saved CSV; this implementation sorts groups before seeded shuffle",
+  "seed": 3,
+  "stratification": null,
+  "grouping_unit": "patient_group_id",
+  "scan_counts": {
+    "train": 792,
+    "val": 204,
+    "test": 255
+  },
+  "patient_group_counts": {
+    "train": 724,
+    "val": 182,
+    "test": 227
+  },
+  "patient_overlap": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  },
+  "split_mapping_sha256": "3f4d71aacaf97b68a4d75bfde213ccd283e1e5c7f59d5d6fd5128dec4f29acb0",
+  "manifest_sha256": {
+    "train": "f622a541d3ee7f6cb0f3889a6779500a86428d2445cf1f57e3e2eff0c22435f1",
+    "val": "07c4b1fdeae2408929d84cab8b192b9a581efed886e89feac0d21db0f0281bca",
+    "test": "f8b335905fe85867481f2c35cbf54bc11326b4581f5ecd735e8c5e6690ff3bbe"
+  }
+}

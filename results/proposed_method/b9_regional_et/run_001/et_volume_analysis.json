@@ -1,0 +1,29 @@
+{
+  "thresholds": {
+    "source": "TRAIN ground-truth ET volumes only",
+    "small_upper_voxels": 10878.333333333332,
+    "medium_upper_voxels": 24953.666666666664,
+    "positive_train_scans": 768,
+    "validation_used": false
+  },
+  "secondary_only": true,
+  "checkpoint_selection_used": false,
+  "small": {
+    "validation_scans": 59,
+    "B1": 0.8194406401659051,
+    "B7": 0.8252055737406552,
+    "B9": 0.8335345480380145
+  },
+  "medium": {
+    "validation_scans": 56,
+    "B1": 0.9047777882191761,
+    "B7": 0.9055031184039473,
+    "B9": 0.9098875708388837
+  },
+  "large": {
+    "validation_scans": 84,
+    "B1": 0.9182062468343049,
+    "B7": 0.9181133447099695,
+    "B9": 0.9228488010409078
+  }
+}
