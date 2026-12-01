@@ -1,6 +1,6 @@
 # Region-Specialized Probability Ensembling for Enhancing-Tumor Segmentation
 
-Computer Vision final project (Fall 2026), Team 12.
+Computer Vision final project (Fall 2026), Team 11.
 3D brain tumor segmentation on **BraTS 2023 adult glioma**, focused on the
 **enhancing tumor (ET)**, the smallest and hardest tumor sub-region.
 
